@@ -36,6 +36,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <pinocchio/algorithm/jacobian.hpp>
 #include <pinocchio/algorithm/kinematics.hpp>
 
+#include "pinocchio/algorithm/constrained-dynamics.hpp"
+#include "pinocchio/algorithm/constrained-dynamics-derivatives.hpp"
+
 #include "ocs2_legged_robot/LeggedRobotInterface.h"
 
 #include <ocs2_centroidal_model/AccessHelperFunctions.h>
@@ -119,6 +122,32 @@ void LeggedRobotInterface::setupOptimalConrolProblem(const std::string& taskFile
                                                      const ::urdf::ModelInterfaceSharedPtr& urdfTree) {
   // PinocchioInterface
   pinocchioInterfacePtr_.reset(new PinocchioInterface(centroidal_model::createPinocchioInterface(urdfTree, modelSettings_.jointNames)));
+
+  // Hard code the loop constraint for now, need to read them from config file
+  // TODO (chenghao): change these joints name and spatial transformation
+  {
+    const std::string RA = "LeftAchillesSpring";
+    const pinocchio::Model::JointIndex RA_id = (*pinocchioInterfacePtr_).getModel().getJointId(RA);
+    const std::string LA = "LeftHipPitch";
+    const pinocchio::Model::JointIndex LA_id = (*pinocchioInterfacePtr_).getModel().getJointId(LA);
+
+    pinocchio::RigidConstraintModel ci_closure (pinocchio::CONTACT_3D, LA_id, pinocchio::SE3::Identity(),
+                                    RA_id, pinocchio::SE3::Identity(), pinocchio::LOCAL);
+
+    (*pinocchioInterfacePtr_).AddLoopConstraint(ci_closure);
+  }
+
+  {
+    const std::string RA = "RightAchillesSpring";
+    const pinocchio::Model::JointIndex RA_id = (*pinocchioInterfacePtr_).getModel().getJointId(RA);
+    const std::string LA = "RightHipPitch";
+    const pinocchio::Model::JointIndex LA_id = (*pinocchioInterfacePtr_).getModel().getJointId(LA);
+
+    pinocchio::RigidConstraintModel ci_closure (pinocchio::CONTACT_3D, LA_id, pinocchio::SE3::Identity(),
+                                    RA_id, pinocchio::SE3::Identity(), pinocchio::LOCAL);
+    
+    (*pinocchioInterfacePtr_).AddLoopConstraint(ci_closure);
+  }
 
   // CentroidalModelInfo
   centroidalModelInfo_ = centroidal_model::createCentroidalModelInfo(

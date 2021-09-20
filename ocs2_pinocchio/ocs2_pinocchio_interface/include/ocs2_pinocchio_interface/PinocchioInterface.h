@@ -44,6 +44,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include <urdf_model/model.h>
 
+#include "pinocchio/algorithm/constrained-dynamics.hpp"
+#include "pinocchio/algorithm/constrained-dynamics-derivatives.hpp"
+
 namespace ocs2 {
 
 template <typename SCALAR>
@@ -103,12 +106,22 @@ class PinocchioInterfaceTpl final {
   template <typename T = SCALAR, EnableIfScalar_t<T> = true>
   PinocchioInterfaceCppAd toCppAd() const;
 
+  /** Add loop constraint for the pinocchio model */
+  void AddLoopConstraint(pinocchio::RigidConstraintModel& constraintModel) {
+    contactModels_.push_back(constraintModel);
+    contactData_.push_back(pinocchio::RigidConstraintData(constraintModel));    
+  };
+
   friend std::ostream& operator<<(std::ostream& os, const PinocchioInterfaceTpl<scalar_t>& p);
 
  private:
   std::shared_ptr<const Model> robotModelPtr_;
   std::unique_ptr<Data> robotDataPtr_;
   std::shared_ptr<const ::urdf::ModelInterface> urdfModelPtr_;
+
+  /** Add these for loop constraints of cassie robot */
+  PINOCCHIO_STD_VECTOR_WITH_EIGEN_ALLOCATOR(pinocchio::RigidConstraintModel) contactModels_;
+  PINOCCHIO_STD_VECTOR_WITH_EIGEN_ALLOCATOR(pinocchio::RigidConstraintData) contactData_;  
 };
 
 /** Print PinocchioInterfaceTpl info to stream */

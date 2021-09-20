@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <package format="2">
-  <name>ocs2_legged_robot</name>
+  <name>ocs2_cassie_robot</name>
   <version>0.0.1</version>
-  <description>The ocs2_legged_robot package</description>
+  <description>The ocs2_cassie_robot package</description>
 
   <maintainer email="farbod.farshidian@gmail.com">Farbod Farshidian</maintainer>
   <maintainer email="rgrandia@ethz.ch">Ruben Grandia</maintainer>
