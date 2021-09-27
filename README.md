@@ -1,5 +1,8 @@
 # OCS2 Toolbox
 
+## Comment from Chenghao
+Please use ocs2_legged_robot package together with the package: https://github.gatech.edu/cwang446/anymalPackageForCassie (a hack package with cassie updated urdf and meshes for rviz display)
+
 ## Summary
 OCS2 is a C++ toolbox tailored for Optimal Control for Switched Systems (OCS2). The toolbox provides an efficient implementation of the following algorith
 
