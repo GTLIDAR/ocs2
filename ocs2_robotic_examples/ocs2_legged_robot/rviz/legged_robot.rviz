@@ -91,6 +91,7 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+          Value: true
         leftknee:
           Alpha: 1
           Show Axes: false
@@ -100,10 +101,12 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+          Value: true
         leftheelspring:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+          Value: true
         leftfoot:
           Alpha: 1
           Show Axes: false
@@ -138,6 +141,7 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+          Value: true
         rightheelspring:
           Alpha: 1
           Show Axes: false
@@ -147,6 +151,7 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+          Value: true
       Name: RobotModel
       Robot Description: legged_robot_description
       TF Prefix: ""
@@ -189,7 +194,6 @@ Visualization Manager:
         righttarsus:
           Value: false
         rightheelspring:
-          Alpha: 1
           Value: false
         rightfoot:
           Value: false
