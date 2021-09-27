@@ -1,5 +1,11 @@
 # OCS2 Toolbox
 
+## Compiling with PinocchioV3 
+FCL breaks with pinocchiov3 ATM. Compile without it for right now. 
+```
+catkin build ocs2_legged_robot --mem-limit 4G -j 1
+```
+
 ## Comment from Chenghao
 Please use ocs2_legged_robot package together with the package: https://github.gatech.edu/cwang446/anymalPackageForCassie (a hack package with cassie updated urdf and meshes for rviz display)
 
