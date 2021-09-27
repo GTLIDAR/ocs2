@@ -57,12 +57,8 @@ int main(int argc, char** argv) {
     std::cerr << "Param " << descriptionName << " not found; unable to generate urdf" << std::endl;
   }
 
-  std::cerr << "before parsing urdf" << std::endl;
-
   // Robot interface
   ocs2::legged_robot::LeggedRobotInterface interface(configName, targetCommandFile, urdf::parseURDF(urdfString));
-
-  std::cerr << "urdf parsed successfully" << std::endl;
 
   // Gait receiver
   auto gaitReceiverPtr = std::make_shared<ocs2::legged_robot::GaitReceiver>(
@@ -78,13 +74,9 @@ int main(int argc, char** argv) {
   mpc.getSolverPtr()->setReferenceManager(rosReferenceManagerPtr);
   mpc.getSolverPtr()->addSynchronizedModule(gaitReceiverPtr);
 
-  std::cerr << "reference manager and synchronization module set up" << std::endl;
-
   // Launch MPC ROS node
   ocs2::MPC_ROS_Interface mpcNode(mpc, robotName);
   mpcNode.launchNodes(nodeHandle);
-
-  std::cerr << "node launched" << std::endl;
 
   // Successful exit
   return 0;
