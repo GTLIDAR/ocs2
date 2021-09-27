@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.0.2)
-project(ocs2_cassie_robot)
+project(ocs2_legged_robot)
 
 # Generate compile_commands.json for clang tools
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -67,7 +67,7 @@ include_directories(
 link_directories(${pinocchio_LIBRARY_DIRS})
 
 # Legged robot interface library
-add_library(ocs2_cassie_robot
+add_library(ocs2_legged_robot
   src/common/ModelSettings.cpp
   src/dynamics/LeggedRobotDynamicsAD.cpp
   src/constraint/EndEffectorLinearConstraint.cpp
@@ -90,16 +90,16 @@ add_library(ocs2_cassie_robot
   src/visualization/LeggedRobotVisualizer.cpp
 )
 
-add_dependencies(ocs2_cassie_robot
+add_dependencies(ocs2_legged_robot
   ${catkin_EXPORTED_TARGETS}
 )
-target_link_libraries(ocs2_cassie_robot
+target_link_libraries(ocs2_legged_robot
   ${catkin_LIBRARIES}
   ${Boost_LIBRARIES}
   ${pinocchio_LIBRARIES}
   dl
 )
-target_compile_options(ocs2_cassie_robot PUBLIC ${pinocchio_CFLAGS_OTHER} -DPINOCCHIO_URDFDOM_TYPEDEF_SHARED_PTR -DPINOCCHIO_URDFDOM_USE_STD_SHARED_PTR)
+target_compile_options(ocs2_legged_robot PUBLIC ${pinocchio_CFLAGS_OTHER} -DPINOCCHIO_URDFDOM_TYPEDEF_SHARED_PTR -DPINOCCHIO_URDFDOM_USE_STD_SHARED_PTR)
 
 # Mpc node
 add_executable(legged_robot_mpc
@@ -164,7 +164,7 @@ target_compile_options(legged_robot_gait_command PUBLIC ${pinocchio_CFLAGS_OTHER
 #########################
 find_package(cmake_clang_tools QUIET)
 if(cmake_clang_tools_FOUND)
-   message(STATUS "Run clang tooling for target ocs2_cassie_robot")
+   message(STATUS "Run clang tooling for target ocs2_legged_robot")
    add_clang_tooling(
      TARGETS
      legged_robot_mpc
@@ -180,7 +180,7 @@ endif(cmake_clang_tools_FOUND)
 #############
 ## Install ##
 #############
-install(TARGETS ocs2_cassie_robot
+install(TARGETS ocs2_legged_robot
   ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
   LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}

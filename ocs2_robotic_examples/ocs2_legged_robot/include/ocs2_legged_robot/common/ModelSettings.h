@@ -48,9 +48,13 @@ struct ModelSettings {
   std::string modelFolderCppAd = "/tmp/ocs2";
 
   // This is only used to get names for the knees and to check urdf for extra joints that need to be fixed.
+  // std::vector<std::string> jointNames{"LF_HAA", "LF_HFE", "LF_KFE", "RF_HAA", "RF_HFE", "RF_KFE",
+  //                                     "LH_HAA", "LH_HFE", "LH_KFE", "RH_HAA", "RH_HFE", "RH_KFE"};
+  // std::vector<std::string> contactNames6DoF{};
+  // std::vector<std::string> contactNames3DoF{"LF_FOOT", "RF_FOOT", "LH_FOOT", "RH_FOOT"};
   std::vector<std::string> jointNames{"LeftHipRoll", "LeftHipYaw", "LeftHipPitch", "LeftKneePitch", "LeftShinPitch", "LeftTarsusPitch",
-                                      "LeftAchillesSpring", "LeftFootPitch", "RightHipRoll", "RightHipYaw", "RightHipPitch", "RightKneePitch", "RightShinPitch", "RightTarsusPitch", "RightAchillesSpring",
-                                      "RightFootPitch"};
+                                      "LeftAchillesSpring", "LeftFootPitch", "RightHipRoll", "RightHipYaw", "RightHipPitch", "RightKneePitch", "RightShinPitch",
+                                      "RightTarsusPitch", "RightAchillesSpring", "RightFootPitch"};
   std::vector<std::string> contactNames6DoF{};
   std::vector<std::string> contactNames3DoF{"leftfoot", "rightfoot"};
 };
