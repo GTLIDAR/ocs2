@@ -149,22 +149,22 @@ initialState
    (11,0) 0.0     ; theta_base_x
 
    ;; Leg Joint Positions: [LF, RF] ;;
-   (12,0)   0.0   ; LeftHipRoll
-   (13,0)   0.0   ; LeftHipYaw
-   (14,0)   0.0   ; LeftHipPitch
-   (15,0)   0.0   ; LeftKneePitch
-   (16,0)   0.0   ; LeftShinPitch
-   (17,0)   0.0   ; LeftTarsusPitch
-   (18,0)   0.0   ; LeftAchillesSpring
-   (19,0)   0.0   ; LeftFootPitch
-   (20,0)   0.0   ; RightHipRoll
-   (21,0)   0.0   ; RightHipYaw
-   (22,0)   0.0   ; RightHipPitch
-   (23,0)   0.0   ; RightKneePitch
-   (24,0)   0.0   ; RightShinPitch
-   (25,0)   0.0   ; RightTarsusPitch
-   (26,0)   0.0   ; RightAchillesSpring
-   (27,0)   0.0   ; RightFootPitch
+   (12,0)   -0.0749               ; LeftHipRoll
+   (13,0)   -0.0079205            ; LeftHipYaw
+   (14,0)   0.54122793            ; LeftHipPitch
+   (15,0)   -1.27544558           ; LeftKneePitch
+   (16,0)   -0.00014646           ; LeftShinPitch
+   (17,0)   1.503149867           ; LeftTarsusPitch
+   (18,0)   0.0                   ; LeftAchillesSpring
+   (19,0)   -1.0053552389144897   ; LeftFootPitch
+   (20,0)   -0.0749               ; RightHipRoll
+   (21,0)   -0.0079205            ; RightHipYaw
+   (22,0)  0.54122793            ; RightHipPitch
+   (23,0)  -1.27544558           ; RightKneePitch
+   (24,0)  -0.00014646           ; RightShinPitch
+   (25,0)  1.503149867           ; RightTarsusPitch
+   (26,0)  0.0                   ; RightAchillesSpring
+   (27,0)  -1.0053552389144897   ; RightFootPitch
 }
 
 ; standard state weight matrix
