@@ -67,6 +67,195 @@ Visualization Manager:
         Expand Joint Details: false
         Expand Link Details: false
         Expand Tree: false
+        LF_FOOT:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        LF_HAA:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        LF_HFE:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        LF_HIP:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        LF_KFE:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        LF_SHANK:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        LF_THIGH:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        LF_hip_fixed:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        LF_shank_fixed:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        LF_thigh_fixed:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        LH_FOOT:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        LH_HAA:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        LH_HFE:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        LH_HIP:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        LH_KFE:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        LH_SHANK:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        LH_THIGH:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        LH_hip_fixed:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        LH_shank_fixed:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        LH_thigh_fixed:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        Link Tree Style: Links in Alphabetic Order
+        RF_FOOT:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        RF_HAA:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        RF_HFE:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        RF_HIP:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        RF_KFE:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        RF_SHANK:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        RF_THIGH:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        RF_hip_fixed:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        RF_shank_fixed:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        RF_thigh_fixed:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        RH_FOOT:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        RH_HAA:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        RH_HFE:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        RH_HIP:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        RH_KFE:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        RH_SHANK:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        RH_THIGH:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        RH_hip_fixed:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        RH_shank_fixed:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        RH_thigh_fixed:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         base:
           Alpha: 1
           Show Axes: false
@@ -76,82 +265,167 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-          Value: true
-        lefthiproll:
+        battery:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        lefthipyaw:
+        bottom_shell:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        lefthippitch:
+        depth_camera_front_camera:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        leftknee:
+        depth_camera_front_camera_parent:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_front_color_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_front_color_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_front_depth_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_left_camera:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        leftshin:
+        depth_camera_left_camera_parent:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_left_color_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_left_color_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_left_depth_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_rear_camera:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        leftheelspring:
+        depth_camera_rear_camera_parent:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_rear_color_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_rear_color_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_rear_depth_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_right_camera:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        leftfoot:
+        depth_camera_right_camera_parent:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_right_color_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_right_color_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        depth_camera_right_depth_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        docking_hatch_cover:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        face_front:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        righthiproll:
+        face_rear:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        righthipyaw:
+        handle:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        righthippitch:
+        hatch:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        rightknee:
+        imu_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        rightshin:
+        lidar:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        righttarsus:
+        lidar_cage:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        rightheelspring:
+        remote:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        rightfoot:
+        top_shell:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
+        wide_angle_camera_front_camera:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        wide_angle_camera_front_camera_parent:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        wide_angle_camera_rear_camera:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        wide_angle_camera_rear_camera_parent:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
       Name: RobotModel
       Robot Description: legged_robot_description
       TF Prefix: ""
@@ -163,39 +437,163 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: false
+        LF_FOOT:
+          Value: false
+        LF_HAA:
+          Value: false
+        LF_HFE:
+          Value: false
+        LF_HIP:
+          Value: false
+        LF_KFE:
+          Value: false
+        LF_SHANK:
+          Value: false
+        LF_THIGH:
+          Value: false
+        LF_hip_fixed:
+          Value: false
+        LF_shank_fixed:
+          Value: false
+        LF_thigh_fixed:
+          Value: false
+        LH_FOOT:
+          Value: false
+        LH_HAA:
+          Value: false
+        LH_HFE:
+          Value: false
+        LH_HIP:
+          Value: false
+        LH_KFE:
+          Value: false
+        LH_SHANK:
+          Value: false
+        LH_THIGH:
+          Value: false
+        LH_hip_fixed:
+          Value: false
+        LH_shank_fixed:
+          Value: false
+        LH_thigh_fixed:
+          Value: false
+        RF_FOOT:
+          Value: false
+        RF_HAA:
+          Value: false
+        RF_HFE:
+          Value: false
+        RF_HIP:
+          Value: false
+        RF_KFE:
+          Value: false
+        RF_SHANK:
+          Value: false
+        RF_THIGH:
+          Value: false
+        RF_hip_fixed:
+          Value: false
+        RF_shank_fixed:
+          Value: false
+        RF_thigh_fixed:
+          Value: false
+        RH_FOOT:
+          Value: false
+        RH_HAA:
+          Value: false
+        RH_HFE:
+          Value: false
+        RH_HIP:
+          Value: false
+        RH_KFE:
+          Value: false
+        RH_SHANK:
+          Value: false
+        RH_THIGH:
+          Value: false
+        RH_hip_fixed:
+          Value: false
+        RH_shank_fixed:
+          Value: false
+        RH_thigh_fixed:
+          Value: false
         base:
           Value: false
         base_inertia:
           Value: false
-        lefthiproll:
+        battery:
           Value: false
-        lefthipyaw:
+        bottom_shell:
+          Value: true
+        depth_camera_front_camera:
           Value: false
-        lefthippitch:
+        depth_camera_front_camera_parent:
           Value: false
-        leftknee:
+        depth_camera_front_color_frame:
+          Value: true
+        depth_camera_front_color_optical_frame:
+          Value: true
+        depth_camera_front_depth_optical_frame:
+          Value: true
+        depth_camera_left_camera:
           Value: false
-        leftshin:
+        depth_camera_left_camera_parent:
           Value: false
-        leftheelspring:
+        depth_camera_left_color_frame:
+          Value: true
+        depth_camera_left_color_optical_frame:
+          Value: true
+        depth_camera_left_depth_optical_frame:
+          Value: true
+        depth_camera_rear_camera:
           Value: false
-        leftfoot:
+        depth_camera_rear_camera_parent:
           Value: false
-        righthiproll:
+        depth_camera_rear_color_frame:
+          Value: true
+        depth_camera_rear_color_optical_frame:
+          Value: true
+        depth_camera_rear_depth_optical_frame:
+          Value: true
+        depth_camera_right_camera:
           Value: false
-        righthipyaw:
+        depth_camera_right_camera_parent:
           Value: false
-        righthippitch:
+        depth_camera_right_color_frame:
+          Value: true
+        depth_camera_right_color_optical_frame:
+          Value: true
+        depth_camera_right_depth_optical_frame:
+          Value: true
+        docking_hatch_cover:
           Value: false
-        rightknee:
+        face_front:
           Value: false
-        rightshin:
+        face_rear:
           Value: false
-        righttarsus:
+        handle:
+          Value: true
+        hatch:
           Value: false
-        rightheelspring:
+        imu_link:
           Value: false
-        rightfoot:
+        lidar:
+          Value: false
+        lidar_cage:
+          Value: false
+        odom:
+          Value: false
+        remote:
+          Value: true
+        top_shell:
+          Value: true
+        wide_angle_camera_front_camera:
+          Value: false
+        wide_angle_camera_front_camera_parent:
+          Value: false
+        wide_angle_camera_rear_camera:
+          Value: false
+        wide_angle_camera_rear_camera_parent:
           Value: false
       Marker Alpha: 1
       Marker Scale: 1
@@ -206,23 +604,106 @@ Visualization Manager:
       Tree:
         odom:
           base:
-            lefthiproll:
-              lefthipyaw:
-                lefthippitch:
-                  leftknee:
-                    leftshin:
-                      lefttarsus:
-                        leftfoot:
+            LF_HAA:
+              LF_HIP:
+                LF_hip_fixed:
+                  LF_HFE:
+                    LF_THIGH:
+                      LF_thigh_fixed:
+                        LF_KFE:
+                          LF_SHANK:
+                            LF_shank_fixed:
+                              LF_FOOT:
                                 {}
-            righthiproll:
-              righthipyaw:
-                righthippitch:
-                  rightknee:
-                    rightshin:
-                      righttarsus:
-                        rightfoot:
+            LH_HAA:
+              LH_HIP:
+                LH_hip_fixed:
+                  LH_HFE:
+                    LH_THIGH:
+                      LH_thigh_fixed:
+                        LH_KFE:
+                          LH_SHANK:
+                            LH_shank_fixed:
+                              LH_FOOT:
+                                {}
+            RF_HAA:
+              RF_HIP:
+                RF_hip_fixed:
+                  RF_HFE:
+                    RF_THIGH:
+                      RF_thigh_fixed:
+                        RF_KFE:
+                          RF_SHANK:
+                            RF_shank_fixed:
+                              RF_FOOT:
+                                {}
+            RH_HAA:
+              RH_HIP:
+                RH_hip_fixed:
+                  RH_HFE:
+                    RH_THIGH:
+                      RH_thigh_fixed:
+                        RH_KFE:
+                          RH_SHANK:
+                            RH_shank_fixed:
+                              RH_FOOT:
                                 {}
             base_inertia:
+              {}
+            battery:
+              {}
+            bottom_shell:
+              {}
+            depth_camera_left_camera:
+              depth_camera_left_camera_parent:
+                depth_camera_left_color_frame:
+                  depth_camera_left_color_optical_frame:
+                    {}
+                depth_camera_left_depth_optical_frame:
+                  {}
+            depth_camera_right_camera:
+              depth_camera_right_camera_parent:
+                depth_camera_right_color_frame:
+                  depth_camera_right_color_optical_frame:
+                    {}
+                depth_camera_right_depth_optical_frame:
+                  {}
+            docking_hatch_cover:
+              {}
+            face_front:
+              depth_camera_front_camera:
+                depth_camera_front_camera_parent:
+                  depth_camera_front_color_frame:
+                    depth_camera_front_color_optical_frame:
+                      {}
+                  depth_camera_front_depth_optical_frame:
+                    {}
+              wide_angle_camera_front_camera:
+                wide_angle_camera_front_camera_parent:
+                  {}
+            face_rear:
+              depth_camera_rear_camera:
+                depth_camera_rear_camera_parent:
+                  depth_camera_rear_color_frame:
+                    depth_camera_rear_color_optical_frame:
+                      {}
+                  depth_camera_rear_depth_optical_frame:
+                    {}
+              wide_angle_camera_rear_camera:
+                wide_angle_camera_rear_camera_parent:
+                  {}
+            handle:
+              {}
+            hatch:
+              {}
+            imu_link:
+              {}
+            lidar_cage:
+              lidar:
+                {}
+            remote:
+              {}
+            top_shell:
               {}
       Update Interval: 0
       Value: true
@@ -261,7 +742,23 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: true
+              Marker Topic: /legged_robot/desiredFeetTrajectory/LH
+              Name: Marker
+              Namespaces:
+                {}
+              Queue Size: 100
+              Value: true
+            - Class: rviz/Marker
+              Enabled: true
               Marker Topic: /legged_robot/desiredFeetTrajectory/RF
+              Name: Marker
+              Namespaces:
+                {}
+              Queue Size: 100
+              Value: true
+            - Class: rviz/Marker
+              Enabled: true
+              Marker Topic: /legged_robot/desiredFeetTrajectory/RH
               Name: Marker
               Namespaces:
                 {}
