@@ -3,7 +3,7 @@
 ## Compiling with PinocchioV3 
 FCL breaks with pinocchiov3 ATM. Compile without it for right now. 
 ```
-catkin build ocs2_legged_robot --mem-limit 4GB -j 1
+catkin build ocs2_legged_robot
 ```
 
 ## Comment from Chenghao
