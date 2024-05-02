@@ -176,6 +176,17 @@ bool extractPreJumpTermLagrangianMetrics(const OptimalControlProblem& ocp, const
                                          std::vector<LagrangianMetricsConstRef>& lagrangianMetricsArray);
 
 /**
+ * Extracts a trajectory of the requested intermediate state soft constraint term from the input Metrics trajectory.
+ * @param [in] ocp : A const reference to the optimal control problem.
+ * @param [in] name : The name of the term.
+ * @param [in] metricsTraj : Metrics trajectory.
+ * @param [out] constraintTraj : Trajectory of const references to constraint term values.
+ * @return True if the term found in the intermediate collection.
+ */
+bool extractIntermediateTermStateSoftConstraint(const OptimalControlProblem& ocp, const std::string& name, const std::vector<Metrics>& metricsTraj,
+                                                std::vector<std::reference_wrapper<const scalar_t>>& constraintTraj);
+
+/**
  * Extracts a trajectory of the requested intermediate constraint term from the input Metrics trajectory.
  * @param [in] ocp : A const reference to the optimal control problem.
  * @param [in] name : The name of the term.

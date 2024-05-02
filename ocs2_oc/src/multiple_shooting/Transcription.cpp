@@ -42,6 +42,7 @@ Transcription setupIntermediateNode(OptimalControlProblem& optimalControlProblem
   // Results and short-hand notation
   Transcription transcription;
   auto& cost = transcription.cost;
+  auto& stateSoftConstraint = transcription.stateSoftConstraint;
   auto& dynamics = transcription.dynamics;
   auto& constraintsSize = transcription.constraintsSize;
   auto& stateEqConstraints = transcription.stateEqConstraints;
@@ -61,6 +62,9 @@ Transcription setupIntermediateNode(OptimalControlProblem& optimalControlProblem
   // Costs: Approximate the integral with forward euler
   cost = approximateCost(optimalControlProblem, t, x, u);
   cost *= dt;
+
+  // State soft constraint (Max)
+  stateSoftConstraint = extractStateSoftConstraint(optimalControlProblem, t, x);
 
   // State equality constraints
   if (!optimalControlProblem.stateEqualityConstraintPtr->empty()) {
@@ -126,6 +130,7 @@ TerminalTranscription setupTerminalNode(OptimalControlProblem& optimalControlPro
   // Results and short-hand notation
   TerminalTranscription transcription;
   auto& cost = transcription.cost;
+  auto& stateSoftConstraint = transcription.stateSoftConstraint;
   auto& constraintsSize = transcription.constraintsSize;
   auto& eqConstraints = transcription.eqConstraints;
   auto& ineqConstraints = transcription.ineqConstraints;
@@ -135,6 +140,9 @@ TerminalTranscription setupTerminalNode(OptimalControlProblem& optimalControlPro
 
   // Costs
   cost = approximateFinalCost(optimalControlProblem, t, x);
+
+  // State soft constraint (Max)
+  stateSoftConstraint = extractStateSoftConstraint(optimalControlProblem, t, x);
 
   // State equality constraints.
   if (!optimalControlProblem.finalEqualityConstraintPtr->empty()) {
@@ -157,6 +165,7 @@ EventTranscription setupEventNode(OptimalControlProblem& optimalControlProblem, 
   // Results and short-hand notation
   EventTranscription transcription;
   auto& cost = transcription.cost;
+  auto& stateSoftConstraint = transcription.stateSoftConstraint;
   auto& dynamics = transcription.dynamics;
   auto& constraintsSize = transcription.constraintsSize;
   auto& eqConstraints = transcription.eqConstraints;
@@ -173,6 +182,9 @@ EventTranscription setupEventNode(OptimalControlProblem& optimalControlProblem, 
 
   // Costs
   cost = approximateEventCost(optimalControlProblem, t, x);
+
+  // State soft constraint (Max)
+  stateSoftConstraint = extractStateSoftConstraint(optimalControlProblem, t, x);
 
   // State equality constraints.
   if (!optimalControlProblem.preJumpEqualityConstraintPtr->empty()) {

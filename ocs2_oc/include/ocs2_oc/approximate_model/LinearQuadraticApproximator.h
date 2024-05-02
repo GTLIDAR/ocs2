@@ -137,6 +137,12 @@ ScalarFunctionQuadraticApproximation approximateCost(const OptimalControlProblem
                                                      const vector_t& input);
 
 /**
+ * Compute the quadratic approximation of the state soft constraint. It is assumed that the precomputation
+ * request is already made.
+ */
+ScalarFunctionQuadraticApproximation extractStateSoftConstraint(const OptimalControlProblem& problem, const scalar_t& time, const vector_t& state);
+
+/**
  * Compute the total preJump cost (i.e. cost + softConstraints). It is assumed that the precomputation request is already made.
  */
 scalar_t computeEventCost(const OptimalControlProblem& problem, const scalar_t& time, const vector_t& state);

@@ -54,6 +54,7 @@ struct ConstraintsSize {
 struct Transcription {
   ConstraintsSize constraintsSize;
   ScalarFunctionQuadraticApproximation cost;
+  ScalarFunctionQuadraticApproximation stateSoftConstraint; // Max
   VectorFunctionLinearApproximation dynamics;
   VectorFunctionLinearApproximation stateEqConstraints;
   VectorFunctionLinearApproximation stateInputEqConstraints;
@@ -92,6 +93,7 @@ void projectTranscription(Transcription& transcription, bool extractProjectionMu
 struct TerminalTranscription {
   ConstraintsSize constraintsSize;
   ScalarFunctionQuadraticApproximation cost;
+  ScalarFunctionQuadraticApproximation stateSoftConstraint; // Max
   VectorFunctionLinearApproximation eqConstraints;
   VectorFunctionLinearApproximation ineqConstraints;
 };
@@ -112,6 +114,7 @@ TerminalTranscription setupTerminalNode(OptimalControlProblem& optimalControlPro
 struct EventTranscription {
   ConstraintsSize constraintsSize;
   ScalarFunctionQuadraticApproximation cost;
+  ScalarFunctionQuadraticApproximation stateSoftConstraint; // Max
   VectorFunctionLinearApproximation dynamics;
   VectorFunctionLinearApproximation eqConstraints;
   VectorFunctionLinearApproximation ineqConstraints;

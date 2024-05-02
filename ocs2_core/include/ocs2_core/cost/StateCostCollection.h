@@ -50,6 +50,10 @@ class StateCostCollection : public Collection<StateCost> {
   virtual ~StateCostCollection() = default;
   virtual StateCostCollection* clone() const;
 
+  /** Get state-only original constraint value */
+  scalar_t getOriginalValue(scalar_t time, const vector_t& state, const TargetTrajectories& targetTrajectories,
+                            const PreComputation& preComp) const;
+
   /** Get state-only cost value */
   virtual scalar_t getValue(scalar_t time, const vector_t& state, const TargetTrajectories& targetTrajectories,
                             const PreComputation& preComp) const;
