@@ -70,6 +70,9 @@ struct Metrics {
   // Cost
   scalar_t cost;
 
+  // State soft constraint (Max)
+  scalar_t stateSoftConstraint;
+
   // Dynamics violation
   vector_t dynamicsViolation;
 

@@ -208,6 +208,27 @@ ScalarFunctionQuadraticApproximation approximateCost(const OptimalControlProblem
   return cost;
 }
 
+// (Max)
+/******************************************************************************************************/
+/******************************************************************************************************/
+/******************************************************************************************************/
+ScalarFunctionQuadraticApproximation extractStateSoftConstraint(const OptimalControlProblem& problem, const scalar_t& time, const vector_t& state) {
+  const auto& targetTrajectories = *problem.targetTrajectoriesPtr;
+  const auto& preComputation = *problem.preComputationPtr;
+
+  ScalarFunctionQuadraticApproximation cost = ScalarFunctionQuadraticApproximation(); 
+
+  if (!problem.stateSoftConstraintPtr->empty()) 
+  {
+    cost.f = problem.stateSoftConstraintPtr->getOriginalValue(time, state, targetTrajectories, preComputation);
+    return cost;
+  } else
+  {
+    throw std::runtime_error("No state soft constraints.");
+  }
+                                                    
+}
+
 /******************************************************************************************************/
 /******************************************************************************************************/
 /******************************************************************************************************/

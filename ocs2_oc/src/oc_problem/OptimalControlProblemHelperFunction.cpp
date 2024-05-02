@@ -312,6 +312,27 @@ bool extractIntermediateTermConstraint(const OptimalControlProblem& ocp, const s
 /******************************************************************************************************/
 /******************************************************************************************************/
 /******************************************************************************************************/
+bool extractIntermediateTermStateSoftConstraint(const OptimalControlProblem& ocp, const std::string& name, const std::vector<Metrics>& metricsTraj,
+                                                std::vector<std::reference_wrapper<const scalar_t>>& constraintTraj) {
+  constraintTraj.clear();
+
+  size_t index;
+  if (ocp.stateSoftConstraintPtr->getTermIndex(name, index)) {
+    constraintTraj.reserve(metricsTraj.size());
+    for (const auto& m : metricsTraj) {
+      constraintTraj.emplace_back(m.stateSoftConstraint);
+    }
+    return true;
+
+  } else {
+    return false;
+  }
+}
+
+
+/******************************************************************************************************/
+/******************************************************************************************************/
+/******************************************************************************************************/
 bool extractIntermediateTermLagrangianMetrics(const OptimalControlProblem& ocp, const std::string& name,
                                               const std::vector<Metrics>& metricsTraj,
                                               std::vector<LagrangianMetricsConstRef>& lagrangianMetricsTraj) {

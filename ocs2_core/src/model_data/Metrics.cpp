@@ -39,6 +39,8 @@ namespace ocs2 {
 void Metrics::swap(Metrics& other) {
   // Cost
   std::swap(cost, other.cost);
+  // State Soft Constraint (Max)
+  std::swap(stateSoftConstraint, other.stateSoftConstraint);
   // Dynamics violation
   dynamicsViolation.swap(other.dynamicsViolation);
   // Equality constraints
@@ -60,6 +62,8 @@ void Metrics::swap(Metrics& other) {
 void Metrics::clear() {
   // Cost
   cost = 0.0;
+  // State Soft Constraint
+  stateSoftConstraint = 0.0;
   // Dynamics violation
   dynamicsViolation = vector_t();
   // Equality constraints
@@ -79,7 +83,9 @@ void Metrics::clear() {
 /******************************************************************************************************/
 /******************************************************************************************************/
 bool Metrics::isApprox(const Metrics& other, scalar_t prec) const {
-  return numerics::almost_eq(this->cost, other.cost, prec) && this->dynamicsViolation.isApprox(other.dynamicsViolation, prec) &&
+  return numerics::almost_eq(this->cost, other.cost, prec) &&
+         numerics::almost_eq(this->stateSoftConstraint, other.stateSoftConstraint, prec) && // Max 
+         this->dynamicsViolation.isApprox(other.dynamicsViolation, prec) &&
          toVector(this->stateEqConstraint).isApprox(toVector(other.stateEqConstraint), prec) &&
          toVector(this->stateInputEqConstraint).isApprox(toVector(other.stateInputEqConstraint), prec) &&
          toVector(this->stateIneqConstraint).isApprox(toVector(other.stateIneqConstraint), prec) &&
@@ -218,6 +224,10 @@ Metrics interpolate(const index_alpha_t& indexAlpha, const std::vector<Metrics>&
   // cost
   out.cost =
       interpolate(indexAlpha, dataArray, [](const std::vector<Metrics>& array, size_t t) -> const scalar_t& { return array[t].cost; });
+
+  // State soft constraint
+  out.stateSoftConstraint =
+      interpolate(indexAlpha, dataArray, [](const std::vector<Metrics>& array, size_t t) -> const scalar_t& { return array[t].stateSoftConstraint; });
 
   // dynamics violation
   out.dynamicsViolation = interpolate(

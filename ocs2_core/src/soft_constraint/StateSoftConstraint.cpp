@@ -26,7 +26,7 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ******************************************************************************/
-
+#include <iostream>
 #include <ocs2_core/soft_constraint/StateSoftConstraint.h>
 
 namespace ocs2 {
@@ -62,6 +62,15 @@ StateSoftConstraint* StateSoftConstraint::clone() const {
 /******************************************************************************************************/
 bool StateSoftConstraint::isActive(scalar_t time) const {
   return constraintPtr_->isActive(time);
+}
+
+/******************************************************************************************************/
+/******************************************************************************************************/
+/******************************************************************************************************/
+scalar_t StateSoftConstraint::getOriginalValue(scalar_t time, const vector_t& state, const TargetTrajectories& /* targetTrajectories */,
+                          const PreComputation& preComp) const {
+  std::cout << "    original constraint val at t = " << time << " <<: " << constraintPtr_->getValue(time, state, preComp) << std::endl;
+  return constraintPtr_->getValue(time, state, preComp)[0];
 }
 
 /******************************************************************************************************/
