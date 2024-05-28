@@ -316,7 +316,7 @@ bool extractIntermediateTermStateSoftConstraint(const OptimalControlProblem& ocp
                                                 std::vector<std::reference_wrapper<const scalar_t>>& constraintTraj) {
   constraintTraj.clear();
 
-  size_t index;
+  size_t index; // not actually using because state soft constraint is scalar
   if (ocp.stateSoftConstraintPtr->getTermIndex(name, index)) {
     constraintTraj.reserve(metricsTraj.size());
     for (const auto& m : metricsTraj) {

@@ -175,6 +175,15 @@ scalar_t computeCost(const OptimalControlProblem& problem, const scalar_t& time,
   return cost;
 }
 
+scalar_t computeStateSoftConstraint(const OptimalControlProblem& problem, const scalar_t& time, const vector_t& state)
+{
+  const auto& targetTrajectories = *problem.targetTrajectoriesPtr;
+  const auto& preComputation = *problem.preComputationPtr;
+
+  auto stateSoftConstraint = problem.stateSoftConstraintPtr->getOriginalValue(time, state, targetTrajectories, preComputation);
+  return stateSoftConstraint;
+}
+
 /******************************************************************************************************/
 /******************************************************************************************************/
 /******************************************************************************************************/
@@ -298,6 +307,9 @@ Metrics computeIntermediateMetrics(OptimalControlProblem& problem, const scalar_
 
   // Cost
   metrics.cost = computeCost(problem, time, state, input);
+
+  // State soft constraint
+  metrics.stateSoftConstraint = computeStateSoftConstraint(problem, time, state);
 
   // Dynamics violation
   metrics.dynamicsViolation = std::move(dynamicsViolation);

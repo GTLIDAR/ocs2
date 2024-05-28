@@ -42,6 +42,9 @@ Metrics computeMetrics(const Transcription& transcription) {
   // Cost
   metrics.cost = transcription.cost.f;
 
+  // State soft constraint
+  metrics.stateSoftConstraint = transcription.stateSoftConstraint.f;
+
   // Dynamics
   metrics.dynamicsViolation = transcription.dynamics.f;
 

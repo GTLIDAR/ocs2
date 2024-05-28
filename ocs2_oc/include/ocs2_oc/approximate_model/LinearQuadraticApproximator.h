@@ -130,6 +130,11 @@ inline ModelData approximateFinalLQ(OptimalControlProblem& problem, const scalar
 scalar_t computeCost(const OptimalControlProblem& problem, const scalar_t& time, const vector_t& state, const vector_t& input);
 
 /**
+ * Compute the intermediate state soft constraint. It is assumed that the precomputation request is already made.
+ */
+scalar_t computeStateSoftConstraint(const OptimalControlProblem& problem, const scalar_t& time, const vector_t& state);
+
+/**
  * Compute the quadratic approximation of the total intermediate cost (i.e. cost + softConstraints). It is assumed that the precomputation
  * request is already made.
  */
