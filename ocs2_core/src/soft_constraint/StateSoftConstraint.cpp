@@ -70,9 +70,9 @@ bool StateSoftConstraint::isActive(scalar_t time) const {
 scalar_t StateSoftConstraint::getOriginalValue(scalar_t time, const vector_t& state, const TargetTrajectories& /* targetTrajectories */,
                           const PreComputation& preComp) const 
 {
-  std::stringstream ss;
-  ss << "    original constraint val at t = " << time << ": " << constraintPtr_->getValue(time, state, preComp) << "\n";
-  std::cout << ss.str() << std::endl;
+  // std::stringstream ss;
+  // ss << "    original constraint val at t = " << time << ": " << constraintPtr_->getValue(time, state, preComp)[0] << "\n";
+  // std::cout << ss.str() << std::endl;
 
   return constraintPtr_->getValue(time, state, preComp)[0];
 }
