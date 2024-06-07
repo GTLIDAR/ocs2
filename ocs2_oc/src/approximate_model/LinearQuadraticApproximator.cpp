@@ -230,11 +230,11 @@ ScalarFunctionQuadraticApproximation extractStateSoftConstraint(const OptimalCon
   if (!problem.stateSoftConstraintPtr->empty()) 
   {
     cost.f = problem.stateSoftConstraintPtr->getOriginalValue(time, state, targetTrajectories, preComputation);
-    return cost;
   } else
   {
-    throw std::runtime_error("No state soft constraints.");
+    // std::cout << "No state soft constraints." << std::endl;
   }
+  return cost;
                                                     
 }
 
