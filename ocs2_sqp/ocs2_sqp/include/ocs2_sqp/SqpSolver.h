@@ -92,6 +92,8 @@ class SqpSolver : public SolverBase {
 
   scalar_t getTotalTimeInMilliseconds() const;
 
+  void setInitialGuess(const PrimalSolution & primalSolution);
+
  private:
   void runImpl(scalar_t initTime, const vector_t& initState, scalar_t finalTime) override;
 

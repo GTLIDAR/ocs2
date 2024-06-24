@@ -99,6 +99,11 @@ void SqpSolver::reset() {
   computeControllerTimer_.reset();
 }
 
+void SqpSolver::setInitialGuess(const PrimalSolution & primalSolution)
+{
+  primalSolution_ = primalSolution; 
+}
+
 std::string SqpSolver::getBenchmarkingInformation() const {
   const auto linearQuadraticApproximationTotal = linearQuadraticApproximationTimer_.getTotalInMilliseconds();
   const auto solveQpTotal = solveQpTimer_.getTotalInMilliseconds();
