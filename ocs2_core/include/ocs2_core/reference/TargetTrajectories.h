@@ -30,17 +30,25 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #pragma once
 
 #include <ostream>
+#include <iostream>
 
 #include "ocs2_core/Types.h"
+
 
 namespace ocs2 {
 
 /**
  * This class is an interface class for the user defined target trajectories.
  */
-struct TargetTrajectories {
+struct TargetTrajectories 
+{
   explicit TargetTrajectories(size_t size = 0);
-  TargetTrajectories(scalar_array_t desiredTimeTrajectory, vector_array_t desiredStateTrajectory,
+  TargetTrajectories(scalar_array_t desiredTimeTrajectory, 
+                      vector_array_t desiredStateTrajectory,
+                      vector_array_t desiredInputTrajectory = vector_array_t());
+  TargetTrajectories(vector_array_t desiredTerrainNormalsTrajectory,
+                     scalar_array_t desiredTimeTrajectory, 
+                     vector_array_t desiredStateTrajectory,
                      vector_array_t desiredInputTrajectory = vector_array_t());
   void clear();
   bool empty() const { return timeTrajectory.empty() || stateTrajectory.empty(); }
@@ -51,10 +59,12 @@ struct TargetTrajectories {
 
   vector_t getDesiredState(scalar_t time) const;
   vector_t getDesiredInput(scalar_t time) const;
+  vector_t getDesiredNormal(scalar_t time, size_t contactPointIndex) const;
 
   scalar_array_t timeTrajectory;
   vector_array_t stateTrajectory;
   vector_array_t inputTrajectory;
+  vector_array_t terrainNormalsTrajectory; 
 };
 
 void swap(TargetTrajectories& lh, TargetTrajectories& rh);

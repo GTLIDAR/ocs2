@@ -37,46 +37,91 @@ namespace ocs2 {
 /******************************************************************************************************/
 /******************************************************************************************************/
 /***************************************************************************************************** */
-TargetTrajectories::TargetTrajectories(size_t size) : timeTrajectory(size), stateTrajectory(size), inputTrajectory(size) {}
+TargetTrajectories::TargetTrajectories(size_t size) : timeTrajectory(size), 
+                                                      stateTrajectory(size), 
+                                                      inputTrajectory(size), 
+                                                      terrainNormalsTrajectory(size) {}
 
 /******************************************************************************************************/
 /******************************************************************************************************/
 /***************************************************************************************************** */
-TargetTrajectories::TargetTrajectories(scalar_array_t desiredTimeTrajectory, vector_array_t desiredStateTrajectory,
-                                       vector_array_t desiredInputTrajectory)
+TargetTrajectories::TargetTrajectories(scalar_array_t desiredTimeTrajectory, 
+                                        vector_array_t desiredStateTrajectory,
+                                        vector_array_t desiredInputTrajectory)
     : timeTrajectory(std::move(desiredTimeTrajectory)),
       stateTrajectory(std::move(desiredStateTrajectory)),
-      inputTrajectory(std::move(desiredInputTrajectory)) {
+      inputTrajectory(std::move(desiredInputTrajectory)) 
+{
+  // std::cout << "[TargetTrajectories::TargetTrajectories(3) called]" << std::endl;
+
   assert(stateTrajectory.size() == timeTrajectory.size());
-  if (!inputTrajectory.empty()) {
+
+  if (!inputTrajectory.empty())
     assert(inputTrajectory.size() == timeTrajectory.size());
-  }
+
+  terrainNormalsTrajectory.clear();
+  vector_t terrainNormals(12); // stored as 3D orientations (RPY)
+  terrainNormals << 0.0, 0.0, 0.0, // FL
+                    0.0, 0.0, 0.0, // FR
+                    0.0, 0.0, 0.0, // BL
+                    0.0, 0.0, 0.0; // BR
+  terrainNormalsTrajectory.resize(timeTrajectory.size());
+  for (int i = 0; i < timeTrajectory.size(); i++)
+    terrainNormalsTrajectory[0] = terrainNormals;
+
+  assert(terrainNormalsTrajectory.size() == timeTrajectory.size());
+}
+
+TargetTrajectories::TargetTrajectories(vector_array_t desiredTerrainNormalsTrajectory,
+                                        scalar_array_t desiredTimeTrajectory, 
+                                        vector_array_t desiredStateTrajectory,
+                                        vector_array_t desiredInputTrajectory)
+    : terrainNormalsTrajectory(std::move(desiredTerrainNormalsTrajectory)),
+      timeTrajectory(std::move(desiredTimeTrajectory)),
+      stateTrajectory(std::move(desiredStateTrajectory)),
+      inputTrajectory(std::move(desiredInputTrajectory)) 
+{
+  // std::cout << "[TargetTrajectories::TargetTrajectories(4) called]" << std::endl;
+
+  assert(stateTrajectory.size() == timeTrajectory.size());
+
+  if (!inputTrajectory.empty())
+    assert(inputTrajectory.size() == timeTrajectory.size());
+
+  if (!terrainNormalsTrajectory.empty())
+    assert(terrainNormalsTrajectory.size() == timeTrajectory.size());
 }
 
 /******************************************************************************************************/
 /******************************************************************************************************/
 /***************************************************************************************************** */
-void TargetTrajectories::clear() {
+void TargetTrajectories::clear() 
+{
   timeTrajectory.clear();
   stateTrajectory.clear();
   inputTrajectory.clear();
+  terrainNormalsTrajectory.clear();
 }
 
 /******************************************************************************************************/
 /******************************************************************************************************/
 /***************************************************************************************************** */
-bool TargetTrajectories::operator==(const TargetTrajectories& other) {
+bool TargetTrajectories::operator==(const TargetTrajectories& other) 
+{
   return this->timeTrajectory == other.timeTrajectory && this->stateTrajectory == other.stateTrajectory &&
-         this->inputTrajectory == other.inputTrajectory;
+         this->inputTrajectory == other.inputTrajectory && this->terrainNormalsTrajectory == other.terrainNormalsTrajectory;
 }
 
 /******************************************************************************************************/
 /******************************************************************************************************/
 /***************************************************************************************************** */
-vector_t TargetTrajectories::getDesiredState(scalar_t time) const {
-  if (this->empty()) {
+vector_t TargetTrajectories::getDesiredState(scalar_t time) const 
+{
+  if (this->empty()) 
+  {
     throw std::runtime_error("[TargetTrajectories] TargetTrajectories is empty!");
-  } else {
+  } else 
+  {
     return LinearInterpolation::interpolate(time, timeTrajectory, stateTrajectory);
   }
 }
@@ -84,33 +129,59 @@ vector_t TargetTrajectories::getDesiredState(scalar_t time) const {
 /******************************************************************************************************/
 /******************************************************************************************************/
 /***************************************************************************************************** */
-vector_t TargetTrajectories::getDesiredInput(scalar_t time) const {
-  if (this->empty()) {
+vector_t TargetTrajectories::getDesiredInput(scalar_t time) const 
+{
+  if (this->empty()) 
+  {
     throw std::runtime_error("[TargetTrajectories] TargetTrajectories is empty!");
-  } else if (inputTrajectory.empty()) {
+  } else if (inputTrajectory.empty()) 
+  {
     throw std::runtime_error("[TargetTrajectories] TargetTrajectories does not have inputTrajectory!");
-  } else {
+  } else 
+  {
     return LinearInterpolation::interpolate(time, timeTrajectory, inputTrajectory);
+  }
+}
+
+// NEED SLERP HERE?
+vector_t TargetTrajectories::getDesiredNormal(scalar_t time, size_t contactPointIndex) const
+{
+  // std::cout << "[TargetTrajectories::getDesiredNormal]" << std::endl;
+
+  if (this->empty()) 
+  {
+    throw std::runtime_error("[TargetTrajectories] TargetTrajectories is empty!");
+  } else if (terrainNormalsTrajectory.empty()) 
+  {
+    throw std::runtime_error("[TargetTrajectories] TargetTrajectories does not have terrainNormalsTrajectory!");
+  } else 
+  {
+    return LinearInterpolation::interpolate(time, timeTrajectory, terrainNormalsTrajectory).segment(contactPointIndex*3, 3); // 
   }
 }
 
 /******************************************************************************************************/
 /******************************************************************************************************/
 /***************************************************************************************************** */
-void swap(TargetTrajectories& lh, TargetTrajectories& rh) {
+void swap(TargetTrajectories& lh, TargetTrajectories& rh) 
+{
   lh.timeTrajectory.swap(rh.timeTrajectory);
   lh.stateTrajectory.swap(rh.stateTrajectory);
   lh.inputTrajectory.swap(rh.inputTrajectory);
+  lh.terrainNormalsTrajectory.swap(rh.terrainNormalsTrajectory);
 }
 
 /******************************************************************************************************/
 /******************************************************************************************************/
 /***************************************************************************************************** */
-std::ostream& operator<<(std::ostream& out, const TargetTrajectories& targetTrajectories) {
-  for (size_t i = 0; i < targetTrajectories.size(); i++) {
+std::ostream& operator<<(std::ostream& out, const TargetTrajectories& targetTrajectories) 
+{
+  for (size_t i = 0; i < targetTrajectories.size(); i++) 
+  {
     out << "time: " << targetTrajectories.timeTrajectory[i] << "\n";
-    out << "state: [" << toDelimitedString(targetTrajectories.stateTrajectory[i]) << "]\n";
-    out << "input: [" << toDelimitedString(targetTrajectories.inputTrajectory[i]) << "]\n";
+    out << "state:   [" << toDelimitedString(targetTrajectories.stateTrajectory[i]) << "]\n";
+    out << "normals: [" << toDelimitedString(targetTrajectories.terrainNormalsTrajectory[i]) << "]\n";
+    out << "input:   [" << toDelimitedString(targetTrajectories.inputTrajectory[i]) << "]\n";
   }  // end of i loop
 
   return out;

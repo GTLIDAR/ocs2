@@ -184,33 +184,50 @@ ocs2_msgs::mpc_target_trajectories createTargetTrajectoriesMsg(const TargetTraje
 /******************************************************************************************************/
 /******************************************************************************************************/
 /******************************************************************************************************/
-TargetTrajectories readTargetTrajectoriesMsg(const ocs2_msgs::mpc_target_trajectories& targetTrajectoriesMsg) {
+TargetTrajectories readTargetTrajectoriesMsg(const ocs2_msgs::mpc_target_trajectories& targetTrajectoriesMsg) 
+{
+  // std::cout << "readTargetTrajectoriesMsg()" << std::endl;
+
   size_t N = targetTrajectoriesMsg.stateTrajectory.size();
-  if (N == 0) {
+  if (N == 0)
     throw std::runtime_error("An empty target trajectories message is received.");
-  }
 
   // state and time
   scalar_array_t desiredTimeTrajectory(N);
   vector_array_t desiredStateTrajectory(N);
-  for (size_t i = 0; i < N; i++) {
+  vector_array_t desiredTerrainNormalsTrajectory(N);
+  Eigen::VectorXf defaultNormals(12);
+  defaultNormals << 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0; // stored as 3D orientations (RPY)
+  for (size_t i = 0; i < N; i++) 
+  {
     desiredTimeTrajectory[i] = targetTrajectoriesMsg.timeTrajectory[i];
 
     desiredStateTrajectory[i] = Eigen::Map<const Eigen::VectorXf>(targetTrajectoriesMsg.stateTrajectory[i].value.data(),
                                                                   targetTrajectoriesMsg.stateTrajectory[i].value.size())
                                     .cast<scalar_t>();
+    
+    if (targetTrajectoriesMsg.terrainNormalsTrajectory.size() > 0)
+    {
+      desiredTerrainNormalsTrajectory[i] = Eigen::Map<const Eigen::VectorXf>(targetTrajectoriesMsg.terrainNormalsTrajectory[i].value.data(),
+                                                                              targetTrajectoriesMsg.terrainNormalsTrajectory[i].value.size())
+                                                                              .cast<scalar_t>();
+    } else
+    {
+      desiredTerrainNormalsTrajectory[i] = defaultNormals.cast<scalar_t>();
+    }
   }  // end of i loop
 
   // input
   N = targetTrajectoriesMsg.inputTrajectory.size();
   vector_array_t desiredInputTrajectory(N);
-  for (size_t i = 0; i < N; i++) {
+  for (size_t i = 0; i < N; i++) 
+  {
     desiredInputTrajectory[i] = Eigen::Map<const Eigen::VectorXf>(targetTrajectoriesMsg.inputTrajectory[i].value.data(),
                                                                   targetTrajectoriesMsg.inputTrajectory[i].value.size())
                                     .cast<scalar_t>();
   }  // end of i loop
 
-  return {desiredTimeTrajectory, desiredStateTrajectory, desiredInputTrajectory};
+  return {desiredTerrainNormalsTrajectory, desiredTimeTrajectory, desiredStateTrajectory, desiredInputTrajectory};
 }
 
 /******************************************************************************************************/

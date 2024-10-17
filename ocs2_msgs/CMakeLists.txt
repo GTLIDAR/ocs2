@@ -11,6 +11,7 @@ add_message_files(
   FILES
     mpc_state.msg
     mpc_input.msg
+    mpc_normals.msg
     mode_schedule.msg
     mpc_observation.msg
     mpc_performance_indices.msg
