@@ -57,7 +57,8 @@ void RosReferenceManager::subscribe(ros::NodeHandle& nodeHandle) {
   modeScheduleSubscriber_ = nodeHandle.subscribe<ocs2_msgs::mode_schedule>(topicPrefix_ + "_mode_schedule", 1, modeScheduleCallback);
 
   // TargetTrajectories
-  auto targetTrajectoriesCallback = [this](const ocs2_msgs::mpc_target_trajectories::ConstPtr& msg) {
+  auto targetTrajectoriesCallback = [this](const ocs2_msgs::mpc_target_trajectories::ConstPtr& msg) 
+  {
     auto targetTrajectories = ros_msg_conversions::readTargetTrajectoriesMsg(*msg);
     referenceManagerPtr_->setTargetTrajectories(std::move(targetTrajectories));
   };

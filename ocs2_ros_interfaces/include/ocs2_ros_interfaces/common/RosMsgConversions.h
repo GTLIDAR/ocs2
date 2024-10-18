@@ -44,6 +44,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <ocs2_msgs/mpc_observation.h>
 #include <ocs2_msgs/mpc_performance_indices.h>
 #include <ocs2_msgs/mpc_target_trajectories.h>
+#include <ocs2_msgs/mpc_target_normals.h>
 #include <ocs2_msgs/multiplier.h>
 
 namespace ocs2 {

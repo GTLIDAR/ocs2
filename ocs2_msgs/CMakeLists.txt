@@ -16,6 +16,7 @@ add_message_files(
     mpc_observation.msg
     mpc_performance_indices.msg
     mpc_target_trajectories.msg
+    mpc_target_normals.msg
     controller_data.msg
     mpc_flattened_controller.msg
     lagrangian_metrics.msg

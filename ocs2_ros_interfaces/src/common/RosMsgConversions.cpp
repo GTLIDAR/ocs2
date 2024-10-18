@@ -153,7 +153,8 @@ PerformanceIndex readPerformanceIndicesMsg(const ocs2_msgs::mpc_performance_indi
 /******************************************************************************************************/
 /******************************************************************************************************/
 /******************************************************************************************************/
-ocs2_msgs::mpc_target_trajectories createTargetTrajectoriesMsg(const TargetTrajectories& targetTrajectories) {
+ocs2_msgs::mpc_target_trajectories createTargetTrajectoriesMsg(const TargetTrajectories& targetTrajectories) 
+{
   ocs2_msgs::mpc_target_trajectories targetTrajectoriesMsg;
   const auto& timeTrajectory = targetTrajectories.timeTrajectory;
   const auto& stateTrajectory = targetTrajectories.stateTrajectory;
@@ -186,8 +187,6 @@ ocs2_msgs::mpc_target_trajectories createTargetTrajectoriesMsg(const TargetTraje
 /******************************************************************************************************/
 TargetTrajectories readTargetTrajectoriesMsg(const ocs2_msgs::mpc_target_trajectories& targetTrajectoriesMsg) 
 {
-  // std::cout << "readTargetTrajectoriesMsg()" << std::endl;
-
   size_t N = targetTrajectoriesMsg.stateTrajectory.size();
   if (N == 0)
     throw std::runtime_error("An empty target trajectories message is received.");
@@ -195,9 +194,6 @@ TargetTrajectories readTargetTrajectoriesMsg(const ocs2_msgs::mpc_target_traject
   // state and time
   scalar_array_t desiredTimeTrajectory(N);
   vector_array_t desiredStateTrajectory(N);
-  vector_array_t desiredTerrainNormalsTrajectory(N);
-  Eigen::VectorXf defaultNormals(12);
-  defaultNormals << 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0; // stored as 3D orientations (RPY)
   for (size_t i = 0; i < N; i++) 
   {
     desiredTimeTrajectory[i] = targetTrajectoriesMsg.timeTrajectory[i];
@@ -205,16 +201,6 @@ TargetTrajectories readTargetTrajectoriesMsg(const ocs2_msgs::mpc_target_traject
     desiredStateTrajectory[i] = Eigen::Map<const Eigen::VectorXf>(targetTrajectoriesMsg.stateTrajectory[i].value.data(),
                                                                   targetTrajectoriesMsg.stateTrajectory[i].value.size())
                                     .cast<scalar_t>();
-    
-    if (targetTrajectoriesMsg.terrainNormalsTrajectory.size() > 0)
-    {
-      desiredTerrainNormalsTrajectory[i] = Eigen::Map<const Eigen::VectorXf>(targetTrajectoriesMsg.terrainNormalsTrajectory[i].value.data(),
-                                                                              targetTrajectoriesMsg.terrainNormalsTrajectory[i].value.size())
-                                                                              .cast<scalar_t>();
-    } else
-    {
-      desiredTerrainNormalsTrajectory[i] = defaultNormals.cast<scalar_t>();
-    }
   }  // end of i loop
 
   // input
@@ -227,7 +213,8 @@ TargetTrajectories readTargetTrajectoriesMsg(const ocs2_msgs::mpc_target_traject
                                     .cast<scalar_t>();
   }  // end of i loop
 
-  return {desiredTerrainNormalsTrajectory, desiredTimeTrajectory, desiredStateTrajectory, desiredInputTrajectory};
+  // desiredTerrainNormalsTrajectory, 
+  return {desiredTimeTrajectory, desiredStateTrajectory, desiredInputTrajectory};
 }
 
 /******************************************************************************************************/
