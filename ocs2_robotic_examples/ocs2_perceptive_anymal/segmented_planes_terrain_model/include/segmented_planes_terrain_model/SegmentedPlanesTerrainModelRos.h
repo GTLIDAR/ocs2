@@ -9,12 +9,15 @@
 #include <ros/ros.h>
 
 #include <sensor_msgs/PointCloud2.h>
+#include <visualization_msgs/MarkerArray.h>
 
 #include <ocs2_core/misc/Benchmark.h>
+#include <ocs2_ros_interfaces/visualization/VisualizationColors.h>
 
 #include <convex_plane_decomposition_msgs/PlanarTerrain.h>
 
 #include "SegmentedPlanesTerrainModel.h"
+#include "SegmentedPlanesTerrainVisualization.h"
 
 namespace switched_model {
 
@@ -38,6 +41,7 @@ class SegmentedPlanesTerrainModelRos {
 
   ros::Subscriber terrainSubscriber_;
   ros::Publisher distanceFieldPublisher_;
+  ros::Publisher planarRegionsPublisher_;
 
   std::mutex updateMutex_;
   std::atomic_bool terrainUpdated_;
