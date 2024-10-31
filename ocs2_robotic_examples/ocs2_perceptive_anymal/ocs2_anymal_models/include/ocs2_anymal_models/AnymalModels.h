@@ -12,7 +12,7 @@
 
 namespace anymal {
 
-enum class AnymalModel { Camel };
+enum class AnymalModel { Camel, Go2 };
 
 std::string toString(AnymalModel model);
 

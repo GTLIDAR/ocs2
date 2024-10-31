@@ -1,6 +1,6 @@
 <launch>
-    <arg name="robot_name"                          default="anymal_c" />
-    <arg name="config_name"                         default="c_series" />
+    <arg name="robot_name"                          default="go2" />
+    <arg name="config_name"                         default="go2" />
     <arg name="description_name"                    default="ocs2_anymal_description"/>
     <arg name="perception_parameter_file"           default="$(find convex_plane_decomposition_ros)/config/parameters.yaml" />
 

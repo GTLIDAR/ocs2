@@ -13,4 +13,10 @@
     <param name="$(arg description_name)" textfile="$(find ocs2_anymal_models)/urdf/anymal_camel_rsl.urdf"/>
   </group>
 
+  <!-- Load Go2 description -->
+  <group if="$(eval arg('robot_name') == 'go2')">
+    <param name="$(arg description_name)" textfile="$(find ocs2_anymal_models)/urdf/go2.urdf"/>
+  </group>
+
+
 </launch>

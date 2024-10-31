@@ -17,12 +17,14 @@
 namespace anymal {
 
 std::string toString(AnymalModel model) {
-  static const std::unordered_map<AnymalModel, std::string> map{{AnymalModel::Camel, "camel"}};
+  static const std::unordered_map<AnymalModel, std::string> map{{AnymalModel::Camel, "camel"},
+                                                                {AnymalModel::Go2, "go2"}};
   return map.at(model);
 }
 
 AnymalModel stringToAnymalModel(const std::string& name) {
-  static const std::unordered_map<std::string, AnymalModel> map{{"camel", AnymalModel::Camel}};
+  static const std::unordered_map<std::string, AnymalModel> map{{"camel", AnymalModel::Camel},
+                                                                {"go2", AnymalModel::Go2}};
   return map.at(name);
 }
 
@@ -30,6 +32,8 @@ std::string getUrdfPath(AnymalModel model) {
   switch (model) {
     case AnymalModel::Camel:
       return getPath() + "/urdf/anymal_camel_rsl.urdf";
+    case AnymalModel::Go2:
+      return getPath() + "/urdf/go2.urdf";
     default:
       throw std::runtime_error("[AnymalModels] no default urdf available");
   }

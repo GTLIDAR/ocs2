@@ -38,15 +38,20 @@ int main(int argc, char* argv[]) {
 
   const bool use_ros = false;
 
-  std::string urdfString = getUrdfString(anymal::AnymalModel::Camel);
-  std::string configName = "c_series";
-  const std::string robotName = "anymal";
+  std::string urdfString = getUrdfString(anymal::AnymalModel::Go2);
+
+  std::cout << "urdfString: " << urdfString << std::endl;
+
+  std::string configName = "go2";
+  // const std::string robotName = "anymal";
 
   ros::init(argc, argv, "anymal_perceptive_mpc_demo");
   ros::NodeHandle nodeHandle;
 
   ros::param::get("ocs2_anymal_description", urdfString);
   nodeHandle.getParam("/config_name", configName);
+
+  std::cout << "urdfString: " << urdfString << std::endl;
 
   convex_plane_decomposition::PlaneDecompositionPipeline::Config perceptionConfig;
   perceptionConfig.preprocessingParameters =
@@ -116,6 +121,8 @@ int main(int argc, char* argv[]) {
   command.yawRate = 0.0;
   command.headingVelocity = forwardVelocity;
   command.lateralVelocity = 0.0;
+
+  std::cout << "command.baseHeight: " << command.baseHeight << std::endl;
 
   // ====== Run the perception pipeline ========
   convex_plane_decomposition::PlaneDecompositionPipeline planeDecompositionPipeline(perceptionConfig);
@@ -297,7 +304,9 @@ int main(int argc, char* argv[]) {
   std::cout << "max Equality constr: " << maxEquality << "\n";
 
   // ====== Visualize ==========
-  QuadrupedVisualizer visualizer(anymalInterface->getKinematicModel(), anymalInterface->getJointNames(), anymalInterface->getBaseName(),
+  QuadrupedVisualizer visualizer(anymalInterface->getKinematicModel(), 
+                                  anymalInterface->getJointNames(), 
+                                  anymalInterface->getBaseName(),
                                  nodeHandle);
   ros::Publisher elevationmapPublisher = nodeHandle.advertise<grid_map_msgs::GridMap>("elevation_map", 1);
   ros::Publisher filteredmapPublisher = nodeHandle.advertise<grid_map_msgs::GridMap>("filtered_map", 1);
