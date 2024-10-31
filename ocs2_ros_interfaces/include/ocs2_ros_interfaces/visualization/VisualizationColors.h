@@ -33,7 +33,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 namespace ocs2 {
 
-enum class Color { blue, orange, yellow, purple, green, red, black, random };
+enum class Color { blue, orange, yellow, purple, green, red, black };
 
 std::array<double, 3> getRGB(Color color);
 
