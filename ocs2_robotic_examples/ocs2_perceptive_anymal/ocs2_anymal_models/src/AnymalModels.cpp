@@ -39,6 +39,16 @@ std::string getUrdfPath(AnymalModel model) {
   }
 }
 
+std::string getUrdfString(const std::string & urdfPath) {
+  std::ifstream stream(urdfPath.c_str());
+  if (!stream) {
+    throw std::runtime_error("File " + urdfPath + " does not exist");
+  }
+
+  std::string xml_str((std::istreambuf_iterator<char>(stream)), std::istreambuf_iterator<char>());
+  return xml_str;
+}
+
 std::string getUrdfString(AnymalModel model) {
   const auto path = getUrdfPath(model);
   std::ifstream stream(path.c_str());
