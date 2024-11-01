@@ -48,7 +48,7 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & marke
   // Mark the surface normal
   const vector3_t surfaceNormal = normalLength * surfaceNormalInWorld(convexTerrain.plane);
 
-  std::cout << "    surfaceNormal = " << surfaceNormal.transpose() << std::endl;
+  // std::cout << "    surfaceNormal = " << surfaceNormal.transpose() << std::endl;
 
   auto normalMsg = ocs2::getArrowAtPointMsg(surfaceNormal, convexTerrain.plane.positionInWorld, color);
   normalMsg.color = regionColor;

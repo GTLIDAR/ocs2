@@ -143,7 +143,7 @@ int main(int argc, char* argv[]) {
   const double nominalStanceWidthLateral = 2.0 * (std::abs(baseToHipInBase.y()) + 0.10);
 
   BaseReferenceState initialBaseState{stanceTime, getPositionInOrigin(getBasePose(initSystemState)),
-                                      getOrientation(getBasePose(initSystemState))};
+                                                  getOrientation(getBasePose(initSystemState))};
 
   BaseReferenceTrajectory terrainAdaptedBaseReference;
   if (adaptReferenceToTerrain) {

@@ -65,7 +65,7 @@ void SegmentedPlanesTerrainModelRos::callback(const convex_plane_decomposition_m
 {
   callbackTimer_.startTimer();
 
-  std::cout << "[SegmentedPlanesTerrainModelRos::callback]" << std::endl;
+  // std::cout << "[SegmentedPlanesTerrainModelRos::callback]" << std::endl;
   
   // Read terrain
   auto terrainPtr = std::make_unique<SegmentedPlanesTerrainModel>(convex_plane_decomposition::fromMessage(*msg));
@@ -103,14 +103,14 @@ void SegmentedPlanesTerrainModelRos::callback(const convex_plane_decomposition_m
     const auto& color = ocs2::Color::black;
     const auto& linewidth = 0.02;
 
-    std::cout << "region " << counter << std::endl;
+    // std::cout << "region " << counter << std::endl;
     
-    std::cout << "    region.transformPlaneToWorld.translation() = " << region.transformPlaneToWorld.translation().transpose() << std::endl;
+    // std::cout << "    region.transformPlaneToWorld.translation() = " << region.transformPlaneToWorld.translation().transpose() << std::endl;
 
     const auto& convexTerrain = terrainPtr_->getConvexTerrainAtPositionInWorld(region.transformPlaneToWorld.translation(), 
                                                                               [](const vector3_t&){return 0.0;});
 
-    std::cout << "    convexTerrain.plane.positionInWorld = " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
+    // std::cout << "    convexTerrain.plane.positionInWorld = " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
 
     addConvexTerrainMarkerToMarkerArray(markerArray, 
                                           convexTerrain, 
