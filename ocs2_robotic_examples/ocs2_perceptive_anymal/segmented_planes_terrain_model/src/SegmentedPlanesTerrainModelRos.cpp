@@ -98,33 +98,33 @@ void SegmentedPlanesTerrainModelRos::callback(const convex_plane_decomposition_m
   // std::cout << "        terrainPtr_->planarTerrain().planarRegions.size(): " << terrainPtr_->planarTerrain().planarRegions.size() << std::endl;
 
   // Visualize regions
-  // const auto& planarRegions = terrainPtr_->planarTerrain().planarRegions;
-  // visualization_msgs::MarkerArray markerArray;
+  const auto& planarRegions = terrainPtr_->planarTerrain().planarRegions;
+  visualization_msgs::MarkerArray markerArray;
 
-  // int counter = 0;
-  // for (const auto & region : planarRegions)
-  // {
-  //   const auto& normalLength = 0.1;
-  //   const auto& color = ocs2::Color::black;
-  //   const auto& linewidth = 0.02;
+  int counter = 0;
+  for (const auto & region : planarRegions)
+  {
+    const auto& normalLength = 0.1;
+    const auto& color = ocs2::Color::black;
+    const auto& linewidth = 0.02;
 
-  //   // std::cout << "region " << counter << std::endl;
+    // std::cout << "region " << counter << std::endl;
     
-  //   // std::cout << "    region.transformPlaneToWorld.translation() = " << region.transformPlaneToWorld.translation().transpose() << std::endl;
+    // std::cout << "    region.transformPlaneToWorld.translation() = " << region.transformPlaneToWorld.translation().transpose() << std::endl;
 
-  //   const auto& convexTerrain = terrainPtr_->getConvexTerrainAtPositionInWorld(region.transformPlaneToWorld.translation(), 
-  //                                                                             [](const vector3_t&){return 0.0;});
+    const auto& convexTerrain = terrainPtr_->getConvexTerrainAtPositionInWorld(region.transformPlaneToWorld.translation(), 
+                                                                              [](const vector3_t&){return 0.0;});
 
-  //   // std::cout << "    convexTerrain.plane.positionInWorld = " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
+    // std::cout << "    convexTerrain.plane.positionInWorld = " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
 
-  //   addConvexTerrainMarkerToMarkerArray(markerArray, 
-  //                                         convexTerrain, 
-  //                                         color, 
-  //                                         linewidth,
-  //                                         normalLength);
-  //   counter++;
-  // }
-  // planarRegionsPublisher_.publish(markerArray);
+    addConvexTerrainMarkerToMarkerArray(markerArray, 
+                                          convexTerrain, 
+                                          color, 
+                                          linewidth,
+                                          normalLength);
+    counter++;
+  }
+  planarRegionsPublisher_.publish(markerArray);
 
   callbackTimer_.endTimer();
 }

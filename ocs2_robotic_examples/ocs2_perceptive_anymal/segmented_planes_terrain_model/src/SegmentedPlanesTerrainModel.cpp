@@ -29,9 +29,9 @@ SegmentedPlanesTerrainModel::SegmentedPlanesTerrainModel(convex_plane_decomposit
 TerrainPlane SegmentedPlanesTerrainModel::getLocalTerrainAtPositionInWorldAlongGravity(
     const vector3_t& positionInWorld, std::function<scalar_t(const vector3_t&)> penaltyFunction) const 
 {
-  std::cout << "          [SegmentedPlanesTerrainModel::getLocalTerrainAtPositionInWorldAlongGravity]" << std::endl;
+  // std::cout << "          [SegmentedPlanesTerrainModel::getLocalTerrainAtPositionInWorldAlongGravity]" << std::endl;
 
-  std::cout << "            planarTerrain_.planarRegions.size(): " << planarTerrain_.planarRegions.size() << std::endl;
+  // std::cout << "            planarTerrain_.planarRegions.size(): " << planarTerrain_.planarRegions.size() << std::endl;
 
 
   const auto projection = getBestPlanarRegionAtPositionInWorld(positionInWorld, planarTerrain_.planarRegions, std::move(penaltyFunction));
@@ -39,8 +39,8 @@ TerrainPlane SegmentedPlanesTerrainModel::getLocalTerrainAtPositionInWorldAlongG
     throw std::runtime_error("[SegmentedPlanesTerrainModel] no region found");
   }
 
-  std::cout << "            projection.positionInWorld: " << projection.positionInWorld.transpose() << std::endl;
-  std::cout << "            projection.positionInTerrainFrame: (" << projection.positionInTerrainFrame.x() << ", " << projection.positionInTerrainFrame.y() << ")" << std::endl;
+  // std::cout << "            projection.positionInWorld: " << projection.positionInWorld.transpose() << std::endl;
+  // std::cout << "            projection.positionInTerrainFrame: (" << projection.positionInTerrainFrame.x() << ", " << projection.positionInTerrainFrame.y() << ")" << std::endl;
 
   return TerrainPlane{projection.positionInWorld, projection.regionPtr->transformPlaneToWorld.linear().transpose()};
 }
@@ -48,15 +48,15 @@ TerrainPlane SegmentedPlanesTerrainModel::getLocalTerrainAtPositionInWorldAlongG
 ConvexTerrain SegmentedPlanesTerrainModel::getConvexTerrainAtPositionInWorld(
     const vector3_t& positionInWorld, std::function<scalar_t(const vector3_t&)> penaltyFunction) const 
 {
-  std::cout << "          [SegmentedPlanesTerrainModel::getConvexTerrainAtPositionInWorld]" << std::endl;
+  // std::cout << "          [SegmentedPlanesTerrainModel::getConvexTerrainAtPositionInWorld]" << std::endl;
 
   const auto projection = getBestPlanarRegionAtPositionInWorld(positionInWorld, planarTerrain_.planarRegions, std::move(penaltyFunction));
   if (projection.regionPtr == nullptr) {
     throw std::runtime_error("[SegmentedPlanesTerrainModel] no region found");
   }
 
-  std::cout << "            projection.positionInWorld: " << projection.positionInWorld.transpose() << std::endl;
-  std::cout << "            projection.positionInTerrainFrame: (" << projection.positionInTerrainFrame.x() << ", " << projection.positionInTerrainFrame.y() << ")" << std::endl;
+  // std::cout << "            projection.positionInWorld: " << projection.positionInWorld.transpose() << std::endl;
+  // std::cout << "            projection.positionInTerrainFrame: (" << projection.positionInTerrainFrame.x() << ", " << projection.positionInTerrainFrame.y() << ")" << std::endl;
 
 
   // Convert boundary and projection to terrain frame

@@ -122,6 +122,7 @@ auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vecto
     -> std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> 
 {
   std::cout << "      [SwingTrajectoryPlanner::generateSwingTrajectories]" << std::endl;
+  std::cout << "        leg: " << leg << std::endl;
 
   std::vector<scalar_t> eventTimes;
   std::vector<std::unique_ptr<FootPhase>> footPhases;
@@ -145,15 +146,14 @@ auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vecto
   }
 
   // Loop through contact phases
-  std::cout << "      contact timings loop" << std::endl;
+  // std::cout << "      contact timings loop" << std::endl;
   for (int i = 0; i < contactTimings.size(); ++i) 
   {
     const auto& currentContactTiming = contactTimings[i];
     const ConvexTerrain& nominalFoothold = nominalFootholdsPerLeg_[leg][i];
 
-    std::cout << "        currentContactTiming.start: " << currentContactTiming.start << std::endl;
-    std::cout << "        nominalFoothold.plane.positionInWorld: " << nominalFoothold.plane.positionInWorld.transpose() << std::endl;
-
+    // std::cout << "        currentContactTiming.start: " << currentContactTiming.start << std::endl;
+    // std::cout << "        nominalFoothold.plane.positionInWorld: " << nominalFoothold.plane.positionInWorld.transpose() << std::endl;
 
     // If phase starts after the horizon, we don't need to plan for it
     if (currentContactTiming.start > finalTime) {
@@ -165,8 +165,6 @@ auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vecto
       eventTimes.push_back(currentContactTiming.start);
     }
     footPhases.emplace_back(new StancePhase(nominalFoothold, settings_.terrainMargin));
-
-
 
     // If contact phase extends beyond the horizon, we can stop planning.
     if (!hasEndTime(currentContactTiming) || currentContactTiming.end > finalTime) {
@@ -189,6 +187,49 @@ auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vecto
 
     eventTimes.push_back(currentContactTiming.end);
     footPhases.emplace_back(new SwingPhase(liftOff, touchDown, swingProfile, terrainModel_.get()));
+  }
+
+  std::cout << "        eventTimes: " << std::endl;
+  for (int i = 0; i < eventTimes.size(); ++i) 
+  {
+    std::cout << "          " << i << ": " << eventTimes[i] << std::endl;
+  }
+
+  std::cout << "        footPhases: " << std::endl;
+
+  if (footPhases.size() == 1)
+  {
+    for (scalar_t t = 0; t < 0.50; t += 0.01)
+      std::cout << "            t: " << t << ", position: " << footPhases[0]->getPositionInWorld(t).transpose()
+                                         << ", normal: " << footPhases[0]->normalDirectionInWorldFrame(t).transpose() << std::endl; 
+  }
+
+  if (footPhases.size() == 3)
+  {
+    for (int i = 0; i < footPhases.size(); i++)
+    {
+      if (footPhases[i]->contactFlag())       // StancePhase
+        std::cout << "          " << i << ": Stance" << std::endl;
+      else // SwingPhase
+        std::cout << "          " << i << ": Swing" << std::endl;
+
+      if (i == 0)
+      {
+        for (scalar_t t = 0; t < 0.05; t += 0.01)
+          std::cout << "            t: " << t << ", position: " << footPhases[i]->getPositionInWorld(t).transpose() 
+                                         << ", normal: " << footPhases[i]->normalDirectionInWorldFrame(t).transpose() << std::endl; 
+      } else if (i == 1)
+      {
+        for (scalar_t t = 0.05; t < 0.45; t += 0.01)
+          std::cout << "            t: " << t << ", position: " << footPhases[i]->getPositionInWorld(t).transpose()
+                                         << ", normal: " << footPhases[i]->normalDirectionInWorldFrame(t).transpose() << std::endl; 
+      } else if (i == 2)
+      {
+        for (scalar_t t = 0.45; t < 0.50; t += 0.01)
+          std::cout << "            t: " << t << ", position: " << footPhases[i]->getPositionInWorld(t).transpose()
+                                         << ", normal: " << footPhases[i]->normalDirectionInWorldFrame(t).transpose() << std::endl; 
+      }
+    }
   }
 
   return std::make_pair(eventTimes, std::move(footPhases));
