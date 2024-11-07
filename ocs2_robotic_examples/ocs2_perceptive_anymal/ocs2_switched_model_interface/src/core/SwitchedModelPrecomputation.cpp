@@ -103,17 +103,36 @@ void SwitchedModelPreComputation::requestFinal(ocs2::RequestSet request, scalar_
   }
 }
 
-void SwitchedModelPreComputation::updateFeetPhases(scalar_t t) {
-  for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) {
+void SwitchedModelPreComputation::updateFeetPhases(scalar_t t) 
+{
+  // std::cout << "[SwitchedModelPreComputation::updateFeetPhases]" << std::endl;
+
+  // std::cout << "  t: " << t << std::endl;
+
+  for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) 
+  {
+    // std::cout << "    leg: " << leg << std::endl; 
     feetPhases_[leg] = &swingTrajectoryPlannerPtr_->getFootPhase(leg, t);
     const auto& footPhase = *feetPhases_[leg];
-    contactFlags_[leg] = footPhase.contactFlag();
+    contactFlags_[leg] = footPhase.contactFlag();    
     surfaceNormalsInOriginFrame_[leg] = footPhase.normalDirectionInWorldFrame(t);
     footTangentialConstraintInWorldFrame_[leg] = footPhase.getFootTangentialConstraintInWorldFrame();
+    // std::cout << "    contactFlags_[leg]: " << contactFlags_[leg] << std::endl; 
+    // std::cout << "    surfaceNormalsInOriginFrame_[leg]: " << surfaceNormalsInOriginFrame_[leg].transpose() << std::endl; 
+    // if (footTangentialConstraintInWorldFrame_[leg])
+    // {
+    //   std::cout << "    footTangentialConstraintInWorldFrame_[leg]->A: " << footTangentialConstraintInWorldFrame_[leg]->A << std::endl; 
+    //   std::cout << "    footTangentialConstraintInWorldFrame_[leg]->b: " << footTangentialConstraintInWorldFrame_[leg]->b << std::endl; 
+    // }
   }
 }
 
-void SwitchedModelPreComputation::updateMotionReference(scalar_t t) {
+void SwitchedModelPreComputation::updateMotionReference(scalar_t t) 
+{
+  // std::cout << "[SwitchedModelPreComputation::updateMotionReference]" << std::endl;
+
+  // std::cout << "  t: " << t << std::endl;
+
   // Interpolate reference
   stateReference_ = swingTrajectoryPlannerPtr_->getTargetTrajectories().getDesiredState(t);
   vector_t uRef = swingTrajectoryPlannerPtr_->getTargetTrajectories().getDesiredInput(t);
@@ -134,13 +153,18 @@ void SwitchedModelPreComputation::updateMotionReference(scalar_t t) {
   motionReference_.comPosition = getPositionInOrigin(basePose);
   motionReference_.comAngularVelocity = rotateVectorBaseToOrigin(getAngularVelocity(baseTwist), eulerAngles);
   motionReference_.comLinearVelocity = rotateVectorBaseToOrigin(getLinearVelocity(baseTwist), eulerAngles);
-  for (size_t leg = 0; leg < NUM_CONTACT_POINTS; ++leg) {
+  for (size_t leg = 0; leg < NUM_CONTACT_POINTS; ++leg) 
+  {
+    // std::cout << "    leg: " << leg << std::endl; 
+
     const auto& footPhase = getFootPhase(leg);  // already updated in updateFeetPhases
     motionReference_.jointPosition[leg] = qJoints.template segment<3>(3 * leg);
     motionReference_.footPosition[leg] = footPhase.getPositionInWorld(t);
     motionReference_.jointVelocity[leg] = dqJoints.template segment<3>(3 * leg);
     motionReference_.footVelocity[leg] = footPhase.getVelocityInWorld(t);
     motionReference_.contactForce[leg] = uRef.template segment<3>(3 * leg);
+
+    // std::cout << "    motionReference_.footPosition[leg]: " << motionReference_.footPosition[leg].transpose() << std::endl;    
   }
 }
 

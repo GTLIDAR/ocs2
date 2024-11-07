@@ -9,7 +9,10 @@ namespace switched_model {
 PlanarTerrainModel::PlanarTerrainModel(TerrainPlane terrainPlane) : terrainPlane_(terrainPlane), sdf_(std::move(terrainPlane)) {}
 
 TerrainPlane PlanarTerrainModel::getLocalTerrainAtPositionInWorldAlongGravity(
-    const vector3_t& positionInWorld, std::function<scalar_t(const vector3_t&)> penaltyFunction) const {
+    const vector3_t& positionInWorld, std::function<scalar_t(const vector3_t&)> penaltyFunction) const 
+{
+  std::cout << "          [PlanarTerrainModel::getLocalTerrainAtPositionInWorldAlongGravity]" << std::endl;
+
   // Project point to plane to find new center, orientation stays the same
   return {projectPositionInWorldOntoPlaneAlongGravity(positionInWorld, terrainPlane_), terrainPlane_.orientationWorldToTerrain};
 }

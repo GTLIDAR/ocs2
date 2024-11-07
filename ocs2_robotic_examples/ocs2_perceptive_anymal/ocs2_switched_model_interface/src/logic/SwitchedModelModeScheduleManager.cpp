@@ -18,18 +18,40 @@ contact_flag_t SwitchedModelModeScheduleManager::getContactFlags(scalar_t time) 
 }
 
 void SwitchedModelModeScheduleManager::modifyReferences(scalar_t initTime, scalar_t finalTime, const vector_t& initState,
-                                                        ocs2::TargetTrajectories& targetTrajectories, ocs2::ModeSchedule& modeSchedule) {
+                                                        ocs2::TargetTrajectories& targetTrajectories, ocs2::ModeSchedule& modeSchedule) 
+{
+  std::cout << "[SwitchedModelModeScheduleManager::modifyReferences]" << std::endl;
+
+  std::cout << "    terrainModel_" << std::endl;
+
+
   const auto timeHorizon = finalTime - initTime;
-  {
-    auto lockedGaitSchedulePtr = gaitSchedule_.lock();
-    lockedGaitSchedulePtr->advanceToTime(initTime);
-    modeSchedule = lockedGaitSchedulePtr->getModeSchedule(timeHorizon + swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon);
-  }
+
+  std::cout << "    initTime: " << initTime << std::endl;
+  std::cout << "    finalTime: " << finalTime << std::endl;
+
+  std::cout << "    timeHorizon: " << timeHorizon << std::endl;
+
+  std::cout << "    swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon: " << 
+                    swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon << std::endl;
+
+  std::cout << "    (PRE) modeSchedule: " << modeSchedule << std::endl;
+
+  // Max: don't want gait schedule to overwrite mode schedule, commenting out for now. 
+  // {
+  //   auto lockedGaitSchedulePtr = gaitSchedule_.lock();
+  //   lockedGaitSchedulePtr->advanceToTime(initTime);
+  //   modeSchedule = lockedGaitSchedulePtr->getModeSchedule(timeHorizon + swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon);
+  // }
+
+  std::cout << "    (POST) modeSchedule: " << modeSchedule << std::endl;
 
   // Transfer terrain ownership if a new terrain is available
   std::unique_ptr<TerrainModel> newTerrain;
   terrainModel_.swap(newTerrain);  // Thread-safe swap with lockable Terrain
-  if (newTerrain) {
+  if (newTerrain) 
+  {
+    std::cout << "    new terrain" << std::endl;
     swingTrajectoryPtr_->updateTerrain(std::move(newTerrain));
   }
 

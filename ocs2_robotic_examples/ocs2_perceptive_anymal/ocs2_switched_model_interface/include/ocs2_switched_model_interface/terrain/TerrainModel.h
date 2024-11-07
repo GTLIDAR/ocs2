@@ -23,7 +23,9 @@ class TerrainModel {
 
   /** Returns a linear approximation of the terrain at the query point projected along gravity onto the terrain  */
   // TODO: change name and remove "alongGravity"
-  TerrainPlane getLocalTerrainAtPositionInWorldAlongGravity(const vector3_t& positionInWorld) const {
+  TerrainPlane getLocalTerrainAtPositionInWorldAlongGravity(const vector3_t& positionInWorld) const 
+  {
+    std::cout << "          [TerrainModel::getLocalTerrainAtPositionInWorldAlongGravity(1)]" << std::endl;  
     return getLocalTerrainAtPositionInWorldAlongGravity(positionInWorld, [](const vector3_t&) { return 0.0; });
   }
 
@@ -31,13 +33,17 @@ class TerrainModel {
   virtual TerrainPlane getLocalTerrainAtPositionInWorldAlongGravity(const vector3_t& positionInWorld,
                                                                     std::function<scalar_t(const vector3_t&)> penaltyFunction) const = 0;
 
-  ConvexTerrain getConvexTerrainAtPositionInWorld(const vector3_t& positionInWorld) const {
+  ConvexTerrain getConvexTerrainAtPositionInWorld(const vector3_t& positionInWorld) const 
+  {
+    std::cout << "          [TerrainModel::getConvexTerrainAtPositionInWorld(1)]" << std::endl;    
     return getConvexTerrainAtPositionInWorld(positionInWorld, [](const vector3_t&) { return 0.0; });
   }
 
   /// Penalty function needs to return values >= 0
   virtual ConvexTerrain getConvexTerrainAtPositionInWorld(const vector3_t& positionInWorld,
-                                                          std::function<scalar_t(const vector3_t&)> penaltyFunction) const {
+                                                          std::function<scalar_t(const vector3_t&)> penaltyFunction) const 
+  {
+    std::cout << "          [TerrainModel::getConvexTerrainAtPositionInWorld(2)]" << std::endl;
     return {getLocalTerrainAtPositionInWorldAlongGravity(positionInWorld, std::move(penaltyFunction)), {}};
   }
 

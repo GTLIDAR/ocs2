@@ -110,4 +110,48 @@ ocs2::ModeSchedule loadModeSchedule(const std::string& filename, const std::stri
   return {eventTimes, modeSequence};
 }
 
+/******************************************************************************************************/
+/******************************************************************************************************/
+/******************************************************************************************************/
+ocs2::ModeSchedule loadModeScheduleFromGait(const std::string& gaitFileName, const std::string& gaitName, 
+                                            const int & swingPhaseIdx, const bool & verbose)
+{
+  std::cout << "[loadModeScheduleFromGait()]" << std::endl;
+  std::vector<scalar_t> gaitSwitchingTimes;
+  ocs2::loadData::loadStdVector(gaitFileName, gaitName + ".switchingTimes", gaitSwitchingTimes, verbose);
+
+  std::vector<std::string> gaitModeSequenceString;
+  ocs2::loadData::loadStdVector(gaitFileName, gaitName + ".modeSequence", gaitModeSequenceString, verbose);
+
+  std::cout << "swingPhaseIdx: " << swingPhaseIdx << std::endl;
+
+  std::vector<std::string> modeSequenceString(gaitModeSequenceString.begin() + swingPhaseIdx*2,
+                                              gaitModeSequenceString.begin() + swingPhaseIdx*2 + 2);
+  modeSequenceString.insert(modeSequenceString.begin(), "STANCE");
+
+  std::cout << "      modeSequenceString: " << std::endl;
+  for (const std::string & modeString : modeSequenceString)
+      std::cout << "        " << modeString << std::endl;
+
+  // convert the mode name to mode enum
+  std::vector<size_t> modeSequence;
+  modeSequence.reserve(modeSequenceString.size());
+  for (const auto& modeName : modeSequenceString) {
+    modeSequence.push_back(string2ModeNumber(modeName));
+  }
+  
+  scalar_t swingPhaseDuration = gaitSwitchingTimes[swingPhaseIdx*2 + 1] - gaitSwitchingTimes[swingPhaseIdx*2];
+  scalar_t stancePhaseDuration = gaitSwitchingTimes[swingPhaseIdx*2 + 2] - gaitSwitchingTimes[swingPhaseIdx*2 + 1];
+
+  // applying an offset of half the stance duration, giving the initial stance phase a finite time horizon is vital it appears
+  std::vector<scalar_t> eventTimes = {(stancePhaseDuration / 2.0),
+                                      swingPhaseDuration + (stancePhaseDuration / 2.0)};
+
+  std::cout << "      eventTimes: " << std::endl;
+  for (const scalar_t & eventTime : eventTimes)
+      std::cout << "        " << eventTime << std::endl;
+
+  return {eventTimes, modeSequence};
+}
+
 }  // namespace switched_model
