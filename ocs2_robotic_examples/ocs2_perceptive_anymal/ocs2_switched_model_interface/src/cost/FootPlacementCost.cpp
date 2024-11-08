@@ -44,7 +44,10 @@ scalar_t FootPlacementCost::getValue(scalar_t time, const vector_t& state, const
 
 ScalarFunctionQuadraticApproximation FootPlacementCost::getQuadraticApproximation(scalar_t time, const vector_t& state,
                                                                                   const ocs2::TargetTrajectories& targetTrajectories,
-                                                                                  const ocs2::PreComputation& preComp) const {
+                                                                                  const ocs2::PreComputation& preComp) const 
+{
+  // std::cout << "[FootPlacementCost::getQuadraticApproximation]" << std::endl;
+
   const auto& switchedModelPreComp = ocs2::cast<SwitchedModelPreComputation>(preComp);
 
   ScalarFunctionQuadraticApproximation cost;
@@ -63,6 +66,9 @@ ScalarFunctionQuadraticApproximation FootPlacementCost::getQuadraticApproximatio
       linearStateInequalitySoftConstraint.A = constraintMatrixPtr->A;
       linearStateInequalitySoftConstraint.h = constraintMatrixPtr->b;
       linearStateInequalitySoftConstraint.h.noalias() += constraintMatrixPtr->A * footPosition;
+
+      // std::cout << "  linearStateInequalitySoftConstraint.A: " << linearStateInequalitySoftConstraint.A << std::endl;
+      // std::cout << "  linearStateInequalitySoftConstraint.h: " << linearStateInequalitySoftConstraint.h << std::endl;
 
       const auto targetcost = switched_model::getQuadraticApproximation(linearStateInequalitySoftConstraint, footPosition, footJacobian);
       cost.f += targetcost.f;

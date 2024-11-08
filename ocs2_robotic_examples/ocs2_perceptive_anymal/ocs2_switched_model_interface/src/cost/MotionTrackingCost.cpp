@@ -46,7 +46,8 @@ Eigen::Matrix<SCALAR_T, -1, 1> computeMotionTargets(const comkino_state_s_t<SCAL
 
 MotionTrackingCost::MotionTrackingCost(const Weights& settings, const ad_kinematic_model_t& adKinematicModel,
                                        const ModelSettings& modelSettings)
-    : adKinematicModelPtr_(adKinematicModel.clone()), modelSettings_(modelSettings) {
+    : adKinematicModelPtr_(adKinematicModel.clone()), modelSettings_(modelSettings) 
+{
   // Weights are sqrt of settings
   CostElements<ocs2::scalar_t> weightStruct;
   weightStruct.eulerXYZ = settings.eulerXYZ.cwiseSqrt();
@@ -67,8 +68,15 @@ MotionTrackingCost::MotionTrackingCost(const Weights& settings, const ad_kinemat
 };
 
 ocs2::vector_t MotionTrackingCost::getParameters(ocs2::scalar_t time, const ocs2::TargetTrajectories& targetTrajectories,
-                                                 const ocs2::PreComputation& preComputation) const {
+                                                 const ocs2::PreComputation& preComputation) const 
+{
   const auto& switchedModelPreComp = ocs2::cast<SwitchedModelPreComputation>(preComputation);
+
+  std::cout << "[MotionTrackingCost::getParameters]" << std::endl;
+
+  std::cout << "    time: " << time << std::endl;
+
+  std::cout << "    targetTrajectories.getDesiredState(time): " << targetTrajectories.getDesiredState(time).transpose() << std::endl;
 
   ocs2::vector_t parameters(CostElements<ocs2::scalar_t>::Size() + sqrtWeights_.size());
   parameters << switchedModelPreComp.getMotionReference().asVector(), sqrtWeights_;
@@ -82,12 +90,20 @@ MotionTrackingCost::MotionTrackingCost(const MotionTrackingCost& other)
       modelSettings_(other.modelSettings_) {}
 
 ocs2::ad_vector_t MotionTrackingCost::costVectorFunction(ocs2::ad_scalar_t time, const ocs2::ad_vector_t& state,
-                                                         const ocs2::ad_vector_t& input, const ocs2::ad_vector_t& parameters) const {
+                                                         const ocs2::ad_vector_t& input, const ocs2::ad_vector_t& parameters) const 
+{
+  std::cout << "[MotionTrackingCost::costVectorFunction]" << std::endl;
+
+  std::cout << "    time: " << time << std::endl; 
+
+  std::cout << "    state.size(): " << state.size() << std::endl; 
+
   auto referenceTargets = parameters.head(CostElements<ocs2::scalar_t>::Size());
   auto sqrtWeights = parameters.tail(sqrtWeights_.size());
 
   const auto currentTargets = computeMotionTargets<ocs2::ad_scalar_t>(state, input, *adKinematicModelPtr_);
   ocs2::ad_vector_t errors = (currentTargets - referenceTargets).cwiseProduct(sqrtWeights);
+
 
   // Rotation error, expressed in base frame
   auto rotationErrorInBase = rotationErrorInLocalEulerXYZ<ocs2::ad_scalar_t>(currentTargets.head<3>(), parameters.head<3>());

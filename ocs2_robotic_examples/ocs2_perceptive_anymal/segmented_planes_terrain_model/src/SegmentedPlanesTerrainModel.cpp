@@ -114,12 +114,18 @@ vector3_t SegmentedPlanesTerrainModel::getHighestObstacleAlongLine(const vector3
 }
 
 std::vector<vector2_t> SegmentedPlanesTerrainModel::getHeightProfileAlongLine(const vector3_t& position1InWorld,
-                                                                              const vector3_t& position2InWorld) const {
+                                                                              const vector3_t& position2InWorld) const 
+{
+  std::cout << "[SegmentedPlanesTerrainModel::getHeightProfileAlongLine]" << std::endl;
+
   const vector2_t diff2d = position2InWorld.head<2>() - position1InWorld.head<2>();
   const scalar_t diffSquareNorm = diff2d.squaredNorm();
   const auto resolution = planarTerrain_.gridMap.getResolution();
 
-  if (diffSquareNorm > (resolution * resolution)) {  // norm(p2-p1)_XY > resolution
+  if (diffSquareNorm > (resolution * resolution))  // norm(p2-p1)_XY > resolution
+  {
+    std::cout << "    case 1 " << std::endl;
+
     const auto pointsOnLine =
         grid_map::lookup::valuesBetweenLocations({position1InWorld.x(), position1InWorld.y()}, {position2InWorld.x(), position2InWorld.y()},
                                                  planarTerrain_.gridMap, *elevationData_);
@@ -136,7 +142,10 @@ std::vector<vector2_t> SegmentedPlanesTerrainModel::getHeightProfileAlongLine(co
     }
 
     return heightProfile;
-  } else {
+  } else
+  {
+    std::cout << "    case 2 " << std::endl;
+
     grid_map::Index index;
     planarTerrain_.gridMap.getIndex({position1InWorld.x(), position1InWorld.y()}, index);
     scalar_t heightData = (*elevationData_)(index(0), index(1));

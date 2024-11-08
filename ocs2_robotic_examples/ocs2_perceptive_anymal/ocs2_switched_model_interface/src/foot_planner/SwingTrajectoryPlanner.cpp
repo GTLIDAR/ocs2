@@ -294,7 +294,8 @@ std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> SwingT
 }
 
 void SwingTrajectoryPlanner::applySwingMotionScaling(SwingPhase::SwingEvent& liftOff, SwingPhase::SwingEvent& touchDown,
-                                                     SwingPhase::SwingProfile& swingProfile) const {
+                                                     SwingPhase::SwingProfile& swingProfile) const 
+{
   const scalar_t scaling = [&]() {
     if (std::isnan(liftOff.time) || std::isnan(touchDown.time)) {
       return 1.0;
@@ -303,11 +304,15 @@ void SwingTrajectoryPlanner::applySwingMotionScaling(SwingPhase::SwingEvent& lif
     }
   }();
 
-  if (scaling < 1.0) {
+  std::cout << "scaling: " << scaling << std::endl;
+
+  if (scaling < 1.0) 
+  {
     liftOff.velocity *= scaling;
     touchDown.velocity *= scaling;
     swingProfile.sdfMidswingMargin = scaling * settings_.sdfMidswingMargin;
-    for (auto& node : swingProfile.nodes) {
+    for (auto& node : swingProfile.nodes) 
+    {
       node.swingHeight *= scaling;
       node.normalVelocity *= scaling;
     }
@@ -624,7 +629,8 @@ void SwingTrajectoryPlanner::updateLastContact(int leg, scalar_t expectedLiftOff
   lastContacts_[leg] = {expectedLiftOff, lastContactTerrain};
 }
 
-SwingPhase::SwingProfile SwingTrajectoryPlanner::getDefaultSwingProfile() const {
+SwingPhase::SwingProfile SwingTrajectoryPlanner::getDefaultSwingProfile() const 
+{
   SwingPhase::SwingProfile defaultSwingProfile;
   defaultSwingProfile.sdfMidswingMargin = settings_.sdfMidswingMargin;
   defaultSwingProfile.maxSwingHeightAdaptation = 2.0 * settings_.swingHeight;
@@ -635,6 +641,9 @@ SwingPhase::SwingProfile SwingTrajectoryPlanner::getDefaultSwingProfile() const 
   midPoint.normalVelocity = 0.0;
   midPoint.tangentialProgress = 0.6;
   midPoint.tangentialVelocityFactor = 2.0;
+  
+  std::cout << "midPoint.swingHeight: " << midPoint.swingHeight << std::endl;  
+  
   defaultSwingProfile.nodes.push_back(midPoint);
   return defaultSwingProfile;
 }

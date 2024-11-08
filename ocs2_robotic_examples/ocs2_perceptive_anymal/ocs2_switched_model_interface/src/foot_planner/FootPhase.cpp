@@ -88,25 +88,35 @@ SwingPhase::SwingPhase(SwingEvent liftOff, SwingEvent touchDown, const SwingProf
   }
 }
 
-void SwingPhase::setFullSwing(const SwingProfile& swingProfile, const TerrainModel* terrainModel) {
+void SwingPhase::setFullSwing(const SwingProfile& swingProfile, const TerrainModel* terrainModel) 
+{
+  std::cout << "setFullSwing" << std::endl;
+
   const scalar_t sdfMidswingMargin = swingProfile.sdfMidswingMargin;
   const scalar_t sdfStartEndMargin = swingProfile.sdfStartEndMargin;
   const scalar_t swingDuration = (touchDown_.time - liftOff_.time);
+
+  std::cout << "swingDuration: " << swingDuration << std::endl;
 
   // liftoff conditions: lifting off in vertical direction
   const auto& liftOffPositionInWorld = liftOff_.terrainPlane->positionInWorld;
   const vector3_t liftOffVelocityInWorld = {0.0, 0.0, liftOff_.velocity};
   const SwingNode3d start{liftOff_.time, liftOffPositionInWorld, liftOffVelocityInWorld};
 
+  std::cout << "liftOffPositionInWorld: " << liftOffPositionInWorld.transpose() << std::endl;
+
   // touchdown conditions: touching down in surface normal direction
   const auto& touchDownPositionInWorld = touchDown_.terrainPlane->positionInWorld;
   const vector3_t touchDownVelocityInWorld = touchDown_.velocity * surfaceNormalInWorld(*touchDown_.terrainPlane);
   const SwingNode3d end{touchDown_.time, touchDownPositionInWorld, touchDownVelocityInWorld};
 
+  std::cout << "touchDownPositionInWorld: " << touchDownPositionInWorld.transpose() << std::endl;
+
   // Apex
   std::vector<SwingNode3d> swingPoints = {start};
   const vector3_t swingVector = touchDownPositionInWorld - liftOffPositionInWorld;
-  if (swingVector.head<2>().norm() > 0.01) {
+  if (swingVector.head<2>().norm() > 0.01) 
+  {
     // Get a unit vector perpendicular to the swing vector and in the plane formed by the World-Z axis and the swing vector.
     const vector3_t swingTrajectoryNormal = swingVector.cross(vector3_t(0.0, 0.0, 1.0).cross(swingVector)).normalized();
 
@@ -127,7 +137,9 @@ void SwingPhase::setFullSwing(const SwingProfile& swingProfile, const TerrainMod
       }
       // Clip max obstacle to two times swing height to protect against outliers. (Total swing height will be max 3 * swing height)
       maxObstacleHeight = std::min(maxObstacleHeight, swingProfile.maxSwingHeightAdaptation);
+
     }
+    std::cout << "maxObstacleHeight: " << maxObstacleHeight << std::endl;
 
     for (const auto& node : swingProfile.nodes) {
       SwingNode3d midPoint;
