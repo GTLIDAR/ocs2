@@ -128,8 +128,6 @@ class QuadrupedInterface : public ocs2::RobotInterface {
  protected:
   std::unique_ptr<ocs2::OptimalControlProblem> problemPtr_;
 
-  void populateTerrain();
-
   std::unique_ptr<ocs2::PreComputation> createPrecomputation() const;
   std::unique_ptr<ocs2::StateInputCost> createMotionTrackingCost() const;
   std::unique_ptr<ocs2::StateCost> createMotionTrackingTerminalCost(matrix_t Q) const;
@@ -144,9 +142,6 @@ class QuadrupedInterface : public ocs2::RobotInterface {
   std::unique_ptr<ocs2::StateInputCost> createFrictionConeCost() const;
 
  private:
- 
-  convex_plane_decomposition::PlanarTerrain planarTerrain;
-
   Settings settings_;
   std::vector<std::string> jointNames_;
   std::string baseName_;
