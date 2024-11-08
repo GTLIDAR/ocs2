@@ -24,6 +24,9 @@ find_package(catkin REQUIRED COMPONENTS
 ## Eigen3
 find_package(Eigen3 3.3 REQUIRED NO_MODULE)
 
+## Json
+find_package(jsoncpp REQUIRED)
+
 # Generate compile_commands.json for clang tools
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
@@ -71,6 +74,7 @@ add_dependencies(${PROJECT_NAME}
 )
 target_link_libraries(${PROJECT_NAME}
   ${catkin_LIBRARIES}
+  jsoncpp
 )
 target_compile_options(${PROJECT_NAME} PUBLIC ${OCS2_CXX_FLAGS})
 

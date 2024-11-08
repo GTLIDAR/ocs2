@@ -29,9 +29,9 @@ SegmentedPlanesTerrainModel::SegmentedPlanesTerrainModel(convex_plane_decomposit
 TerrainPlane SegmentedPlanesTerrainModel::getLocalTerrainAtPositionInWorldAlongGravity(
     const vector3_t& positionInWorld, std::function<scalar_t(const vector3_t&)> penaltyFunction) const 
 {
-  // std::cout << "          [SegmentedPlanesTerrainModel::getLocalTerrainAtPositionInWorldAlongGravity]" << std::endl;
+  std::cout << "          [SegmentedPlanesTerrainModel::getLocalTerrainAtPositionInWorldAlongGravity]" << std::endl;
 
-  // std::cout << "            planarTerrain_.planarRegions.size(): " << planarTerrain_.planarRegions.size() << std::endl;
+  std::cout << "            planarTerrain_.planarRegions.size(): " << planarTerrain_.planarRegions.size() << std::endl;
 
 
   const auto projection = getBestPlanarRegionAtPositionInWorld(positionInWorld, planarTerrain_.planarRegions, std::move(penaltyFunction));
@@ -48,7 +48,9 @@ TerrainPlane SegmentedPlanesTerrainModel::getLocalTerrainAtPositionInWorldAlongG
 ConvexTerrain SegmentedPlanesTerrainModel::getConvexTerrainAtPositionInWorld(
     const vector3_t& positionInWorld, std::function<scalar_t(const vector3_t&)> penaltyFunction) const 
 {
-  // std::cout << "          [SegmentedPlanesTerrainModel::getConvexTerrainAtPositionInWorld]" << std::endl;
+  std::cout << "          [SegmentedPlanesTerrainModel::getConvexTerrainAtPositionInWorld]" << std::endl;
+
+  std::cout << "            planarTerrain_.planarRegions.size(): " << planarTerrain_.planarRegions.size() << std::endl;
 
   const auto projection = getBestPlanarRegionAtPositionInWorld(positionInWorld, planarTerrain_.planarRegions, std::move(penaltyFunction));
   if (projection.regionPtr == nullptr) {
