@@ -155,4 +155,22 @@ std::vector<vector2_t> SegmentedPlanesTerrainModel::getHeightProfileAlongLine(co
   }
 }
 
+std::vector<ConvexTerrain> SegmentedPlanesTerrainModel::getAllConvexTerrains() const
+{
+  std::cout << "[SegmentedPlanesTerrainModel::getAllConvexTerrains]" << std::endl;
+
+  std::vector<ConvexTerrain> convexTerrains;
+  convexTerrains.reserve(planarTerrain_.planarRegions.size());
+
+  for (const auto& planarRegion : planarTerrain_.planarRegions) 
+  {
+    const auto& convexTerrain = getConvexTerrainAtPositionInWorld(planarRegion.transformPlaneToWorld.translation(), 
+                                                                  [](const vector3_t&){return 0.0;});
+
+    convexTerrains.push_back(convexTerrain);
+  }
+
+  return convexTerrains;
+}
+
 }  // namespace switched_model

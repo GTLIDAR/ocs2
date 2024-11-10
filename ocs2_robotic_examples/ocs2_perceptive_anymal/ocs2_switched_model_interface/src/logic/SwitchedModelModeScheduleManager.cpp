@@ -49,9 +49,8 @@ void SwitchedModelModeScheduleManager::modifyReferences(scalar_t initTime, scala
   // Transfer terrain ownership if a new terrain is available
   std::unique_ptr<TerrainModel> newTerrain;
   terrainModel_.swap(newTerrain);  // Thread-safe swap with lockable Terrain
-  if (newTerrain && firstTerrainUpdate_) 
+  if (newTerrain) 
   {
-    firstTerrainUpdate_ = false;
     std::cout << "    new terrain" << std::endl;
     swingTrajectoryPtr_->updateTerrain(std::move(newTerrain));
   }

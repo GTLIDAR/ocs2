@@ -58,6 +58,9 @@ class TerrainModel {
    * Height is the absolute height in world frame.
    */
   virtual std::vector<vector2_t> getHeightProfileAlongLine(const vector3_t& position1InWorld, const vector3_t& position2InWorld) const = 0;
+
+  virtual std::vector<ConvexTerrain> getAllConvexTerrains() const = 0;
+  
 };
 
 }  // namespace switched_model

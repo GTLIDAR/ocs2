@@ -33,6 +33,8 @@ class SegmentedPlanesTerrainModel : public switched_model::TerrainModel {
 
   const convex_plane_decomposition::PlanarTerrain& planarTerrain() const { return planarTerrain_; }
 
+  std::vector<ConvexTerrain> getAllConvexTerrains() const override;
+
  private:
   const convex_plane_decomposition::PlanarTerrain planarTerrain_;
   std::unique_ptr<SegmentedPlanesSignedDistanceField> signedDistanceField_;

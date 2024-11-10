@@ -38,8 +38,6 @@ class SwitchedModelModeScheduleManager : public ocs2::ReferenceManager {
   ocs2::Synchronized<GaitSchedule> gaitSchedule_;
   std::unique_ptr<SwingTrajectoryPlanner> swingTrajectoryPtr_;
   ocs2::Synchronized<TerrainModel> terrainModel_;
-
-  bool firstTerrainUpdate_ = true;
 };
 
 }  // namespace switched_model

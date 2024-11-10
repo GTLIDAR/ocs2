@@ -77,6 +77,8 @@ class SwingTrajectoryPlanner {
   // Read settings
   const SwingTrajectoryPlannerSettings& settings() const { return settings_; }
 
+  const TerrainModel& getTerrainModel() const { return *terrainModel_; } 
+
  private:
   void updateLastContact(int leg, scalar_t expectedLiftOff, const vector3_t& currentFootPosition, const TerrainModel& terrainModel);
 

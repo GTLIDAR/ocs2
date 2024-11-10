@@ -28,6 +28,8 @@ class PlanarTerrainModel : public TerrainModel {
 
   const SignedDistanceField* getSignedDistanceField() const override { return &sdf_; }
 
+  std::vector<ConvexTerrain> getAllConvexTerrains() const override { std::vector<ConvexTerrain> terrains; return terrains; }  
+
  private:
   TerrainPlane terrainPlane_;
   PlanarSignedDistanceField sdf_;
