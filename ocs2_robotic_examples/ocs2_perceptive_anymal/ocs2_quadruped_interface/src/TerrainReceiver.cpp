@@ -17,11 +17,11 @@ TerrainReceiverSynchronizedModule::TerrainReceiverSynchronizedModule(ocs2::Synch
 void TerrainReceiverSynchronizedModule::preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
                                                      const ocs2::ReferenceManagerInterface& referenceManager)
 {
-  std::cout << "      [TerrainReceiverSynchronizedModule::preSolverRun]" << std::endl;
+  // std::cout << "      [TerrainReceiverSynchronizedModule::preSolverRun]" << std::endl;
   auto newTerrain = segmentedPlanesRos_->getTerrainModel();
   if (newTerrain) 
   {
-    std::cout << "        preSolverRun got new terrain" << std::endl;
+    // std::cout << "        preSolverRun got new terrain" << std::endl;
     terrainModelPtr_->reset(std::move(newTerrain));
     segmentedPlanesRos_->publish();
   }

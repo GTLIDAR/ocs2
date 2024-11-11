@@ -30,7 +30,47 @@ inline int getPreviousVertex(int i, size_t N) {
   return (i > 0) ? (i - 1) : (N - 1);  // previous point with wrap around
 }
 
+
+
 /**
+ * Adapted from: https://math.stackexchange.com/questions/274712/calculate-on-which-side-of-a-straight-line-is-a-given-point-located
+ * Checks if a 2D point lies within the boundary of a 2D convex polygon.
+ * @param [in] boundary: The vertices of the polygon in clockwise or counter-clockwise order.
+ * @param [in] p: The 2D point.
+ * @return Boolean for whether the point is within the boundary.
+ */
+inline bool isPointWithinConvex2dPolygonBoundary(const std::vector<vector2_t>& boundary, const vector2_t& p) 
+{
+  bool isInside = true;
+
+  int pos = 0;
+  int neg = 0;
+  for (int i = 0; i < boundary.size(); i++) 
+  {
+    const auto& p1 = boundary[i];
+    const auto& p2 = boundary[getNextVertex(i, boundary.size())];
+    
+    if (p1.x() == p.x() && p1.y() == p.y()) // edge case: query point is a vertex of the polygon 
+      return true;
+
+    const scalar_t cross_product = (p.x() - p1.x()) * (p2.y() - p1.y()) - (p.y() - p1.y()) * (p2.x() - p1.x());
+
+    if (cross_product > 0.0) 
+      pos++;
+    else if (cross_product < 0.0) 
+      neg++;
+
+    //If the sign changes, then point is outside
+    if (pos > 0 && neg > 0)
+      return false;    
+  }
+
+  // If no change in direction, then on same side of all segments, and thus inside
+  return true;
+}
+
+/**
+ * THIS IS WRONG AND DOES NOT DO WHAT IS SAYS IT DOES.
  * Projects a 2D point into boundary of a 2D convex polygon.
  * @param [in] boundary: The vertices of the polygon in clockwise or counter-clockwise order.
  * @param [in] p: The 2D point.
