@@ -76,7 +76,9 @@ ocs2::vector_t MotionTrackingCost::getParameters(ocs2::scalar_t time, const ocs2
 
   std::cout << "    time: " << time << std::endl;
 
-  std::cout << "    targetTrajectories.getDesiredState(time): " << targetTrajectories.getDesiredState(time).transpose() << std::endl;
+  ocs2::vector_t des_state = targetTrajectories.getDesiredState(time).transpose();
+
+  std::cout << "    des torso position: " << des_state.segment(3, 3).transpose() << std::endl;
 
   ocs2::vector_t parameters(CostElements<ocs2::scalar_t>::Size() + sqrtWeights_.size());
   parameters << switchedModelPreComp.getMotionReference().asVector(), sqrtWeights_;
