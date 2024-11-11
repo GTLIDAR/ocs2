@@ -129,9 +129,9 @@ void SwitchedModelPreComputation::updateFeetPhases(scalar_t t)
 
 void SwitchedModelPreComputation::updateMotionReference(scalar_t t) 
 {
-  std::cout << "[SwitchedModelPreComputation::updateMotionReference]" << std::endl;
+  // std::cout << "[SwitchedModelPreComputation::updateMotionReference]" << std::endl;
 
-  std::cout << "  t: " << t << std::endl;
+  // std::cout << "  t: " << t << std::endl;
 
   // Interpolate reference
   stateReference_ = swingTrajectoryPlannerPtr_->getTargetTrajectories().getDesiredState(t);
@@ -144,7 +144,7 @@ void SwitchedModelPreComputation::updateMotionReference(scalar_t t)
   const auto qJoints = getJointPositions(stateReference_);
   const auto dqJoints = getJointVelocities(uRef);
 
-  std::cout << "  basePose: " << basePose.transpose() << std::endl;
+  // std::cout << "  basePose: " << basePose.transpose() << std::endl;
 
   // If the contact force reference has zero values, overwrite it.
   if (uRef.head<3 * NUM_CONTACT_POINTS>().isZero()) {

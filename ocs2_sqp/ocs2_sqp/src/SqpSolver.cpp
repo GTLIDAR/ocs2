@@ -125,6 +125,11 @@ void SqpSolver::reset() {
   computeControllerTimer_.reset();
 }
 
+void SqpSolver::setInitialGuess(const PrimalSolution & primalSolution)
+{
+  primalSolution_ = primalSolution; 
+}
+
 std::string SqpSolver::getBenchmarkingInformation() const {
   const auto linearQuadraticApproximationTotal = linearQuadraticApproximationTimer_.getTotalInMilliseconds();
   const auto solveQpTotal = solveQpTimer_.getTotalInMilliseconds();
@@ -149,6 +154,18 @@ std::string SqpSolver::getBenchmarkingInformation() const {
                << computeControllerTotal / benchmarkTotal * inPercent << "%)\n";
   }
   return infoStream.str();
+}
+
+scalar_t SqpSolver::getTotalTimeInMilliseconds() const
+{
+  const scalar_t linearQuadraticApproximationTotal = linearQuadraticApproximationTimer_.getTotalInMilliseconds();
+  const scalar_t solveQpTotal = solveQpTimer_.getTotalInMilliseconds();
+  const scalar_t linesearchTotal = linesearchTimer_.getTotalInMilliseconds();
+  const scalar_t computeControllerTotal = computeControllerTimer_.getTotalInMilliseconds();
+
+  const scalar_t benchmarkTotal = linearQuadraticApproximationTotal + solveQpTotal + linesearchTotal + computeControllerTotal;
+
+  return benchmarkTotal;
 }
 
 const std::vector<PerformanceIndex>& SqpSolver::getIterationsLog() const {

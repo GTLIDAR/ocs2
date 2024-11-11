@@ -17,6 +17,45 @@ contact_flag_t SwitchedModelModeScheduleManager::getContactFlags(scalar_t time) 
   return modeNumber2StanceLeg(this->getModeSchedule().modeAtTime(time));
 }
 
+// scalar_t SwitchedModelModeScheduleManager::getInitialSwingTime() 
+// { 
+//   // std::cout << "[getInitialSwingTime()]" << std::endl;
+
+//   auto& eventTimes = this->getModeSchedule().eventTimes;
+
+//   scalar_t initialSwingTime = *eventTimes.begin();
+
+//   // std::cout << "modeSequence: " << std::endl;
+//   // for (int i = 0; i < initModeSchedule_.modeSequence.size(); i++)
+//   //   std::cout << "    [" << i << "]: " << initModeSchedule_.modeSequence[i] << std::endl;
+
+//   // std::cout << "eventTimes: " << std::endl;
+//   // for (int i = 0; i < initModeSchedule_.eventTimes.size(); i++)
+//   //   std::cout << "    [" << i << "]: " << initModeSchedule_.eventTimes[i] << std::endl;
+
+
+//   return initialSwingTime;
+// }
+
+// scalar_t SwitchedModelModeScheduleManager::getFinalSwingTime() // const scalar_t time 
+// { 
+//   // std::cout << "[getFinalSwingTime()]" << std::endl;
+
+//   auto& eventTimes = this->getModeSchedule().eventTimes;
+  
+//   scalar_t finalSwingTime = eventTimes.back();
+
+//   // const size_t swingEndIndex =
+//   //     std::lower_bound(eventTimes.begin(), eventTimes.end(), 0.1) -
+//   //     eventTimes.begin();
+
+//   // finalSwingTime_ = eventTimes[swingEndIndex];
+
+
+//   return finalSwingTime; 
+// }
+
+
 void SwitchedModelModeScheduleManager::modifyReferences(scalar_t initTime, scalar_t finalTime, const vector_t& initState,
                                                         ocs2::TargetTrajectories& targetTrajectories, ocs2::ModeSchedule& modeSchedule) 
 {
