@@ -28,12 +28,14 @@ scalar_t TorqueLimitsSoftConstraint::getValue(scalar_t time, const vector_t& sta
 
 ScalarFunctionQuadraticApproximation TorqueLimitsSoftConstraint::getQuadraticApproximation(
     scalar_t time, const vector_t& state, const vector_t& input, const ocs2::TargetTrajectories& targetTrajectories,
-    const ocs2::PreComputation& preComp) const {
+    const ocs2::PreComputation& preComp) const 
+{
   const auto& switchedModelPreComp = ocs2::cast<SwitchedModelPreComputation>(preComp);
   return getQuadraticApproximation(switchedModelPreComp.jointTorquesDerivative());
 }
 
-scalar_t TorqueLimitsSoftConstraint::getValue(const joint_coordinate_t& jointTorques) const {
+scalar_t TorqueLimitsSoftConstraint::getValue(const joint_coordinate_t& jointTorques) const 
+{
   const joint_coordinate_t upperBoundTorqueOffset = torqueLimits_ - jointTorques;
   const joint_coordinate_t lowerBoundTorqueOffset = torqueLimits_ + jointTorques;  // = qd - (-qd_limit)
 
@@ -42,7 +44,8 @@ scalar_t TorqueLimitsSoftConstraint::getValue(const joint_coordinate_t& jointTor
 }
 
 ScalarFunctionQuadraticApproximation TorqueLimitsSoftConstraint::getQuadraticApproximation(
-    const VectorFunctionLinearApproximation& jointTorquesDerivative) const {
+    const VectorFunctionLinearApproximation& jointTorquesDerivative) const 
+{
   const joint_coordinate_t upperBoundTorqueOffset = torqueLimits_ - jointTorquesDerivative.f;
   const joint_coordinate_t lowerBoundTorqueOffset = torqueLimits_ + jointTorquesDerivative.f;  // = qd - (-qd_limit)
 
@@ -63,7 +66,8 @@ ScalarFunctionQuadraticApproximation TorqueLimitsSoftConstraint::getQuadraticApp
   cost.dfdxx = matrix_t::Zero(STATE_DIM, STATE_DIM);
   cost.dfduu = matrix_t::Zero(INPUT_DIM, INPUT_DIM);
   cost.dfdux = matrix_t::Zero(INPUT_DIM, STATE_DIM);
-  for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) {
+  for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) 
+  {
     const int torqueStartIndex = 3 * leg;
     const int forceStartIndex = 3 * leg;
     const int jointStartStateIndex = 2 * BASE_COORDINATE_SIZE + 3 * leg;

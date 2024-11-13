@@ -9,7 +9,8 @@
 namespace switched_model {
 
 namespace friction_cone {
-scalar_t frictionConeConstraint(const Config& config, const vector3_t& forcesInTerrainFrame) {
+scalar_t frictionConeConstraint(const Config& config, const vector3_t& forcesInTerrainFrame) 
+{
   const auto& localForces = forcesInTerrainFrame;
 
   const auto F_tangent_square = localForces.x() * localForces.x() + localForces.y() * localForces.y() + config.regularization;
@@ -18,7 +19,8 @@ scalar_t frictionConeConstraint(const Config& config, const vector3_t& forcesInT
   return config.frictionCoefficient * (localForces.z() + config.gripperForce) - F_tangent_norm;
 }
 
-ConeLocalDerivatives frictionConeLocalDerivatives(const Config& config, const vector3_t& forcesInTerrainFrame) {
+ConeLocalDerivatives frictionConeLocalDerivatives(const Config& config, const vector3_t& forcesInTerrainFrame) 
+{
   const auto& localForces = forcesInTerrainFrame;
 
   const auto F_x_square = localForces.x() * localForces.x();

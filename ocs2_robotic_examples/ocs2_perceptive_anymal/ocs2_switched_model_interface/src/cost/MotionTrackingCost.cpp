@@ -19,7 +19,8 @@ namespace {
 
 template <typename SCALAR_T>
 Eigen::Matrix<SCALAR_T, -1, 1> computeMotionTargets(const comkino_state_s_t<SCALAR_T>& x, const comkino_input_s_t<SCALAR_T>& u,
-                                                    const KinematicsModelBase<SCALAR_T>& kinematics) {
+                                                    const KinematicsModelBase<SCALAR_T>& kinematics) 
+{
   // Extract elements from reference
   const auto basePose = getBasePose(x);
   const auto base_baseTwist = getBaseLocalVelocities(x);
@@ -32,7 +33,9 @@ Eigen::Matrix<SCALAR_T, -1, 1> computeMotionTargets(const comkino_state_s_t<SCAL
   motionTarget.comPosition = getPositionInOrigin(basePose);
   motionTarget.comAngularVelocity = rotateVectorBaseToOrigin(getAngularVelocity(base_baseTwist), eulerAngles);
   motionTarget.comLinearVelocity = rotateVectorBaseToOrigin(getLinearVelocity(base_baseTwist), eulerAngles);
-  for (size_t leg = 0; leg < NUM_CONTACT_POINTS; ++leg) {
+  
+  for (size_t leg = 0; leg < NUM_CONTACT_POINTS; ++leg) 
+  {
     motionTarget.jointPosition[leg] = qJoints.template segment<3>(3 * leg);
     motionTarget.footPosition[leg] = kinematics.footPositionInOriginFrame(leg, basePose, qJoints);
     motionTarget.jointVelocity[leg] = dqJoints.template segment<3>(3 * leg);
@@ -54,7 +57,9 @@ MotionTrackingCost::MotionTrackingCost(const Weights& settings, const ad_kinemat
   weightStruct.comPosition = settings.comPosition.cwiseSqrt();
   weightStruct.comAngularVelocity = settings.comAngularVelocity.cwiseSqrt();
   weightStruct.comLinearVelocity = settings.comLinearVelocity.cwiseSqrt();
-  for (size_t leg = 0; leg < NUM_CONTACT_POINTS; ++leg) {
+  
+  for (size_t leg = 0; leg < NUM_CONTACT_POINTS; ++leg) 
+  {
     weightStruct.jointPosition[leg] = settings.jointPosition[leg].cwiseSqrt();
     weightStruct.footPosition[leg] = settings.footPosition[leg].cwiseSqrt();
     weightStruct.jointVelocity[leg] = settings.jointVelocity[leg].cwiseSqrt();
@@ -115,14 +120,15 @@ ocs2::ad_vector_t MotionTrackingCost::costVectorFunction(ocs2::ad_scalar_t time,
   return errors;
 }
 
-MotionTrackingCost::Weights loadWeightsFromFile(const std::string& filename, const std::string& fieldname, bool verbose) {
+MotionTrackingCost::Weights loadWeightsFromFile(const std::string& filename, const std::string& fieldname, bool verbose) 
+{
   MotionTrackingCost::Weights weights;
 
   boost::property_tree::ptree pt;
   boost::property_tree::read_info(filename, pt);
 
   if (verbose) {
-    std::cerr << "\n #### Tacking Cost Weights:" << std::endl;
+    std::cerr << "\n #### Tracking Cost Weights:" << std::endl;
     std::cerr << " #### ==================================================" << std::endl;
   }
 
@@ -138,7 +144,9 @@ MotionTrackingCost::Weights loadWeightsFromFile(const std::string& filename, con
   ocs2::loadData::loadPtreeValue(pt, weights.comLinearVelocity.x(), fieldname + ".base_linear_vel_x", verbose);
   ocs2::loadData::loadPtreeValue(pt, weights.comLinearVelocity.y(), fieldname + ".base_linear_vel_y", verbose);
   ocs2::loadData::loadPtreeValue(pt, weights.comLinearVelocity.z(), fieldname + ".base_linear_vel_z", verbose);
-  for (size_t leg = 0; leg < NUM_CONTACT_POINTS; ++leg) {
+  
+  for (size_t leg = 0; leg < NUM_CONTACT_POINTS; ++leg) 
+  {
     bool legVerbose = verbose && (leg == 0);
     ocs2::loadData::loadPtreeValue(pt, weights.jointPosition[leg].x(), fieldname + ".joint_position_HAA", legVerbose);
     ocs2::loadData::loadPtreeValue(pt, weights.jointPosition[leg].y(), fieldname + ".joint_position_HFE", legVerbose);

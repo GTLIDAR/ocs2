@@ -50,6 +50,9 @@ using ocs2::VectorFunctionQuadraticApproximation;
 using state_vector_t = Eigen::Matrix<scalar_t, STATE_DIM, 1>;
 using input_vector_t = Eigen::Matrix<scalar_t, INPUT_DIM, 1>;
 
+using state_matrix_t = Eigen::Matrix<scalar_t, STATE_DIM, STATE_DIM>;
+
+
 /* Feet related declarations */
 enum class FeetEnum { LF, RF, LH, RH };
 template <typename T>

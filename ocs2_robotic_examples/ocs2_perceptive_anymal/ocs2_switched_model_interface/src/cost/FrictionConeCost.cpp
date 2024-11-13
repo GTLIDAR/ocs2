@@ -25,7 +25,8 @@ bool FrictionConeCost::isActive(scalar_t time) const {
 }
 
 scalar_t FrictionConeCost::getValue(scalar_t time, const vector_t& state, const vector_t& input,
-                                    const ocs2::TargetTrajectories& targetTrajectories, const ocs2::PreComputation& preComp) const {
+                                    const ocs2::TargetTrajectories& targetTrajectories, const ocs2::PreComputation& preComp) const 
+{
   const auto& switchedModelPreComp = ocs2::cast<SwitchedModelPreComputation>(preComp);
 
   const vector3_t eulerXYZ = getOrientation(getBasePose(state));
@@ -34,8 +35,10 @@ scalar_t FrictionConeCost::getValue(scalar_t time, const vector_t& state, const 
   const auto& contactFlags = switchedModelPreComp.getContactFlags();
 
   scalar_t cost = 0.0;
-  for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) {
-    if (contactFlags[leg]) {
+  for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) 
+  {
+    if (contactFlags[leg]) 
+    {
       const int legIdx = 3 * leg;
 
       const matrix3_t t_R_w = orientationWorldToTerrainFromSurfaceNormalInWorld(switchedModelPreComp.getSurfaceNormalInOriginFrame(leg));

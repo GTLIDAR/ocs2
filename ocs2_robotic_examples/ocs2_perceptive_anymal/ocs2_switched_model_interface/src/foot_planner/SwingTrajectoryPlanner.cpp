@@ -478,10 +478,10 @@ std::vector<ConvexTerrain> SwingTrajectoryPlanner::selectNominalFootholdTerrain(
         std::cout << "          referenceFootholdPositionInWorld (1): " << referenceFootholdPositionInWorld.transpose() << std::endl;
 
         // Filter w.r.t. previous foothold
-        if (previousIterationContact != nullptr) {
-          referenceFootholdPositionInWorld =
-              filterFoothold(referenceFootholdPositionInWorld, previousIterationContact->nominalFootholdLocation());
-        }
+        // if (previousIterationContact != nullptr) {
+        //   referenceFootholdPositionInWorld =
+        //       filterFoothold(referenceFootholdPositionInWorld, previousIterationContact->nominalFootholdLocation());
+        // }
 
         std::cout << "          referenceFootholdPositionInWorld (2): " << referenceFootholdPositionInWorld.transpose() << std::endl;
 

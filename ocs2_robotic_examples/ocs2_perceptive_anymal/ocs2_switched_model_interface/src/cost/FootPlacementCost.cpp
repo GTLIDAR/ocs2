@@ -19,11 +19,13 @@ FootPlacementCost* FootPlacementCost::clone() const {
 }
 
 scalar_t FootPlacementCost::getValue(scalar_t time, const vector_t& state, const ocs2::TargetTrajectories& targetTrajectories,
-                                     const ocs2::PreComputation& preComp) const {
+                                     const ocs2::PreComputation& preComp) const 
+{
   const auto& switchedModelPreComp = ocs2::cast<SwitchedModelPreComputation>(preComp);
 
   scalar_t cost(0.0);
-  for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) {
+  for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) 
+  {
     const auto* constraintMatrixPtr = switchedModelPreComp.getFootTangentialConstraintInWorldFrame(leg);
 
     if (constraintMatrixPtr != nullptr) {
