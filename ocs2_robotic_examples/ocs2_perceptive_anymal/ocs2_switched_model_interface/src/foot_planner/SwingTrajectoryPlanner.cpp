@@ -25,11 +25,13 @@ SwingTrajectoryPlanner::SwingTrajectoryPlanner(SwingTrajectoryPlannerSettings se
   }
 }
 
-void SwingTrajectoryPlanner::updateTerrain(std::unique_ptr<TerrainModel> terrainModel) {
+void SwingTrajectoryPlanner::updateTerrain(std::unique_ptr<TerrainModel> terrainModel) 
+{
   terrainModel_ = std::move(terrainModel);
 }
 
-const SignedDistanceField* SwingTrajectoryPlanner::getSignedDistanceField() const {
+const SignedDistanceField* SwingTrajectoryPlanner::getSignedDistanceField() const 
+{
   if (terrainModel_) {
     return terrainModel_->getSignedDistanceField();
   } else {
@@ -45,11 +47,11 @@ void SwingTrajectoryPlanner::updateSwingMotions(scalar_t initTime, scalar_t fina
     throw std::runtime_error("[SwingTrajectoryPlanner] terrain cannot be null. Update the terrain before planning swing motions");
   }
 
-  std::cout << "[SwingTrajectoryPlanner::updateSwingMotions]" << std::endl;
+  // std::cout << "[SwingTrajectoryPlanner::updateSwingMotions]" << std::endl;
 
-  std::cout << "    initTime: " << initTime << std::endl;
+  // std::cout << "    initTime: " << initTime << std::endl;
 
-  std::cout << "    finalTime: " << finalTime << std::endl;
+  // std::cout << "    finalTime: " << finalTime << std::endl;
 
   // Need a copy to
   // 1. possibly overwrite joint references later (adapted with inverse kinematics)
@@ -62,10 +64,10 @@ void SwingTrajectoryPlanner::updateSwingMotions(scalar_t initTime, scalar_t fina
   const auto basePose = getBasePose(currentState);
   const auto feetPositions = kinematicsModel_->feetPositionsInOriginFrame(basePose, getJointPositions(currentState));
 
-  std::cout << "    leg loop: " << finalTime << std::endl;
+  // std::cout << "    leg loop: " << finalTime << std::endl;
   for (int leg = 0; leg < NUM_CONTACT_POINTS; leg++) 
   {
-    std::cout << "      leg: " << leg << std::endl;
+    // std::cout << "      leg: " << leg << std::endl;
 
     const auto& contactTimings = contactTimingsPerLeg[leg];
 
@@ -121,14 +123,15 @@ const FootPhase& SwingTrajectoryPlanner::getFootPhase(size_t leg, scalar_t time)
 auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vector<ContactTiming>& contactTimings, scalar_t finalTime) const
     -> std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> 
 {
-  std::cout << "      [SwingTrajectoryPlanner::generateSwingTrajectories]" << std::endl;
-  std::cout << "        leg: " << leg << std::endl;
+  // std::cout << "      [SwingTrajectoryPlanner::generateSwingTrajectories]" << std::endl;
+  // std::cout << "        leg: " << leg << std::endl;
 
   std::vector<scalar_t> eventTimes;
   std::vector<std::unique_ptr<FootPhase>> footPhases;
 
   // First swing phase
-  if (startsWithSwingPhase(contactTimings)) {
+  if (startsWithSwingPhase(contactTimings)) 
+  {
     SwingPhase::SwingEvent liftOff{lastContacts_[leg].first, settings_.liftOffVelocity, &lastContacts_[leg].second};
     SwingPhase::SwingEvent touchDown = [&] {
       if (touchesDownAtLeastOnce(contactTimings)) {
@@ -189,48 +192,48 @@ auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vecto
     footPhases.emplace_back(new SwingPhase(liftOff, touchDown, swingProfile, terrainModel_.get()));
   }
 
-  std::cout << "        eventTimes: " << std::endl;
-  for (int i = 0; i < eventTimes.size(); ++i) 
-  {
-    std::cout << "          " << i << ": " << eventTimes[i] << std::endl;
-  }
+  // std::cout << "        eventTimes: " << std::endl;
+  // for (int i = 0; i < eventTimes.size(); ++i) 
+  // {
+  //   std::cout << "          " << i << ": " << eventTimes[i] << std::endl;
+  // }
 
-  std::cout << "        footPhases: " << std::endl;
+  // std::cout << "        footPhases: " << std::endl;
 
-  if (footPhases.size() == 1)
-  {
-    for (scalar_t t = 0; t < 0.50; t += 0.01)
-      std::cout << "            t: " << t << ", position: " << footPhases[0]->getPositionInWorld(t).transpose()
-                                         << ", normal: " << footPhases[0]->normalDirectionInWorldFrame(t).transpose() << std::endl; 
-  }
+  // if (footPhases.size() == 1)
+  // {
+  //   for (scalar_t t = 0; t < 0.50; t += 0.01)
+  //     std::cout << "            t: " << t << ", position: " << footPhases[0]->getPositionInWorld(t).transpose()
+  //                                        << ", normal: " << footPhases[0]->normalDirectionInWorldFrame(t).transpose() << std::endl; 
+  // }
 
-  if (footPhases.size() == 3)
-  {
-    for (int i = 0; i < footPhases.size(); i++)
-    {
-      if (footPhases[i]->contactFlag())       // StancePhase
-        std::cout << "          " << i << ": Stance" << std::endl;
-      else // SwingPhase
-        std::cout << "          " << i << ": Swing" << std::endl;
+  // if (footPhases.size() == 3)
+  // {
+  //   for (int i = 0; i < footPhases.size(); i++)
+  //   {
+  //     if (footPhases[i]->contactFlag())       // StancePhase
+  //       std::cout << "          " << i << ": Stance" << std::endl;
+  //     else // SwingPhase
+  //       std::cout << "          " << i << ": Swing" << std::endl;
 
-      if (i == 0)
-      {
-        for (scalar_t t = 0; t < 0.05; t += 0.01)
-          std::cout << "            t: " << t << ", position: " << footPhases[i]->getPositionInWorld(t).transpose() 
-                                         << ", normal: " << footPhases[i]->normalDirectionInWorldFrame(t).transpose() << std::endl; 
-      } else if (i == 1)
-      {
-        for (scalar_t t = 0.05; t < 0.45; t += 0.01)
-          std::cout << "            t: " << t << ", position: " << footPhases[i]->getPositionInWorld(t).transpose()
-                                         << ", normal: " << footPhases[i]->normalDirectionInWorldFrame(t).transpose() << std::endl; 
-      } else if (i == 2)
-      {
-        for (scalar_t t = 0.45; t < 0.50; t += 0.01)
-          std::cout << "            t: " << t << ", position: " << footPhases[i]->getPositionInWorld(t).transpose()
-                                         << ", normal: " << footPhases[i]->normalDirectionInWorldFrame(t).transpose() << std::endl; 
-      }
-    }
-  }
+  //     if (i == 0)
+  //     {
+  //       for (scalar_t t = 0; t < 0.05; t += 0.01)
+  //         std::cout << "            t: " << t << ", position: " << footPhases[i]->getPositionInWorld(t).transpose() 
+  //                                        << ", normal: " << footPhases[i]->normalDirectionInWorldFrame(t).transpose() << std::endl; 
+  //     } else if (i == 1)
+  //     {
+  //       for (scalar_t t = 0.05; t < 0.45; t += 0.01)
+  //         std::cout << "            t: " << t << ", position: " << footPhases[i]->getPositionInWorld(t).transpose()
+  //                                        << ", normal: " << footPhases[i]->normalDirectionInWorldFrame(t).transpose() << std::endl; 
+  //     } else if (i == 2)
+  //     {
+  //       for (scalar_t t = 0.45; t < 0.50; t += 0.01)
+  //         std::cout << "            t: " << t << ", position: " << footPhases[i]->getPositionInWorld(t).transpose()
+  //                                        << ", normal: " << footPhases[i]->normalDirectionInWorldFrame(t).transpose() << std::endl; 
+  //     }
+  //   }
+  // }
 
   return std::make_pair(eventTimes, std::move(footPhases));
 }
@@ -432,7 +435,7 @@ std::vector<ConvexTerrain> SwingTrajectoryPlanner::selectNominalFootholdTerrain(
                                                                                 scalar_t finalTime,
                                                                                 const TerrainModel& terrainModel) const 
 {
-  std::cout << "      [SwingTrajectoryPlanner::selectNominalFootholdTerrain]" << std::endl;
+  // std::cout << "      [SwingTrajectoryPlanner::selectNominalFootholdTerrain]" << std::endl;
 
   // Will increment the heuristic each time after selecting a nominalFootholdTerrain
   auto heuristicFootholdIt = heuristicFootholds.cbegin();
@@ -441,7 +444,7 @@ std::vector<ConvexTerrain> SwingTrajectoryPlanner::selectNominalFootholdTerrain(
   // Nominal foothold is equal to current foothold for legs in contact
   if (startsWithStancePhase(contactTimings)) 
   {
-    std::cout << "        starts with stance phase" << std::endl;
+    // std::cout << "        starts with stance phase" << std::endl;
     ConvexTerrain convexTerrain;
     convexTerrain.plane = lastContacts_[leg].second;
     nominalFootholdTerrain.push_back(convexTerrain);
@@ -449,14 +452,14 @@ std::vector<ConvexTerrain> SwingTrajectoryPlanner::selectNominalFootholdTerrain(
   }
 
   // For future contact phases
-  std::cout << "        contact phase loop" << std::endl;
+  // std::cout << "        contact phase loop" << std::endl;
   for (const auto& contactPhase : contactTimings) 
   {
-    std::cout << "          contactPhase.start: " << contactPhase.start << std::endl;
+    // std::cout << "          contactPhase.start: " << contactPhase.start << std::endl;
 
     if (hasStartTime(contactPhase)) 
     {
-      std::cout << "          has start time" << std::endl;
+      // std::cout << "          has start time" << std::endl;
 
       const scalar_t timeTillContact = contactPhase.start - initTime;
       const scalar_t contactEndTime = getContactEndTime(contactPhase, finalTime);
@@ -475,7 +478,7 @@ std::vector<ConvexTerrain> SwingTrajectoryPlanner::selectNominalFootholdTerrain(
         // Select the terrain base on the heuristic
         vector3_t referenceFootholdPositionInWorld = *heuristicFootholdIt;
 
-        std::cout << "          referenceFootholdPositionInWorld (1): " << referenceFootholdPositionInWorld.transpose() << std::endl;
+        // std::cout << "          referenceFootholdPositionInWorld (1): " << referenceFootholdPositionInWorld.transpose() << std::endl;
 
         // Filter w.r.t. previous foothold
         // if (previousIterationContact != nullptr) {
@@ -483,7 +486,7 @@ std::vector<ConvexTerrain> SwingTrajectoryPlanner::selectNominalFootholdTerrain(
         //       filterFoothold(referenceFootholdPositionInWorld, previousIterationContact->nominalFootholdLocation());
         // }
 
-        std::cout << "          referenceFootholdPositionInWorld (2): " << referenceFootholdPositionInWorld.transpose() << std::endl;
+        // std::cout << "          referenceFootholdPositionInWorld (2): " << referenceFootholdPositionInWorld.transpose() << std::endl;
 
         // Kinematic penalty
         const base_coordinate_t basePoseAtTouchdown = getBasePose(targetTrajectories.getDesiredState(contactPhase.start));
@@ -502,9 +505,9 @@ std::vector<ConvexTerrain> SwingTrajectoryPlanner::selectNominalFootholdTerrain(
 
         if (contactPhase.start < finalTime) 
         {
-          std::cout << "          before horizon" << std::endl;
+          // std::cout << "          before horizon" << std::endl;
           ConvexTerrain convexTerrain = terrainModel.getConvexTerrainAtPositionInWorld(referenceFootholdPositionInWorld, scoringFunction);
-          std::cout << "          convexTerrain.plane.positionInWorld.transpose(): " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
+          // std::cout << "          convexTerrain.plane.positionInWorld.transpose(): " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
 
           nominalFootholdTerrain.push_back(convexTerrain);
           ++heuristicFootholdIt;

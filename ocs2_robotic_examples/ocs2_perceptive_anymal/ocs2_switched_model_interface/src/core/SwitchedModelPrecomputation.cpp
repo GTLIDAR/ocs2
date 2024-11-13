@@ -129,9 +129,9 @@ void SwitchedModelPreComputation::updateFeetPhases(scalar_t t)
 
 void SwitchedModelPreComputation::updateMotionReference(scalar_t t) 
 {
-  std::cout << "[SwitchedModelPreComputation::updateMotionReference]" << std::endl;
+  // std::cout << "[SwitchedModelPreComputation::updateMotionReference]" << std::endl;
 
-  std::cout << "  t: " << t << std::endl;
+  // std::cout << "  t: " << t << std::endl;
 
   // Interpolate reference
   stateReference_ = swingTrajectoryPlannerPtr_->getTargetTrajectories().getDesiredState(t);
@@ -166,7 +166,7 @@ void SwitchedModelPreComputation::updateMotionReference(scalar_t t)
     motionReference_.footVelocity[leg] = footPhase.getVelocityInWorld(t);
     motionReference_.contactForce[leg] = uRef.template segment<3>(3 * leg);
 
-    std::cout << "    motionReference_.footPosition[leg]: " << motionReference_.footPosition[leg].transpose() << std::endl;    
+    // std::cout << "    motionReference_.footPosition[leg]: " << motionReference_.footPosition[leg].transpose() << std::endl;    
   }
 }
 
@@ -202,28 +202,32 @@ void SwitchedModelPreComputation::intermediateLinearOutputs(const ad_com_model_t
   }
 }
 
-void SwitchedModelPreComputation::updateIntermediateLinearOutputs(scalar_t t, const vector_t& tapedStateInput) {
+void SwitchedModelPreComputation::updateIntermediateLinearOutputs(scalar_t t, const vector_t& tapedStateInput) 
+{
   // Evaluate autodiff
   const auto intermediateLinearOutputs = intermediateLinearOutputAdInterface_->getFunctionValue(tapedStateInput);
 
-  std::cout << "SwitchedModelPreComputation::updateIntermediateLinearOutputs" << std::endl;
-  std::cout << "    t: " << t << std::endl;
+  // std::cout << "SwitchedModelPreComputation::updateIntermediateLinearOutputs" << std::endl;
+  // std::cout << "    t: " << t << std::endl;
   // Read feet positions, add swing feet as collision bodies
-  for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) {
+  for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) 
+  {
     const int indexInOutputs = 3 * leg;
     feetPositionInOriginFrame_[leg] = intermediateLinearOutputs.segment<3>(indexInOutputs);
-    std::cout << "    feetPositionInOriginFrame_[leg]: " << feetPositionInOriginFrame_[leg].transpose() << std::endl;    
+    // std::cout << "    feetPositionInOriginFrame_[leg]: " << feetPositionInOriginFrame_[leg].transpose() << std::endl;    
 
     const auto& footPhase = getFootPhase(leg);
     collisionSpheresActive_[leg] = !footPhase.contactFlag();
-    if (collisionSpheresActive_[leg]) {
+    if (collisionSpheresActive_[leg]) 
+    {
       collisionSpheresInOriginFrame_[leg].position = feetPositionInOriginFrame_[leg];
       collisionSpheresInOriginFrame_[leg].radius = footPhase.getMinimumFootClearance(t);
     }
   }
 
   // Read feet Velocities
-  for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) {
+  for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) 
+  {
     const int indexInOutputs = 3 * (NUM_CONTACT_POINTS + leg);
     feetVelocitiesInOriginFrame_[leg] = intermediateLinearOutputs.segment<3>(indexInOutputs);
   }

@@ -90,27 +90,27 @@ SwingPhase::SwingPhase(SwingEvent liftOff, SwingEvent touchDown, const SwingProf
 
 void SwingPhase::setFullSwing(const SwingProfile& swingProfile, const TerrainModel* terrainModel) 
 {
-  std::cout << "setFullSwing" << std::endl;
+  // std::cout << "setFullSwing" << std::endl;
 
   const scalar_t sdfMidswingMargin = swingProfile.sdfMidswingMargin;
   const scalar_t sdfStartEndMargin = swingProfile.sdfStartEndMargin;
   const scalar_t swingDuration = (touchDown_.time - liftOff_.time);
 
-  std::cout << "swingDuration: " << swingDuration << std::endl;
+  // std::cout << "swingDuration: " << swingDuration << std::endl;
 
   // liftoff conditions: lifting off in vertical direction
   const auto& liftOffPositionInWorld = liftOff_.terrainPlane->positionInWorld;
   const vector3_t liftOffVelocityInWorld = {0.0, 0.0, liftOff_.velocity};
   const SwingNode3d start{liftOff_.time, liftOffPositionInWorld, liftOffVelocityInWorld};
 
-  std::cout << "liftOffPositionInWorld: " << liftOffPositionInWorld.transpose() << std::endl;
+  // std::cout << "liftOffPositionInWorld: " << liftOffPositionInWorld.transpose() << std::endl;
 
   // touchdown conditions: touching down in surface normal direction
   const auto& touchDownPositionInWorld = touchDown_.terrainPlane->positionInWorld;
   const vector3_t touchDownVelocityInWorld = touchDown_.velocity * surfaceNormalInWorld(*touchDown_.terrainPlane);
   const SwingNode3d end{touchDown_.time, touchDownPositionInWorld, touchDownVelocityInWorld};
 
-  std::cout << "touchDownPositionInWorld: " << touchDownPositionInWorld.transpose() << std::endl;
+  // std::cout << "touchDownPositionInWorld: " << touchDownPositionInWorld.transpose() << std::endl;
 
   // Apex
   std::vector<SwingNode3d> swingPoints = {start};
@@ -122,7 +122,8 @@ void SwingPhase::setFullSwing(const SwingProfile& swingProfile, const TerrainMod
 
     // Terrain adaptation if information is available
     scalar_t maxObstacleHeight = 0.0;
-    if (terrainModel != nullptr) {
+    if (terrainModel != nullptr) 
+    {
       const auto heightProfile = terrainModel->getHeightProfileAlongLine(liftOffPositionInWorld, touchDownPositionInWorld);
 
       // Find the maximum obstacle. An obstacle is a height point sticking out above the line between liftoff and touchdown.
@@ -139,9 +140,10 @@ void SwingPhase::setFullSwing(const SwingProfile& swingProfile, const TerrainMod
       maxObstacleHeight = std::min(maxObstacleHeight, swingProfile.maxSwingHeightAdaptation);
 
     }
-    std::cout << "maxObstacleHeight: " << maxObstacleHeight << std::endl;
+    // std::cout << "maxObstacleHeight: " << maxObstacleHeight << std::endl;
 
-    for (const auto& node : swingProfile.nodes) {
+    for (const auto& node : swingProfile.nodes) 
+    {
       SwingNode3d midPoint;
       midPoint.time = liftOff_.time + node.phase * swingDuration;
       // position = liftoff + progress towards touchdown + height offset in normal direction
@@ -153,7 +155,8 @@ void SwingPhase::setFullSwing(const SwingProfile& swingProfile, const TerrainMod
     }
   } else {  // (cases where target is above or intersecting with current position)
     // No point in checking the terrain. Start and end point will fall in the same cell.
-    for (const auto& node : swingProfile.nodes) {
+    for (const auto& node : swingProfile.nodes) 
+    {
       SwingNode3d midPoint;
       midPoint.time = liftOff_.time + node.phase * swingDuration;
       midPoint.position = touchDownPositionInWorld;
@@ -200,7 +203,8 @@ void SwingPhase::setHalveSwing(const SwingProfile& swingProfile, const TerrainMo
   const SwingNode3d end{touchDown_.time, touchDownPositionInWorld, touchDownVelocityInWorld};
 
   std::vector<SwingNode3d> swingPoints = {start};
-  for (const auto& node : swingProfile.nodes) {
+  for (const auto& node : swingProfile.nodes) 
+  {
     SwingNode3d midPoint;
     midPoint.time = liftOff_.time + node.phase * swingDuration;
     midPoint.position = touchDownPositionInWorld;

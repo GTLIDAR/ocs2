@@ -34,10 +34,10 @@ struct FootNormalConstraintMatrix {
 FootNormalConstraintMatrix computeFootNormalConstraint(const vector3_t& surfaceNormalInWorld, const vector3_t& feedforwardVelocityInWorld,
                                                        const vector3_t& feedforwardPositionInWorld, scalar_t positionGain) 
 {
-  std::cout << "surfaceNormalInWorld: " << surfaceNormalInWorld.transpose() << std::endl;
-  std::cout << "feedforwardPositionInWorld: " << feedforwardPositionInWorld.transpose() << std::endl;
-  std::cout << "feedforwardVelocityInWorld: " << feedforwardVelocityInWorld.transpose() << std::endl;
-  std::cout << "positionGain: " << positionGain << std::endl;
+  // std::cout << "surfaceNormalInWorld: " << surfaceNormalInWorld.transpose() << std::endl;
+  // std::cout << "feedforwardPositionInWorld: " << feedforwardPositionInWorld.transpose() << std::endl;
+  // std::cout << "feedforwardVelocityInWorld: " << feedforwardVelocityInWorld.transpose() << std::endl;
+  // std::cout << "positionGain: " << positionGain << std::endl;
 
   FootNormalConstraintMatrix footNormalConstraint;
   footNormalConstraint.velocityMatrix = surfaceNormalInWorld.transpose();
@@ -68,14 +68,14 @@ vector_t FootNormalConstraint::getValue(scalar_t time, const vector_t& state, co
   const auto& o_footPosition = switchedModelPreComp.footPositionInOriginFrame(legNumber_);
   const auto& o_footVelocity = switchedModelPreComp.footVelocityInOriginFrame(legNumber_);
 
-  std::cout << "t: " << time << ", o_footPosition: " << o_footPosition.transpose() << std::endl;
-  std::cout << "t: " << time << ", o_footVelocity: " << o_footVelocity.transpose() << std::endl;
+  // std::cout << "t: " << time << ", o_footPosition: " << o_footPosition.transpose() << std::endl;
+  // std::cout << "t: " << time << ", o_footVelocity: " << o_footVelocity.transpose() << std::endl;
 
   vector_t h(1);
   h[0] =
       normalConstraint.positionMatrix.dot(o_footPosition) + normalConstraint.velocityMatrix.dot(o_footVelocity) + normalConstraint.constant;
 
-  std::cout << "t: " << time << ", h[0]: " << h[0] << std::endl;
+  // std::cout << "t: " << time << ", h[0]: " << h[0] << std::endl;
 
   return h;
 }
