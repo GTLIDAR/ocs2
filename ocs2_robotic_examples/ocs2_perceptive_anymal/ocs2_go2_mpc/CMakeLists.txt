@@ -5,6 +5,7 @@ find_package(catkin REQUIRED COMPONENTS
   roslib
   ocs2_anymal_models
   ocs2_quadruped_interface
+  ocs2_custom_quadruped_interface
 )
 
 ## Eigen3
@@ -45,7 +46,7 @@ include_directories(
 
 # Declare a C++ library
 add_library(${PROJECT_NAME}
-  src/AnymalInterface.cpp
+  src/Go2Interface.cpp
 )
 add_dependencies(${PROJECT_NAME}
   ${${PROJECT_NAME}_EXPORTED_TARGETS}
@@ -56,31 +57,6 @@ target_link_libraries(${PROJECT_NAME}
 )
 target_compile_options(${PROJECT_NAME} PUBLIC ${OCS2_CXX_FLAGS})
 
-add_executable(${PROJECT_NAME}_mpc_node
-  src/AnymalMpcNode.cpp
-)
-add_dependencies(${PROJECT_NAME}_mpc_node
-  ${PROJECT_NAME}
-  ${${PROJECT_NAME}_EXPORTED_TARGETS}
-  ${catkin_EXPORTED_TARGETS}
-)
-target_link_libraries(${PROJECT_NAME}_mpc_node
-  ${PROJECT_NAME}
-  ${catkin_LIBRARIES}
-)
-
-add_executable(${PROJECT_NAME}_dummy_mrt_node
-  src/AnymalDummyMRT.cpp
-)
-add_dependencies(${PROJECT_NAME}_dummy_mrt_node
-  ${PROJECT_NAME}
-  ${${PROJECT_NAME}_EXPORTED_TARGETS}
-  ${catkin_EXPORTED_TARGETS}
-)
-target_link_libraries(${PROJECT_NAME}_dummy_mrt_node
-  ${PROJECT_NAME}
-  ${catkin_LIBRARIES}
-)
 
 #########################
 ###   CLANG TOOLING   ###
@@ -89,7 +65,7 @@ find_package(cmake_clang_tools QUIET)
 if (cmake_clang_tools_FOUND)
   message(STATUS "Run clang tooling")
   add_clang_tooling(
-    TARGETS ${PROJECT_NAME} ${PROJECT_NAME}_mpc_node ${PROJECT_NAME}_dummy_mrt_node
+    TARGETS ${PROJECT_NAME} 
     SOURCE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/include
     CT_HEADER_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/include
     CF_WERROR
@@ -105,7 +81,7 @@ install(TARGETS ${PROJECT_NAME}
   LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
-install(TARGETS ${PROJECT_NAME}_mpc_node ${PROJECT_NAME}_dummy_mrt_node
+install(TARGETS
   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 install(DIRECTORY include/${PROJECT_NAME}/
@@ -113,20 +89,4 @@ install(DIRECTORY include/${PROJECT_NAME}/
 )
 install(DIRECTORY config launch
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
-)
-
-#############
-## Testing ##
-#############
-
-catkin_add_nosetests(test)
-
-# Build unit tests
-catkin_add_gtest(${PROJECT_NAME}_test
-  test/testProblemFormulation.cpp
-)
-target_link_libraries(${PROJECT_NAME}_test
-  ${PROJECT_NAME}
-  ${catkin_LIBRARIES}
-  gtest_main
 )

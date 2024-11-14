@@ -1,0 +1,54 @@
+//
+// Created by rgrandia on 17.02.20.
+//
+
+#include "ocs2_go2_mpc/Go2Interface.h"
+
+#include <ros/package.h>
+
+#include <ocs2_custom_quadruped_interface/CustomQuadrupedPointfootInterface.h>
+
+namespace go2 {
+
+std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf, 
+                                                                          const std::string& taskFilePath,
+                                                                          const std::string& frameFilePath,
+                                                                          const std::string& envFile) 
+{
+  std::cerr << "Loading task file from: " << taskFilePath << std::endl;
+  std::cerr << "Loading frame file from: " << frameFilePath << std::endl;
+
+  std::shared_ptr<switched_model::CustomQuadrupedInterface> go2Interface = getGo2Interface(urdf, switched_model::loadCustomQuadrupedSettings(taskFilePath),
+                                                                                            frameDeclarationFromFile(frameFilePath),
+                                                                                            envFile);           
+
+  // std::cout << "      terrainModel convex terrains size (4)" << go2Interface->getSwitchedModelModeScheduleManagerPtr()->getTerrainModel()->getAllConvexTerrains().size() << std::endl;
+  // std::cout << "      contact flags (4)" << go2Interface->getSwitchedModelModeScheduleManagerPtr()->getContactFlags(0.0).size() << std::endl;
+
+  return go2Interface;
+}
+
+std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf,
+                                                                          switched_model::CustomQuadrupedInterface::Settings settings,
+                                                                          const FrameDeclaration& frameDeclaration,
+                                                                          const std::string& envFile) 
+{
+  std::shared_ptr<switched_model::InverseKinematicsModelBase> invKin{nullptr};
+
+  if (settings.modelSettings_.analyticalInverseKinematics_) 
+  {
+    invKin = getAnymalInverseKinematics(frameDeclaration, urdf);
+  }
+  
+  auto kin = getAnymalKinematics(frameDeclaration, urdf);
+  auto kinAd = getAnymalKinematicsAd(frameDeclaration, urdf);
+  auto com = getAnymalComModel(frameDeclaration, urdf);
+  auto comAd = getAnymalComModelAd(frameDeclaration, urdf);
+  auto jointNames = getJointNames(frameDeclaration);
+  auto baseName = frameDeclaration.root;
+
+  return std::shared_ptr<switched_model::CustomQuadrupedInterface>(new switched_model::CustomQuadrupedPointfootInterface(
+      *kin, *kinAd, *com, *comAd, invKin.get(), std::move(settings), std::move(jointNames), std::move(baseName), envFile));
+}
+
+}  // namespace go2
