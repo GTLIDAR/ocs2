@@ -52,9 +52,11 @@ CustomQuadrupedInterface::CustomQuadrupedInterface(const kinematic_model_t& kine
   std::unique_ptr<SwingTrajectoryPlanner> swingTrajectoryPlanner(
       new SwingTrajectoryPlanner(settings_.swingTrajectoryPlannerSettings_, getKinematicModel(), getInverseKinematicModelPtr()));
 
-  populateTerrain(envFile);
+  // populateTerrain(envFile);
 
-  std::unique_ptr<TerrainModel> terrainModel(new SegmentedPlanesTerrainModel(std::move(planarTerrain_)));
+  // std::unique_ptr<TerrainModel> terrainModel(new SegmentedPlanesTerrainModel(std::move(planarTerrain_)));
+
+  std::unique_ptr<TerrainModel> terrainModel(new PlanarTerrainModel(std::move(settings_.terrainPlane_)));
 
   std::cout << "      terrainModel convex terrains size (1)" << terrainModel->getAllConvexTerrains().size() << std::endl;
 
@@ -332,7 +334,7 @@ CustomQuadrupedInterface::Settings loadCustomQuadrupedSettings(const std::string
   settings.swingTrajectoryPlannerSettings_ = loadSwingTrajectorySettings(pathToConfigFile);
 
   // Terrain
-  // settings.terrainPlane_ = loadTerrainPlane(pathToConfigFile, true);
+  settings.terrainPlane_ = loadTerrainPlane(pathToConfigFile, true);
 
   // Qf
   ocs2::loadData::loadEigenMatrix(pathToConfigFile, "Qfinal", settings.Qf_);

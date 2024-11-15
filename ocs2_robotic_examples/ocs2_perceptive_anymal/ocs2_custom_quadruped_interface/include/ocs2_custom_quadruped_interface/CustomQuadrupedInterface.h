@@ -51,7 +51,7 @@ class CustomQuadrupedInterface : public ocs2::RobotInterface
     ModelSettings modelSettings_;
     MotionTrackingCost::Weights trackingWeights_;
     SwingTrajectoryPlannerSettings swingTrajectoryPlannerSettings_;
-    // TerrainPlane terrainPlane_;
+    TerrainPlane terrainPlane_;
     state_vector_t initialState_;
     Gait defaultGait_;
     state_matrix_t Qf_;
