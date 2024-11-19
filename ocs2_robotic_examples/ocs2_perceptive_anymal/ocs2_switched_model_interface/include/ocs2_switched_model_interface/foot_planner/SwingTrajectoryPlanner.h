@@ -41,6 +41,8 @@ struct SwingTrajectoryPlannerSettings {
   scalar_t maximumReferenceSampleTime = 0.05;     // if the reference trajectory has samples with longer intervals, it will be subsampled.
 
   bool swingTrajectoryFromReference = false;  // Flag to take the swing trajectory from the reference trajectory
+
+  bool setModeScheduleFromGait = false; // Flag for if you should set mode schedule based on gait schedule or not
 };
 
 SwingTrajectoryPlannerSettings loadSwingTrajectorySettings(const std::string& filename, bool verbose = true);

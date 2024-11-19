@@ -57,11 +57,13 @@ void SwitchedModelModeScheduleManager::modifyReferences(scalar_t initTime, scala
   std::cout << "    (PRE) modeSchedule: " << modeSchedule << std::endl;
 
   // Max: don't want gait schedule to overwrite mode schedule, commenting out for now. 
-  // {
-  //   auto lockedGaitSchedulePtr = gaitSchedule_.lock();
-  //   lockedGaitSchedulePtr->advanceToTime(initTime);
-  //   modeSchedule = lockedGaitSchedulePtr->getModeSchedule(timeHorizon + swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon);
-  // }
+  if (swingTrajectoryPtr_->settings().setModeScheduleFromGait) 
+  {
+    std::cout << "loading mode schedule from gait" << std::endl;
+    auto lockedGaitSchedulePtr = gaitSchedule_.lock();
+    lockedGaitSchedulePtr->advanceToTime(initTime);
+    modeSchedule = lockedGaitSchedulePtr->getModeSchedule(timeHorizon + swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon);
+  }
 
   std::cout << "    (POST) modeSchedule: " << modeSchedule << std::endl;
 

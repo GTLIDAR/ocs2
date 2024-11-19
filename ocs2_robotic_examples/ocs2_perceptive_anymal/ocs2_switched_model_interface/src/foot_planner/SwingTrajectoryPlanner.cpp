@@ -706,6 +706,7 @@ SwingTrajectoryPlannerSettings loadSwingTrajectorySettings(const std::string& fi
   ocs2::loadData::loadPtreeValue(pt, settings.referenceExtensionAfterHorizon, prefix + "referenceExtensionAfterHorizon", verbose);
   ocs2::loadData::loadPtreeValue(pt, settings.maximumReferenceSampleTime, prefix + "maximumReferenceSampleTime", verbose);
   ocs2::loadData::loadPtreeValue(pt, settings.swingTrajectoryFromReference, prefix + "swingTrajectoryFromReference", verbose);
+  ocs2::loadData::loadPtreeValue(pt, settings.setModeScheduleFromGait, prefix + "setModeScheduleFromGait", verbose);
 
   if (verbose) {
     std::cerr << " #### ==================================================" << std::endl;
