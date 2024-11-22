@@ -17,25 +17,6 @@ contact_flag_t SwitchedModelModeScheduleManager::getContactFlags(scalar_t time) 
   return modeNumber2StanceLeg(this->getModeSchedule().modeAtTime(time));
 }
 
-// scalar_t SwitchedModelModeScheduleManager::getFinalSwingTime() // const scalar_t time 
-// { 
-//   // std::cout << "[getFinalSwingTime()]" << std::endl;
-
-//   auto& eventTimes = this->getModeSchedule().eventTimes;
-  
-//   scalar_t finalSwingTime = eventTimes.back();
-
-//   // const size_t swingEndIndex =
-//   //     std::lower_bound(eventTimes.begin(), eventTimes.end(), 0.1) -
-//   //     eventTimes.begin();
-
-//   // finalSwingTime_ = eventTimes[swingEndIndex];
-
-
-//   return finalSwingTime; 
-// }
-
-
 void SwitchedModelModeScheduleManager::modifyReferences(scalar_t initTime, scalar_t finalTime, const vector_t& initState,
                                                         ocs2::TargetTrajectories& targetTrajectories, ocs2::ModeSchedule& modeSchedule) 
 {
@@ -76,8 +57,15 @@ void SwitchedModelModeScheduleManager::modifyReferences(scalar_t initTime, scala
     swingTrajectoryPtr_->updateTerrain(std::move(newTerrain));
   }
 
+  std::cout << "    pre-swingTrajectoryPtr_->updateSwingMotions" << std::endl;  
+
+  std::cout << "    swingTrajectoryPtr_->getTerrainModel().getAllConvexTerrains().size(): " << swingTrajectoryPtr_->getTerrainModel().getAllConvexTerrains().size() << std::endl;
+  
+  
   // Prepare swing motions
   swingTrajectoryPtr_->updateSwingMotions(initTime, finalTime, initState, targetTrajectories, modeSchedule);
+
+  std::cout << "    post-swingTrajectoryPtr_->updateSwingMotions" << std::endl;  
 }
 
 }  // namespace switched_model

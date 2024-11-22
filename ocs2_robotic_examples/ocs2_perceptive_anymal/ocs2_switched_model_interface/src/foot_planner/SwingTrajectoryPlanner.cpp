@@ -43,15 +43,15 @@ void SwingTrajectoryPlanner::updateSwingMotions(scalar_t initTime, scalar_t fina
                                                 const ocs2::TargetTrajectories& targetTrajectories,
                                                 const ocs2::ModeSchedule& modeSchedule) 
 {
+  std::cout << "[SwingTrajectoryPlanner::updateSwingMotions]" << std::endl;
+
   if (!terrainModel_) {
     throw std::runtime_error("[SwingTrajectoryPlanner] terrain cannot be null. Update the terrain before planning swing motions");
   }
 
-  // std::cout << "[SwingTrajectoryPlanner::updateSwingMotions]" << std::endl;
+  std::cout << "    initTime: " << initTime << std::endl;
 
-  // std::cout << "    initTime: " << initTime << std::endl;
-
-  // std::cout << "    finalTime: " << finalTime << std::endl;
+  std::cout << "    finalTime: " << finalTime << std::endl;
 
   // Need a copy to
   // 1. possibly overwrite joint references later (adapted with inverse kinematics)
@@ -64,10 +64,10 @@ void SwingTrajectoryPlanner::updateSwingMotions(scalar_t initTime, scalar_t fina
   const auto basePose = getBasePose(currentState);
   const auto feetPositions = kinematicsModel_->feetPositionsInOriginFrame(basePose, getJointPositions(currentState));
 
-  // std::cout << "    leg loop: " << finalTime << std::endl;
+  std::cout << "    leg loop: " << finalTime << std::endl;
   for (int leg = 0; leg < NUM_CONTACT_POINTS; leg++) 
   {
-    // std::cout << "      leg: " << leg << std::endl;
+    std::cout << "      leg: " << leg << std::endl;
 
     const auto& contactTimings = contactTimingsPerLeg[leg];
 
@@ -113,6 +113,10 @@ void SwingTrajectoryPlanner::updateSwingMotions(scalar_t initTime, scalar_t fina
   if (inverseKinematicsModelPtr_ && !settings_.swingTrajectoryFromReference) {
     adaptJointReferencesWithInverseKinematics(finalTime);
   }
+
+  std::cout << "  done with updateSwingMotions" << std::endl;
+
+  return;
 }
 
 const FootPhase& SwingTrajectoryPlanner::getFootPhase(size_t leg, scalar_t time) const {
@@ -123,8 +127,8 @@ const FootPhase& SwingTrajectoryPlanner::getFootPhase(size_t leg, scalar_t time)
 auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vector<ContactTiming>& contactTimings, scalar_t finalTime) const
     -> std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> 
 {
-  // std::cout << "      [SwingTrajectoryPlanner::generateSwingTrajectories]" << std::endl;
-  // std::cout << "        leg: " << leg << std::endl;
+  std::cout << "      [SwingTrajectoryPlanner::generateSwingTrajectories]" << std::endl;
+  std::cout << "        leg: " << leg << std::endl;
 
   std::vector<scalar_t> eventTimes;
   std::vector<std::unique_ptr<FootPhase>> footPhases;
@@ -149,14 +153,14 @@ auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vecto
   }
 
   // Loop through contact phases
-  // std::cout << "      contact timings loop" << std::endl;
+  std::cout << "      contact timings loop" << std::endl;
   for (int i = 0; i < contactTimings.size(); ++i) 
   {
     const auto& currentContactTiming = contactTimings[i];
     const ConvexTerrain& nominalFoothold = nominalFootholdsPerLeg_[leg][i];
 
-    // std::cout << "        currentContactTiming.start: " << currentContactTiming.start << std::endl;
-    // std::cout << "        nominalFoothold.plane.positionInWorld: " << nominalFoothold.plane.positionInWorld.transpose() << std::endl;
+    std::cout << "        currentContactTiming.start: " << currentContactTiming.start << std::endl;
+    std::cout << "        nominalFoothold.plane.positionInWorld: " << nominalFoothold.plane.positionInWorld.transpose() << std::endl;
 
     // If phase starts after the horizon, we don't need to plan for it
     if (currentContactTiming.start > finalTime) {

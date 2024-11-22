@@ -52,21 +52,21 @@ CustomQuadrupedInterface::CustomQuadrupedInterface(const kinematic_model_t& kine
   std::unique_ptr<SwingTrajectoryPlanner> swingTrajectoryPlanner(
       new SwingTrajectoryPlanner(settings_.swingTrajectoryPlannerSettings_, getKinematicModel(), getInverseKinematicModelPtr()));
 
-  // populateTerrain(envFile);
+  populateTerrain(envFile);
 
-  // std::unique_ptr<TerrainModel> terrainModel(new SegmentedPlanesTerrainModel(std::move(planarTerrain_)));
+  std::unique_ptr<TerrainModel> terrainModel(new SegmentedPlanesTerrainModel(std::move(planarTerrain_)));
 
-  std::unique_ptr<TerrainModel> terrainModel(new PlanarTerrainModel(std::move(settings_.terrainPlane_)));
+  // std::unique_ptr<TerrainModel> terrainModel(new PlanarTerrainModel(std::move(settings_.terrainPlane_)));
 
-  std::cout << "      terrainModel convex terrains size (1)" << terrainModel->getAllConvexTerrains().size() << std::endl;
+  // std::cout << "      terrainModel convex terrains size (1)" << terrainModel->getAllConvexTerrains().size() << std::endl;
 
   // Mode schedule manager
   modeScheduleManagerPtr_ = std::make_shared<SwitchedModelModeScheduleManager>(std::move(gaitSchedule), std::move(swingTrajectoryPlanner),
                                                                                std::move(terrainModel));
 
-  std::cout << "      terrainModel convex terrains size (2)" << modeScheduleManagerPtr_->getTerrainModel()->getAllConvexTerrains().size() << std::endl;
+  // std::cout << "      terrainModel convex terrains size (2)" << modeScheduleManagerPtr_->getTerrainModel()->getAllConvexTerrains().size() << std::endl;
 
-  std::cout << "      terrainModel convex terrains size (3)" << getSwitchedModelModeScheduleManagerPtr()->getTerrainModel()->getAllConvexTerrains().size() << std::endl;
+  // std::cout << "      terrainModel convex terrains size (3)" << getSwitchedModelModeScheduleManagerPtr()->getTerrainModel()->getAllConvexTerrains().size() << std::endl;
 
 
   // Dynamics parameter module
@@ -121,13 +121,13 @@ void CustomQuadrupedInterface::populateTerrain(const std::string & envFile)
 
   float FOOT_RADIUS = 0.02;
 
-  std::cout << "   publishing regions... " << std::endl;
+  // std::cout << "   publishing regions... " << std::endl;
   int counter = 0;
   planarTerrain_.planarRegions.reserve(env_regions["spacing"].size());
   // Here, we are exploiting the assumption that these regions are all quadrilaterals
   for (auto s : env_regions["spacing"]) 
   {
-    std::cout << "     region: " << counter << std::endl;
+    // std::cout << "     region: " << counter << std::endl;
 
     Eigen::Vector3d bot_left_pt, bot_right_pt, top_left_pt, top_right_pt;
     bot_left_pt << s[0][0].asDouble(), s[0][1].asDouble(), s[0][2].asDouble();
@@ -167,8 +167,8 @@ void CustomQuadrupedInterface::populateTerrain(const std::string & envFile)
     region.transformPlaneToWorld.linear().col(1) = e1;
     region.transformPlaneToWorld.linear().col(2) = normal;
 
-    std::cout << "     region.transformPlaneToWorld.translation(): " << region.transformPlaneToWorld.translation().transpose() << std::endl;
-    std::cout << "     region.transformPlaneToWorld.linear(): " << region.transformPlaneToWorld.linear() << std::endl;
+    // std::cout << "     region.transformPlaneToWorld.translation(): " << region.transformPlaneToWorld.translation().transpose() << std::endl;
+    // std::cout << "     region.transformPlaneToWorld.linear(): " << region.transformPlaneToWorld.linear() << std::endl;
 
     // boundaryWithInset (in terrain frame)
     convex_plane_decomposition::BoundaryWithInset boundaryWithInset;
