@@ -56,18 +56,9 @@ CustomQuadrupedInterface::CustomQuadrupedInterface(const kinematic_model_t& kine
 
   std::unique_ptr<TerrainModel> terrainModel(new SegmentedPlanesTerrainModel(std::move(planarTerrain_)));
 
-  // std::unique_ptr<TerrainModel> terrainModel(new PlanarTerrainModel(std::move(settings_.terrainPlane_)));
-
-  // std::cout << "      terrainModel convex terrains size (1)" << terrainModel->getAllConvexTerrains().size() << std::endl;
-
   // Mode schedule manager
   modeScheduleManagerPtr_ = std::make_shared<SwitchedModelModeScheduleManager>(std::move(gaitSchedule), std::move(swingTrajectoryPlanner),
                                                                                std::move(terrainModel));
-
-  // std::cout << "      terrainModel convex terrains size (2)" << modeScheduleManagerPtr_->getTerrainModel()->getAllConvexTerrains().size() << std::endl;
-
-  // std::cout << "      terrainModel convex terrains size (3)" << getSwitchedModelModeScheduleManagerPtr()->getTerrainModel()->getAllConvexTerrains().size() << std::endl;
-
 
   // Dynamics parameter module
   dynamicsParametersSynchronizedModulePtr_ = std::make_shared<DynamicsParametersSynchronizedModule>();
@@ -249,7 +240,8 @@ std::unique_ptr<ocs2::StateCost> CustomQuadrupedInterface::createCollisionAvoida
       new CollisionAvoidanceCost(ocs2::RelaxedBarrierPenalty::Config(modelSettings().muSdf_, modelSettings().deltaSdf_)));
 }
 
-std::unique_ptr<ocs2::StateInputCost> CustomQuadrupedInterface::createJointLimitsSoftConstraint() const {
+std::unique_ptr<ocs2::StateInputCost> CustomQuadrupedInterface::createJointLimitsSoftConstraint() const 
+{
   // Joint position constraints
   std::vector<ocs2::StateInputSoftBoxConstraint::BoxConstraint> stateConstraints;
   stateConstraints.reserve(JOINT_COORDINATE_SIZE);

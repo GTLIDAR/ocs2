@@ -20,33 +20,33 @@ contact_flag_t SwitchedModelModeScheduleManager::getContactFlags(scalar_t time) 
 void SwitchedModelModeScheduleManager::modifyReferences(scalar_t initTime, scalar_t finalTime, const vector_t& initState,
                                                         ocs2::TargetTrajectories& targetTrajectories, ocs2::ModeSchedule& modeSchedule) 
 {
-  std::cout << "[SwitchedModelModeScheduleManager::modifyReferences]" << std::endl;
+  std::cout << "[SwitchedModelModeScheduleManager::modifyReferences] started" << std::endl;
 
-  std::cout << "    terrainModel_" << std::endl;
+  // std::cout << "    terrainModel_" << std::endl;
 
 
   const auto timeHorizon = finalTime - initTime;
 
-  std::cout << "    initTime: " << initTime << std::endl;
-  std::cout << "    finalTime: " << finalTime << std::endl;
+  // std::cout << "    initTime: " << initTime << std::endl;
+  // std::cout << "    finalTime: " << finalTime << std::endl;
 
-  std::cout << "    timeHorizon: " << timeHorizon << std::endl;
+  // std::cout << "    timeHorizon: " << timeHorizon << std::endl;
 
-  std::cout << "    swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon: " << 
-                    swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon << std::endl;
+  // std::cout << "    swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon: " << 
+  //                   swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon << std::endl;
 
-  std::cout << "    (PRE) modeSchedule: " << modeSchedule << std::endl;
+  // std::cout << "    (PRE) modeSchedule: " << modeSchedule << std::endl;
 
   // Max: don't want gait schedule to overwrite mode schedule, commenting out for now. 
   if (swingTrajectoryPtr_->settings().setModeScheduleFromGait) 
   {
-    std::cout << "loading mode schedule from gait" << std::endl;
+    // std::cout << "loading mode schedule from gait" << std::endl;
     auto lockedGaitSchedulePtr = gaitSchedule_.lock();
     lockedGaitSchedulePtr->advanceToTime(initTime);
     modeSchedule = lockedGaitSchedulePtr->getModeSchedule(timeHorizon + swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon);
   }
 
-  std::cout << "    (POST) modeSchedule: " << modeSchedule << std::endl;
+  // std::cout << "    (POST) modeSchedule: " << modeSchedule << std::endl;
 
   // Transfer terrain ownership if a new terrain is available
   std::unique_ptr<TerrainModel> newTerrain;
@@ -57,15 +57,18 @@ void SwitchedModelModeScheduleManager::modifyReferences(scalar_t initTime, scala
     swingTrajectoryPtr_->updateTerrain(std::move(newTerrain));
   }
 
-  std::cout << "    pre-swingTrajectoryPtr_->updateSwingMotions" << std::endl;  
+  // std::cout << "    pre-swingTrajectoryPtr_->updateSwingMotions" << std::endl;  
 
-  std::cout << "    swingTrajectoryPtr_->getTerrainModel().getAllConvexTerrains().size(): " << swingTrajectoryPtr_->getTerrainModel().getAllConvexTerrains().size() << std::endl;
+  // std::cout << "    swingTrajectoryPtr_->getTerrainModel().getAllConvexTerrains().size(): " << swingTrajectoryPtr_->getTerrainModel().getAllConvexTerrains().size() << std::endl;
   
   
   // Prepare swing motions
   swingTrajectoryPtr_->updateSwingMotions(initTime, finalTime, initState, targetTrajectories, modeSchedule);
 
-  std::cout << "    post-swingTrajectoryPtr_->updateSwingMotions" << std::endl;  
+  // std::cout << "    post-swingTrajectoryPtr_->updateSwingMotions" << std::endl;  
+
+  std::cout << "[SwitchedModelModeScheduleManager::modifyReferences] finished" << std::endl;
+
 }
 
 }  // namespace switched_model

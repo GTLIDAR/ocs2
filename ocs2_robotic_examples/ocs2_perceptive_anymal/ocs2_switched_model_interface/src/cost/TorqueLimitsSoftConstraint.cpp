@@ -46,6 +46,8 @@ scalar_t TorqueLimitsSoftConstraint::getValue(const joint_coordinate_t& jointTor
 ScalarFunctionQuadraticApproximation TorqueLimitsSoftConstraint::getQuadraticApproximation(
     const VectorFunctionLinearApproximation& jointTorquesDerivative) const 
 {
+  std::cout << "[TorqueLimitsSoftConstraint::getQuadraticApproximation] started" << std::endl;
+
   const joint_coordinate_t upperBoundTorqueOffset = torqueLimits_ - jointTorquesDerivative.f;
   const joint_coordinate_t lowerBoundTorqueOffset = torqueLimits_ + jointTorquesDerivative.f;  // = qd - (-qd_limit)
 
@@ -90,6 +92,8 @@ ScalarFunctionQuadraticApproximation TorqueLimitsSoftConstraint::getQuadraticApp
     // Cross terms
     cost.dfdux.block<3, 3>(forceStartIndex, jointStartStateIndex).noalias() = dhdforce.transpose() * d2penaltydh2.asDiagonal() * dhdjoints;
   }
+
+  std::cout << "[TorqueLimitsSoftConstraint::getQuadraticApproximation] finished" << std::endl;
 
   return cost;
 }

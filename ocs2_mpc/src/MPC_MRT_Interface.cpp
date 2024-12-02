@@ -77,12 +77,12 @@ const ReferenceManagerInterface& MPC_MRT_Interface::getReferenceManager() const 
 /******************************************************************************************************/
 void MPC_MRT_Interface::advanceMpc() 
 {
-  std::cerr << "[MPC_MRT_Interface::advanceMpc] start" << std::endl;
+  // std::cerr << "[MPC_MRT_Interface::advanceMpc] start" << std::endl;
 
   // measure the delay in running MPC
   mpcTimer_.startTimer();
 
-  std::cerr << "[MPC_MRT_Interface::advanceMpc] 1" << std::endl;
+  // std::cerr << "[MPC_MRT_Interface::advanceMpc] 1" << std::endl;
 
   SystemObservation currentObservation;
   {
@@ -90,12 +90,12 @@ void MPC_MRT_Interface::advanceMpc()
     currentObservation = currentObservation_;
   }
 
-  std::cerr << "[MPC_MRT_Interface::advanceMpc] pre-MPC" << std::endl;
+  // std::cerr << "[MPC_MRT_Interface::advanceMpc] pre-MPC" << std::endl;
 
-  std::cerr << "[MPC_MRT_Interface::advanceMpc] currentObservation: " << std::endl;
-  std::cerr << "[MPC_MRT_Interface::advanceMpc]               time: " << currentObservation.time << std::endl;
-  std::cerr << "[MPC_MRT_Interface::advanceMpc]               state: " << currentObservation.state << std::endl;
-  std::cerr << "[MPC_MRT_Interface::advanceMpc]               input: " << currentObservation.input << std::endl;
+  // std::cerr << "[MPC_MRT_Interface::advanceMpc] currentObservation: " << std::endl;
+  // std::cerr << "[MPC_MRT_Interface::advanceMpc]               time: " << currentObservation.time << std::endl;
+  // std::cerr << "[MPC_MRT_Interface::advanceMpc]               state: " << currentObservation.state << std::endl;
+  // std::cerr << "[MPC_MRT_Interface::advanceMpc]               input: " << currentObservation.input << std::endl;
 
   bool controllerIsUpdated = mpc_.run(currentObservation.time, currentObservation.state);
 

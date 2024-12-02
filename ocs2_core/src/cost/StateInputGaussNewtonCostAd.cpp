@@ -76,7 +76,10 @@ scalar_t StateInputCostGaussNewtonAd::getValue(scalar_t time, const vector_t& st
 ScalarFunctionQuadraticApproximation StateInputCostGaussNewtonAd::getQuadraticApproximation(scalar_t time, const vector_t& state,
                                                                                             const vector_t& input,
                                                                                             const TargetTrajectories& targetTrajectories,
-                                                                                            const PreComputation& preComputation) const {
+                                                                                            const PreComputation& preComputation) const 
+{
+  std::cout << "[StateInputCostGaussNewtonAd::getQuadraticApproximation] started" << std::endl;
+
   const auto stateDim = state.rows();
   const auto inputDim = input.rows();
   vector_t timeStateInput(1 + stateDim + inputDim);
@@ -91,6 +94,9 @@ ScalarFunctionQuadraticApproximation StateInputCostGaussNewtonAd::getQuadraticAp
   L.dfdxx = gnApproximation.dfdxx.block(1, 1, stateDim, stateDim);
   L.dfdux.noalias() = gnApproximation.dfdxx.block(1 + stateDim, 1, inputDim, stateDim);
   L.dfduu.noalias() = gnApproximation.dfdxx.block(1 + stateDim, 1 + stateDim, inputDim, inputDim);
+
+  std::cout << "[StateInputCostGaussNewtonAd::getQuadraticApproximation] finished" << std::endl;
+
   return L;
 }
 

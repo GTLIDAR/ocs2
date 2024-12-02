@@ -197,7 +197,10 @@ ScalarFunctionQuadraticApproximation SqpSolver::getValueFunction(scalar_t time, 
   }
 }
 
-void SqpSolver::runImpl(scalar_t initTime, const vector_t& initState, scalar_t finalTime) {
+void SqpSolver::runImpl(scalar_t initTime, const vector_t& initState, scalar_t finalTime) 
+{
+  std::cout << "[SqpSolver::runImpl] started" << std::endl;
+
   if (settings_.printSolverStatus || settings_.printLinesearch) {
     std::cerr << "\n++++++++++++++++++++++++++++++++++++++++++++++++++++++";
     std::cerr << "\n+++++++++++++ SQP solver is initialized ++++++++++++++";
@@ -233,10 +236,17 @@ void SqpSolver::runImpl(scalar_t initTime, const vector_t& initState, scalar_t f
     if (settings_.printSolverStatus || settings_.printLinesearch) {
       std::cerr << "\nSQP iteration: " << iter << "\n";
     }
+
+    std::cerr << "pre-QP approximation" << "\n";
+
     // Make QP approximation
     linearQuadraticApproximationTimer_.startTimer();
     const auto baselinePerformance = setupQuadraticSubproblem(timeDiscretization, initState, x, u, metrics);
     linearQuadraticApproximationTimer_.endTimer();
+
+    std::cerr << "post-QP approximation" << "\n";
+
+    std::cerr << "pre-QP solve" << "\n";
 
     // Solve QP
     solveQpTimer_.startTimer();
@@ -245,14 +255,24 @@ void SqpSolver::runImpl(scalar_t initTime, const vector_t& initState, scalar_t f
     extractValueFunction(timeDiscretization, x);
     solveQpTimer_.endTimer();
 
+    std::cerr << "post-QP solve" << "\n";
+
+    std::cerr << "pre-apply step" << "\n";
+
     // Apply step
     linesearchTimer_.startTimer();
     const auto stepInfo = takeStep(baselinePerformance, timeDiscretization, initState, deltaSolution, x, u, metrics);
     performanceIndeces_.push_back(stepInfo.performanceAfterStep);
     linesearchTimer_.endTimer();
 
+    std::cerr << "post-apply step" << "\n";
+
+    std::cerr << "pre-check convergence" << "\n";
+
     // Check convergence
     convergence = checkConvergence(iter, baselinePerformance, stepInfo);
+
+    std::cerr << "post-check convergence" << "\n";
 
     // Logging
     if (settings_.enableLogging) {
@@ -288,6 +308,8 @@ void SqpSolver::runImpl(scalar_t initTime, const vector_t& initState, scalar_t f
     std::cerr << "\n+++++++++++++ SQP solver has terminated ++++++++++++++";
     std::cerr << "\n++++++++++++++++++++++++++++++++++++++++++++++++++++++\n";
   }
+
+  std::cout << "[SqpSolver::runImpl] finished" << std::endl;
 }
 
 void SqpSolver::runParallel(std::function<void(int)> taskFunction) {
@@ -351,7 +373,10 @@ PrimalSolution SqpSolver::toPrimalSolution(const std::vector<AnnotatedTime>& tim
 }
 
 PerformanceIndex SqpSolver::setupQuadraticSubproblem(const std::vector<AnnotatedTime>& time, const vector_t& initState,
-                                                     const vector_array_t& x, const vector_array_t& u, std::vector<Metrics>& metrics) {
+                                                     const vector_array_t& x, const vector_array_t& u, std::vector<Metrics>& metrics) 
+{
+  std::cerr << "[SqpSolver::setupQuadraticSubproblem] started" << std::endl;
+
   // Problem horizon
   const int N = static_cast<int>(time.size()) - 1;
 
@@ -366,14 +391,21 @@ PerformanceIndex SqpSolver::setupQuadraticSubproblem(const std::vector<Annotated
   metrics.resize(N + 1);
 
   std::atomic_int timeIndex{0};
-  auto parallelTask = [&](int workerId) {
+  auto parallelTask = [&](int workerId) 
+  {
     // Get worker specific resources
     OptimalControlProblem& ocpDefinition = ocpDefinitions_[workerId];
     PerformanceIndex workerPerformance;  // Accumulate performance in local variable
 
     int i = timeIndex++;
-    while (i < N) {
-      if (time[i].event == AnnotatedTime::Event::PreEvent) {
+    while (i < N) 
+    {
+      std::cerr << "[SqpSolver::setupQuadraticSubproblem]   i: " << i << std::endl;
+
+      if (time[i].event == AnnotatedTime::Event::PreEvent) 
+      {
+        std::cerr << "[SqpSolver::setupQuadraticSubproblem]   pre-event" << std::endl;
+
         // Event node
         auto result = multiple_shooting::setupEventNode(ocpDefinition, time[i].time, x[i], x[i + 1]);
         metrics[i] = multiple_shooting::computeMetrics(result);
@@ -385,16 +417,35 @@ PerformanceIndex SqpSolver::setupQuadraticSubproblem(const std::vector<Annotated
         stateInputIneqConstraints_[i].resize(0, x[i].size());
         constraintsProjection_[i].resize(0, x[i].size());
         projectionMultiplierCoefficients_[i] = multiple_shooting::ProjectionMultiplierCoefficients();
-      } else {
+      } else 
+      {
+        std::cerr << "[SqpSolver::setupQuadraticSubproblem]   not pre-event" << std::endl;
+
         // Normal, intermediate node
         const scalar_t ti = getIntervalStart(time[i]);
         const scalar_t dt = getIntervalDuration(time[i], time[i + 1]);
+
+        std::cerr << "[SqpSolver::setupQuadraticSubproblem]   not pre-event 1" << std::endl;
+
         auto result = multiple_shooting::setupIntermediateNode(ocpDefinition, sensitivityDiscretizer_, ti, dt, x[i], x[i + 1], u[i]);
+
+        std::cerr << "[SqpSolver::setupQuadraticSubproblem]   not pre-event 2" << std::endl;
+
         metrics[i] = multiple_shooting::computeMetrics(result);
+
+        std::cerr << "[SqpSolver::setupQuadraticSubproblem]   not pre-event 3" << std::endl;
+
         workerPerformance += multiple_shooting::computePerformanceIndex(result, dt);
-        if (settings_.projectStateInputEqualityConstraints) {
+
+        std::cerr << "[SqpSolver::setupQuadraticSubproblem]   not pre-event 4" << std::endl;
+
+        if (settings_.projectStateInputEqualityConstraints) 
+        {
           multiple_shooting::projectTranscription(result, settings_.extractProjectionMultiplier);
         }
+
+        std::cerr << "[SqpSolver::setupQuadraticSubproblem]   not pre-event 5" << std::endl;
+
         cost_[i] = std::move(result.cost);
         dynamics_[i] = std::move(result.dynamics);
         stateInputEqConstraints_[i] = std::move(result.stateInputEqConstraints);
@@ -407,7 +458,8 @@ PerformanceIndex SqpSolver::setupQuadraticSubproblem(const std::vector<Annotated
       i = timeIndex++;
     }
 
-    if (i == N) {  // Only one worker will execute this
+    if (i == N) 
+    {  // Only one worker will execute this
       const scalar_t tN = getIntervalStart(time[N]);
       auto result = multiple_shooting::setupTerminalNode(ocpDefinition, tN, x[N]);
       metrics[i] = multiple_shooting::computeMetrics(result);
@@ -430,6 +482,8 @@ PerformanceIndex SqpSolver::setupQuadraticSubproblem(const std::vector<Annotated
   // Sum performance of the threads
   PerformanceIndex totalPerformance = std::accumulate(std::next(performance.begin()), performance.end(), performance.front());
   totalPerformance.merit = totalPerformance.cost + totalPerformance.equalityLagrangian + totalPerformance.inequalityLagrangian;
+
+  std::cerr << "[SqpSolver::setupQuadraticSubproblem] finished" << std::endl;
 
   return totalPerformance;
 }
