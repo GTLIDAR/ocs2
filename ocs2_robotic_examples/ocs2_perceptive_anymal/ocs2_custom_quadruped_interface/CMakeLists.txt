@@ -58,6 +58,11 @@ include_directories(
 add_library(${PROJECT_NAME}
   src/CustomQuadrupedInterface.cpp
   src/CustomQuadrupedPointfootInterface.cpp
+  src/QuadrupedMpc.cpp
+  src/QuadrupedMpcNode.cpp
+  src/SwingPlanningVisualizer.cpp
+  src/TerrainPlaneVisualizer.cpp
+  src/TerrainReceiver.cpp
 )
 add_dependencies(${PROJECT_NAME}
   ${${PROJECT_NAME}_EXPORTED_TARGETS}
