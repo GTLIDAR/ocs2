@@ -102,7 +102,7 @@ void SolverBase::preRun(scalar_t initTime, const vector_t& initState, scalar_t f
   }
 
   referenceManagerPtr_->preSolverRun(initTime, finalTime, initState);
-  std::cout << "[SolverBase::preRun] finished" << std::endl;
+  // std::cout << "[SolverBase::preRun] finished" << std::endl;
 }
 
 /******************************************************************************************************/

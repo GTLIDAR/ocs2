@@ -20,7 +20,7 @@ contact_flag_t SwitchedModelModeScheduleManager::getContactFlags(scalar_t time) 
 void SwitchedModelModeScheduleManager::modifyReferences(scalar_t initTime, scalar_t finalTime, const vector_t& initState,
                                                         ocs2::TargetTrajectories& targetTrajectories, ocs2::ModeSchedule& modeSchedule) 
 {
-  std::cout << "[SwitchedModelModeScheduleManager::modifyReferences] started" << std::endl;
+  // std::cout << "[SwitchedModelModeScheduleManager::modifyReferences] started" << std::endl;
 
   // std::cout << "    terrainModel_" << std::endl;
 
@@ -67,7 +67,7 @@ void SwitchedModelModeScheduleManager::modifyReferences(scalar_t initTime, scala
 
   // std::cout << "    post-swingTrajectoryPtr_->updateSwingMotions" << std::endl;  
 
-  std::cout << "[SwitchedModelModeScheduleManager::modifyReferences] finished" << std::endl;
+  // std::cout << "[SwitchedModelModeScheduleManager::modifyReferences] finished" << std::endl;
 
 }
 

@@ -44,11 +44,11 @@ ReferenceManager::ReferenceManager(TargetTrajectories initialTargetTrajectories,
 /******************************************************************************************************/
 void ReferenceManager::preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t& initState) 
 {
-  std::cout << "[ReferenceManager::preSolverRun] started " << std::endl;
+  // std::cout << "[ReferenceManager::preSolverRun] started " << std::endl;
   targetTrajectories_.updateFromBuffer();
   modeSchedule_.updateFromBuffer();
   modifyReferences(initTime, finalTime, initState, targetTrajectories_.get(), modeSchedule_.get());
-  std::cout << "[ReferenceManager::preSolverRun] finished " << std::endl;
+  // std::cout << "[ReferenceManager::preSolverRun] finished " << std::endl;
 
 }
 

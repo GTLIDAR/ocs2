@@ -99,19 +99,19 @@ void MPC_MRT_Interface::advanceMpc()
 
   bool controllerIsUpdated = mpc_.run(currentObservation.time, currentObservation.state);
 
-  std::cerr << "[MPC_MRT_Interface::advanceMpc] 2" << std::endl;
+  // std::cerr << "[MPC_MRT_Interface::advanceMpc] 2" << std::endl;
 
   if (!controllerIsUpdated) {
     return;
   }
   copyToBuffer(currentObservation);
 
-  std::cerr << "[MPC_MRT_Interface::advanceMpc] 3" << std::endl;
+  // std::cerr << "[MPC_MRT_Interface::advanceMpc] 3" << std::endl;
 
   // measure the delay for sending ROS messages
   mpcTimer_.endTimer();
 
-  std::cerr << "[MPC_MRT_Interface::advanceMpc] 4" << std::endl;
+  // std::cerr << "[MPC_MRT_Interface::advanceMpc] 4" << std::endl;
 
   // check MPC delay and solution window compatibility
   scalar_t timeWindow = mpc_.settings().solutionTimeWindow_;
@@ -122,7 +122,7 @@ void MPC_MRT_Interface::advanceMpc()
     std::cerr << "[MPC_MRT_Interface::advanceMpc] WARNING: The solution time window might be shorter than the MPC delay!\n";
   }
 
-  std::cerr << "[MPC_MRT_Interface::advanceMpc] 5" << std::endl;
+  // std::cerr << "[MPC_MRT_Interface::advanceMpc] 5" << std::endl;
 
   // measure the delay
   if (mpc_.settings().debugPrint_) {

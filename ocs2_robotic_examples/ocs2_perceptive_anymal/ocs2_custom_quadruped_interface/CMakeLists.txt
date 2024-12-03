@@ -58,6 +58,7 @@ include_directories(
 add_library(${PROJECT_NAME}
   src/CustomQuadrupedInterface.cpp
   src/CustomQuadrupedPointfootInterface.cpp
+  src/LocalTerrainReceiver.cpp
   src/QuadrupedMpc.cpp
   src/QuadrupedMpcNode.cpp
   src/SwingPlanningVisualizer.cpp

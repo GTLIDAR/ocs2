@@ -57,7 +57,7 @@ ScalarFunctionQuadraticApproximation FrictionConeCost::getQuadraticApproximation
                                                                                  const ocs2::TargetTrajectories& targetTrajectories,
                                                                                  const ocs2::PreComputation& preComp) const 
 {
-  std::cout << "[FrictionConeCost::getQuadraticApproximation] started" << std::endl;
+  // std::cout << "[FrictionConeCost::getQuadraticApproximation] started" << std::endl;
   const auto& switchedModelPreComp = ocs2::cast<SwitchedModelPreComputation>(preComp);
 
   const vector3_t eulerXYZ = getOrientation(getBasePose(state));
@@ -100,7 +100,7 @@ ScalarFunctionQuadraticApproximation FrictionConeCost::getQuadraticApproximation
     }
   }
 
-  std::cout << "[FrictionConeCost::getQuadraticApproximation] finished" << std::endl;
+  // std::cout << "[FrictionConeCost::getQuadraticApproximation] finished" << std::endl;
 
   return penaltyApproximation;
 }

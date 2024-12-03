@@ -70,24 +70,24 @@ ScalarFunctionQuadraticApproximation StateInputCostCollection::getQuadraticAppro
                                                                                          const TargetTrajectories& targetTrajectories,
                                                                                          const PreComputation& preComp) const 
 {
-  std::cout << "[StateCostCollection::getQuadraticApproximation] started " << std::endl;
+  // std::cout << "[StateCostCollection::getQuadraticApproximation] started " << std::endl;
 
   const auto firstActive = std::find_if(terms_.begin(), terms_.end(),
                                         [time](const std::unique_ptr<StateInputCost>& costTerm) { return costTerm->isActive(time); });
 
-  std::cout << "[StateCostCollection::getQuadraticApproximation] 1 " << std::endl;
+  // std::cout << "[StateCostCollection::getQuadraticApproximation] 1 " << std::endl;
 
   // No active terms (or terms is empty).
   if (firstActive == terms_.end()) {
     return ScalarFunctionQuadraticApproximation::Zero(state.rows(), input.rows());
   }
 
-  std::cout << "[StateCostCollection::getQuadraticApproximation] 2" << std::endl;
+  // std::cout << "[StateCostCollection::getQuadraticApproximation] 2" << std::endl;
 
   // Initialize with first active term, accumulate potentially other active terms.
   auto cost = (*firstActive)->getQuadraticApproximation(time, state, input, targetTrajectories, preComp);
 
-  std::cout << "[StateCostCollection::getQuadraticApproximation] 3 " << std::endl;
+  // std::cout << "[StateCostCollection::getQuadraticApproximation] 3 " << std::endl;
 
   std::for_each(std::next(firstActive), terms_.end(), [&](const std::unique_ptr<StateInputCost>& costTerm) 
   {
@@ -97,7 +97,7 @@ ScalarFunctionQuadraticApproximation StateInputCostCollection::getQuadraticAppro
     }
   });
 
-  std::cout << "[StateCostCollection::getQuadraticApproximation] finished " << std::endl;
+  // std::cout << "[StateCostCollection::getQuadraticApproximation] finished " << std::endl;
 
   return cost;
 }
