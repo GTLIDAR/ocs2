@@ -8,6 +8,9 @@ LocalTerrainReceiverSynchronizedModule::LocalTerrainReceiverSynchronizedModule(
 {
     localTerrainSubscriber_ =
         nodeHandle.subscribe("local_terrain", 1, &LocalTerrainReceiverSynchronizedModule::localTerrainCallback, this);
+
+    planarRegionsPublisher_ =
+        nodeHandle.advertise<visualization_msgs::MarkerArray>("/convex_plane_decomposition_ros/planar_regions", 1, true);        
 }
 
 void LocalTerrainReceiverSynchronizedModule::preSolverRun(scalar_t initTime, scalar_t finalTime,
@@ -17,7 +20,7 @@ void LocalTerrainReceiverSynchronizedModule::preSolverRun(scalar_t initTime, sca
     std::lock_guard<std::mutex> lock(updateMutex_);
     if (terrainPtr_) 
     {
-        std::cerr << "resetting terrain" << std::endl;
+        // std::cerr << "resetting terrain" << std::endl;
         terrainModelPtr_->reset(std::move(terrainPtr_));
     }
 }

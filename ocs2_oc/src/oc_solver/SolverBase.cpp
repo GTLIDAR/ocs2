@@ -93,7 +93,7 @@ void SolverBase::printString(const std::string& text) const {
 /******************************************************************************************************/
 void SolverBase::preRun(scalar_t initTime, const vector_t& initState, scalar_t finalTime) 
 {
-  std::cout << "[SolverBase::preRun] started" << std::endl;
+  // std::cout << "[SolverBase::preRun] started" << std::endl;
   // std::cout << "synchronizedModules_.size() = " << synchronizedModules_.size() << std::endl;
 
   for (auto& module : synchronizedModules_) 

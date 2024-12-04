@@ -90,15 +90,11 @@ void SegmentedPlanesTerrainModelRos::callback(const convex_plane_decomposition_m
     pointCloud2MsgPtr_.swap(pointCloud2MsgPtr);
   }
 
-  {  // Move to storage under the lock
-    std::lock_guard<std::mutex> lock(updateMutex_);
-    terrainPtr_.swap(terrainPtr);
-  }
 
   // std::cout << "        terrainPtr_->planarTerrain().planarRegions.size(): " << terrainPtr_->planarTerrain().planarRegions.size() << std::endl;
 
   // Visualize regions
-  const auto& planarRegions = terrainPtr_->planarTerrain().planarRegions;
+  const auto& planarRegions = terrainPtr->planarTerrain().planarRegions;
   visualization_msgs::MarkerArray markerArray;
 
   int counter = 0;
@@ -112,7 +108,7 @@ void SegmentedPlanesTerrainModelRos::callback(const convex_plane_decomposition_m
     
     // std::cout << "    region.transformPlaneToWorld.translation() = " << region.transformPlaneToWorld.translation().transpose() << std::endl;
 
-    const auto& convexTerrain = terrainPtr_->getConvexTerrainAtPositionInWorld(region.transformPlaneToWorld.translation(), 
+    const auto& convexTerrain = terrainPtr->getConvexTerrainAtPositionInWorld(region.transformPlaneToWorld.translation(), 
                                                                               [](const vector3_t&){return 0.0;});
 
     // std::cout << "    convexTerrain.plane.positionInWorld = " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
@@ -125,6 +121,11 @@ void SegmentedPlanesTerrainModelRos::callback(const convex_plane_decomposition_m
     counter++;
   }
   planarRegionsPublisher_.publish(markerArray);
+
+  {  // Move to storage under the lock
+    std::lock_guard<std::mutex> lock(updateMutex_);
+    terrainPtr_.swap(terrainPtr);
+  }
 
   callbackTimer_.endTimer();
 }

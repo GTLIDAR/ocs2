@@ -43,15 +43,15 @@ void SwingTrajectoryPlanner::updateSwingMotions(scalar_t initTime, scalar_t fina
                                                 const ocs2::TargetTrajectories& targetTrajectories,
                                                 const ocs2::ModeSchedule& modeSchedule) 
 {
-  std::cout << "[SwingTrajectoryPlanner::updateSwingMotions]" << std::endl;
+  // std::cout << "[SwingTrajectoryPlanner::updateSwingMotions]" << std::endl;
 
   if (!terrainModel_) {
     throw std::runtime_error("[SwingTrajectoryPlanner] terrain cannot be null. Update the terrain before planning swing motions");
   }
 
-  std::cout << "    initTime: " << initTime << std::endl;
+  // std::cout << "    initTime: " << initTime << std::endl;
 
-  std::cout << "    finalTime: " << finalTime << std::endl;
+  // std::cout << "    finalTime: " << finalTime << std::endl;
 
   // Need a copy to
   // 1. possibly overwrite joint references later (adapted with inverse kinematics)
@@ -64,10 +64,10 @@ void SwingTrajectoryPlanner::updateSwingMotions(scalar_t initTime, scalar_t fina
   const auto basePose = getBasePose(currentState);
   const auto feetPositions = kinematicsModel_->feetPositionsInOriginFrame(basePose, getJointPositions(currentState));
 
-  std::cout << "    leg loop: " << finalTime << std::endl;
+  // std::cout << "    leg loop: " << std::endl;
   for (int leg = 0; leg < NUM_CONTACT_POINTS; leg++) 
   {
-    std::cout << "      leg: " << leg << std::endl;
+    // std::cout << "      leg: " << leg << std::endl;
 
     const auto& contactTimings = contactTimingsPerLeg[leg];
 
