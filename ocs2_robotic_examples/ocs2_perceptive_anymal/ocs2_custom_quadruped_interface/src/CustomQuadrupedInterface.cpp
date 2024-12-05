@@ -52,9 +52,11 @@ CustomQuadrupedInterface::CustomQuadrupedInterface(const kinematic_model_t& kine
   std::unique_ptr<SwingTrajectoryPlanner> swingTrajectoryPlanner(
       new SwingTrajectoryPlanner(settings_.swingTrajectoryPlannerSettings_, getKinematicModel(), getInverseKinematicModelPtr()));
 
-  populateTerrain(envFile);
+  std::unique_ptr<TerrainModel> terrainModel(new PlanarTerrainModel(std::move(settings_.terrainPlane_)));
 
-  std::unique_ptr<TerrainModel> terrainModel(new SegmentedPlanesTerrainModel(std::move(planarTerrain_)));
+  // populateTerrain(envFile);
+
+  // std::unique_ptr<TerrainModel> terrainModel(new SegmentedPlanesTerrainModel(std::move(planarTerrain_)));
 
   // Mode schedule manager
   modeScheduleManagerPtr_ = std::make_shared<SwitchedModelModeScheduleManager>(std::move(gaitSchedule), std::move(swingTrajectoryPlanner),
