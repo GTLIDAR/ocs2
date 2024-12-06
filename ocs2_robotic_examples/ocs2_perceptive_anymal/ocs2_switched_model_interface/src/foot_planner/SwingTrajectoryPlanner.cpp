@@ -313,7 +313,7 @@ void SwingTrajectoryPlanner::applySwingMotionScaling(SwingPhase::SwingEvent& lif
     }
   }();
 
-  std::cout << "scaling: " << scaling << std::endl;
+  // std::cout << "scaling: " << scaling << std::endl;
 
   if (scaling < 1.0) 
   {
@@ -651,7 +651,7 @@ SwingPhase::SwingProfile SwingTrajectoryPlanner::getDefaultSwingProfile() const
   midPoint.tangentialProgress = 0.6;
   midPoint.tangentialVelocityFactor = 2.0;
   
-  std::cout << "midPoint.swingHeight: " << midPoint.swingHeight << std::endl;  
+  // std::cout << "midPoint.swingHeight: " << midPoint.swingHeight << std::endl;  
   
   defaultSwingProfile.nodes.push_back(midPoint);
   return defaultSwingProfile;
