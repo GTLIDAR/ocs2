@@ -12,6 +12,4 @@
   <depend>roslib</depend>
   <depend>ocs2_anymal_mpc</depend>
   <depend>ocs2_quadruped_loopshaping_interface</depend>
-  <depend>ocs2_go2_mpc</depend>
-  <depend>ocs2_custom_quadruped_interface</depend>
 </package>

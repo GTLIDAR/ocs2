@@ -11,6 +11,18 @@
 namespace go2 {
 
 std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf, 
+                                                                          const std::string& taskFolder,
+                                                                          const std::string& envFile) 
+{
+  std::cerr << "Loading task file from: " << taskFolder << std::endl;
+
+  return getGo2Interface(urdf, switched_model::loadCustomQuadrupedSettings(taskFolder + "/task.info"),
+                            frameDeclarationFromFile(taskFolder + "/frame_declaration.info"),
+                            envFile);
+}
+
+
+std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf, 
                                                                           const std::string& taskFilePath,
                                                                           const std::string& frameFilePath,
                                                                           const std::string& envFile) 
@@ -18,14 +30,9 @@ std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const 
   std::cerr << "Loading task file from: " << taskFilePath << std::endl;
   std::cerr << "Loading frame file from: " << frameFilePath << std::endl;
 
-  std::shared_ptr<switched_model::CustomQuadrupedInterface> go2Interface = getGo2Interface(urdf, switched_model::loadCustomQuadrupedSettings(taskFilePath),
-                                                                                            frameDeclarationFromFile(frameFilePath),
-                                                                                            envFile);           
-
-  // std::cout << "      terrainModel convex terrains size (4)" << go2Interface->getSwitchedModelModeScheduleManagerPtr()->getTerrainModel()->getAllConvexTerrains().size() << std::endl;
-  // std::cout << "      contact flags (4)" << go2Interface->getSwitchedModelModeScheduleManagerPtr()->getContactFlags(0.0).size() << std::endl;
-
-  return go2Interface;
+  return getGo2Interface(urdf, switched_model::loadCustomQuadrupedSettings(taskFilePath),
+                          frameDeclarationFromFile(frameFilePath),
+                          envFile);           
 }
 
 std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf,

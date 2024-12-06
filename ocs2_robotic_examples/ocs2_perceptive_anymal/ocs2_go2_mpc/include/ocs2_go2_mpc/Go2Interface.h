@@ -14,6 +14,10 @@ namespace go2 {
 using namespace anymal;
 
 std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf, 
+                                                                            const std::string& taskFolder,
+                                                                            const std::string& envFile);
+
+std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf, 
                                                                             const std::string& taskFilePath,
                                                                             const std::string& frameFilePath,
                                                                             const std::string& envFile);

@@ -6,8 +6,6 @@ find_package(catkin REQUIRED COMPONENTS
   roslib
   ocs2_anymal_mpc
   ocs2_quadruped_loopshaping_interface
-  ocs2_go2_mpc
-  ocs2_custom_quadruped_interface
 )
 
 ## Eigen3
@@ -29,8 +27,6 @@ catkin_package(
     roslib
     ocs2_anymal_mpc
     ocs2_quadruped_loopshaping_interface
-    ocs2_go2_mpc
-    ocs2_custom_quadruped_interface
   DEPENDS
 )
 
@@ -84,14 +80,6 @@ target_link_libraries(${PROJECT_NAME}_perceptive_go2_demo
   ${catkin_LIBRARIES}
   )
 
-add_executable(${PROJECT_NAME}_debugging_demo
-  src/MpcDebugging.cpp
-  )
-target_link_libraries(${PROJECT_NAME}_debugging_demo
-  ${PROJECT_NAME}
-  ${catkin_LIBRARIES}
-  )
-
 #########################
 ###   CLANG TOOLING   ###
 #########################
@@ -123,7 +111,6 @@ install(TARGETS
           ${PROJECT_NAME}_dummy_mrt_node 
           ${PROJECT_NAME}_perceptive_demo 
           ${PROJECT_NAME}_perceptive_go2_demo
-          ${PROJECT_NAME}_debugging_demo
         RUNTIME 
         DESTINATION 
           ${CATKIN_PACKAGE_BIN_DESTINATION}

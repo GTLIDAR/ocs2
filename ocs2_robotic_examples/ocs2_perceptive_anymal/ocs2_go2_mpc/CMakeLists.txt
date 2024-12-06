@@ -58,7 +58,14 @@ target_link_libraries(${PROJECT_NAME}
 )
 target_compile_options(${PROJECT_NAME} PUBLIC ${OCS2_CXX_FLAGS})
 
-
+add_executable(${PROJECT_NAME}_debugging_demo
+  src/MpcDebugging.cpp
+  )
+target_link_libraries(${PROJECT_NAME}_debugging_demo
+  ${PROJECT_NAME}
+  ${catkin_LIBRARIES}
+  )
+  
 #########################
 ###   CLANG TOOLING   ###
 #########################
@@ -82,12 +89,15 @@ install(TARGETS ${PROJECT_NAME}
   LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
-install(TARGETS
-  RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
-)
 install(DIRECTORY include/${PROJECT_NAME}/
   DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION}
 )
+install(TARGETS
+          ${PROJECT_NAME}_debugging_demo
+        RUNTIME 
+        DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+)
+
 install(DIRECTORY config launch
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
 )
