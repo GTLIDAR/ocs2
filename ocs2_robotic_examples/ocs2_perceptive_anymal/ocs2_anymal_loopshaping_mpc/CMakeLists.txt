@@ -72,11 +72,18 @@ target_link_libraries(${PROJECT_NAME}_perceptive_demo
   ${catkin_LIBRARIES}
   )
 
-
 add_executable(${PROJECT_NAME}_perceptive_go2_demo
   src/PerceptiveMpcDemoGo2.cpp
   )
 target_link_libraries(${PROJECT_NAME}_perceptive_go2_demo
+  ${PROJECT_NAME}
+  ${catkin_LIBRARIES}
+  )
+
+add_executable(${PROJECT_NAME}_mpc_debugging_demo
+  src/MpcDebugging.cpp
+  )
+target_link_libraries(${PROJECT_NAME}_mpc_debugging_demo
   ${PROJECT_NAME}
   ${catkin_LIBRARIES}
   )
