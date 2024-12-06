@@ -30,6 +30,7 @@ catkin_package(
   CATKIN_DEPENDS
     ocs2_anymal_models
     ocs2_quadruped_interface
+    ocs2_custom_quadruped_interface
   DEPENDS
     Boost
 )

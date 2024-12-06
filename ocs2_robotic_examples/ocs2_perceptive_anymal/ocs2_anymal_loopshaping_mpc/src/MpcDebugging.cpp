@@ -20,199 +20,195 @@
 
 // ocs2_anymal
 #include <ocs2_anymal_commands/ReferenceExtrapolation.h>
-#include <ocs2_anymal_loopshaping_mpc/AnymalLoopshapingInterface.h>
-#include <ocs2_anymal_models/AnymalModels.h>
+// #include <ocs2_anymal_loopshaping_mpc/AnymalLoopshapingInterface.h>
+// #include <ocs2_anymal_models/AnymalModels.h>
 #include <ocs2_quadruped_interface/QuadrupedVisualizer.h>
-#include <ocs2_quadruped_loopshaping_interface/QuadrupedLoopshapingMpc.h>
 #include <ocs2_switched_model_interface/core/MotionPhaseDefinition.h>
 #include <ocs2_switched_model_interface/core/Rotations.h>
 #include <segmented_planes_terrain_model/SegmentedPlanesTerrainModel.h>
 
+// go2
+#include <ocs2_go2_mpc/Go2Interface.h>
+#include <ocs2_custom_quadruped_interface/QuadrupedMpc.h>
+
 using namespace switched_model;
+using namespace go2;
 
 int main(int argc, char* argv[]) 
 {
-  const std::string path(__FILE__);
-  const std::string ocs2_anymal = path.substr(0, path.find_last_of("/")) + "/../../";
-  const std::string taskFolder = ocs2_anymal + "ocs2_anymal_loopshaping_mpc/config/";
-  const std::string terrainFolder = ocs2_anymal + "ocs2_anymal_loopshaping_mpc/data/";
+  ros::init(argc, argv, "mpc_debugging_demo");
 
-  const bool use_ros = false;
+  ROS_INFO_STREAM("Starting the MPC debugging demo");
 
-  std::string urdfString = getUrdfString(anymal::AnymalModel::Go2);
+  ros::NodeHandle nh;
 
-  std::cout << "urdfString: " << urdfString << std::endl;
+  ROS_INFO_STREAM("Grabbing config files");
 
-  std::string configName = "go2";
-  // const std::string robotName = "anymal";
+  std::string taskFile, urdfFile, frameFile, envFile, sqpFile, refFile, controllerConfigFile;
+  nh.getParam("/taskFile", taskFile);
+  nh.getParam("/urdfFile", urdfFile);
+  nh.getParam("/frameFile", frameFile);
+  nh.getParam("/envFile", envFile);
+  nh.getParam("/sqpFile", sqpFile);
+  nh.getParam("/controllerConfigFile", controllerConfigFile);
+  
+  ROS_INFO_STREAM("Creating URDF");
 
-  ros::init(argc, argv, "anymal_perceptive_mpc_demo");
-  ros::NodeHandle nodeHandle;
+  std::string urdfString = anymal::getUrdfString(urdfFile);
 
-  ros::param::get("ocs2_anymal_description", urdfString);
-  nodeHandle.getParam("/config_name", configName);
+  ROS_INFO_STREAM("Creating interface");
 
-  std::cout << "urdfString: " << urdfString << std::endl;
+  auto legged_interface_ = go2::getGo2Interface(urdfString, taskFile, frameFile, envFile);
 
-  convex_plane_decomposition::PlaneDecompositionPipeline::Config perceptionConfig;
-  perceptionConfig.preprocessingParameters =
-      convex_plane_decomposition::loadPreprocessingParameters(nodeHandle, "/ocs2_anymal_loopshaping_mpc_perceptive_demo/preprocessing/");
-  perceptionConfig.contourExtractionParameters = convex_plane_decomposition::loadContourExtractionParameters(
-      nodeHandle, "/ocs2_anymal_loopshaping_mpc_perceptive_demo/contour_extraction/");
-  perceptionConfig.ransacPlaneExtractorParameters = convex_plane_decomposition::loadRansacPlaneExtractorParameters(
-      nodeHandle, "/ocs2_anymal_loopshaping_mpc_perceptive_demo/ransac_plane_refinement/");
-  perceptionConfig.slidingWindowPlaneExtractorParameters = convex_plane_decomposition::loadSlidingWindowPlaneExtractorParameters(
-      nodeHandle, "/ocs2_anymal_loopshaping_mpc_perceptive_demo/sliding_window_plane_extractor/");
-  perceptionConfig.postprocessingParameters =
-      convex_plane_decomposition::loadPostprocessingParameters(nodeHandle, "/ocs2_anymal_loopshaping_mpc_perceptive_demo/postprocessing/");
+  // ====== Create MPC solver ========
 
-  auto anymalInterface = anymal::getAnymalLoopshapingInterface(urdfString, taskFolder + configName);
-  const ocs2::vector_t initSystemState = anymalInterface->getInitialState().head(switched_model::STATE_DIM);
+  ROS_INFO_STREAM("Creating MPC solver");
 
-  // ====== Scenario settings ========
-  ocs2::scalar_t forwardVelocity{0.0};
-  nodeHandle.getParam("/forward_velocity", forwardVelocity);
-  ocs2::scalar_t gaitDuration{0.8};
-  ocs2::scalar_t forwardDistance{3.0};
+  ocs2::mpc::Settings mpcSettings = ocs2::mpc::loadSettings(taskFile);
 
-  ocs2::scalar_t initTime = 0.0;
-  ocs2::scalar_t stanceTime = 1.0;
-  int numGaitCycles = std::ceil((forwardDistance / forwardVelocity) / gaitDuration);
-  ocs2::scalar_t walkTime = numGaitCycles * gaitDuration;
-  ocs2::scalar_t finalTime = walkTime + 2 * stanceTime;
-  ocs2::scalar_t f_mpc = 100;  // hz
+  std::unique_ptr<ocs2::MPC_BASE> mpcPtr;
+  ocs2::sqp::Settings sqpSettings = ocs2::sqp::loadSettings(sqpFile); // const ocs2::log::Settings 
+  switch (legged_interface_->modelSettings().algorithm_) 
+  {
+    case switched_model::Algorithm::DDP: 
+    {
+      const auto ddpSettings = ocs2::ddp::loadSettings(taskFile);
+      mpcPtr = getDdpMpc(*legged_interface_, mpcSettings, ddpSettings);
+      break;
+    }
+    case switched_model::Algorithm::SQP: 
+    {
+      mpcPtr = getSqpMpc(*legged_interface_, mpcSettings, sqpSettings);
+      break;
+    }
+  }
 
-  // Load a map
-  const std::string elevationLayer{"elevation"};
-  const std::string frameId{"world"};
-  std::string terrainFile{""};
-  nodeHandle.getParam("/terrain_name", terrainFile);
-  double heightScale{1.0};
-  nodeHandle.getParam("/terrain_scale", heightScale);
-  auto gridMap = convex_plane_decomposition::loadGridmapFromImage(terrainFolder + "/" + terrainFile, elevationLayer, frameId,
-                                                                  perceptionConfig.preprocessingParameters.resolution, heightScale);
-  gridMap.get(elevationLayer).array() -= gridMap.atPosition(elevationLayer, {0., 0.});
+  // ======= Placeholder for synchronized modules, not using yet ======== //
+
+  ROS_INFO_STREAM("Creating gait");
 
   // Gait
+  ocs2::scalar_t initTime = 0.0;
+  ocs2::scalar_t stanceTime = 1.0;
   using MN = switched_model::ModeNumber;
   switched_model::Gait stance;
   stance.duration = stanceTime;
   stance.eventPhases = {};
   stance.modeSequence = {MN::STANCE};
-
-  switched_model::Gait gait;
-  gait.duration = gaitDuration;
-  gait.eventPhases = {0.5};
-  gait.modeSequence = {MN::LF_RH, MN::RF_LH};
-
   GaitSchedule::GaitSequence gaitSequence{stance};
-  for (int i = 0; i < numGaitCycles; ++i) {
-    gaitSequence.push_back(gait);
-  }
-  gaitSequence.push_back(stance);
 
-  // Reference trajectory
-  bool adaptReferenceToTerrain = true;
-  nodeHandle.getParam("/adaptReferenceToTerrain", adaptReferenceToTerrain);
+  ROS_INFO_STREAM("Creating MPC_MRT_Interface");
 
-  const double dtRef = 0.1;
-  const BaseReferenceHorizon commandHorizon{dtRef, size_t(walkTime / dtRef) + 1};
-  BaseReferenceCommand command;
-  command.baseHeight = getPositionInOrigin(getBasePose(initSystemState)).z();
-  command.yawRate = 0.0;
-  command.headingVelocity = forwardVelocity;
-  command.lateralVelocity = 0.0;
-
-  std::cout << "command.baseHeight: " << command.baseHeight << std::endl;
-
-  // ====== Run the perception pipeline ========
-  convex_plane_decomposition::PlaneDecompositionPipeline planeDecompositionPipeline(perceptionConfig);
-  planeDecompositionPipeline.update(grid_map::GridMap(gridMap), elevationLayer);
-  auto& planarTerrain = planeDecompositionPipeline.getPlanarTerrain();
-  auto terrainModel = std::unique_ptr<SegmentedPlanesTerrainModel>(new SegmentedPlanesTerrainModel(planarTerrain));
-
-  // Read min-max from elevation map
-  const float heightMargin = 0.5;  // Create SDF till this amount above and below the map.
-  const auto& elevationData = gridMap.get(elevationLayer);
-  const float minValue = elevationData.minCoeffOfFinites() - heightMargin;
-  const float maxValue = elevationData.maxCoeffOfFinites() + heightMargin;
-  terrainModel->createSignedDistanceBetween({-1e30, -1e30, minValue}, {1e30, 1e30, maxValue});  // will project XY range to map limits
-
-  // ====== Generate reference trajectory ========
-  const auto& baseToHipInBase = anymalInterface->getKinematicModel().baseToLegRootInBaseFrame(0);
-  const double nominalStanceWidthInHeading = 2.0 * (std::abs(baseToHipInBase.x()) + 0.15);
-  const double nominalStanceWidthLateral = 2.0 * (std::abs(baseToHipInBase.y()) + 0.10);
-
-  BaseReferenceState initialBaseState{stanceTime, getPositionInOrigin(getBasePose(initSystemState)),
-                                                  getOrientation(getBasePose(initSystemState))};
-
-  BaseReferenceTrajectory terrainAdaptedBaseReference;
-  if (adaptReferenceToTerrain) {
-    terrainAdaptedBaseReference = generateExtrapolatedBaseReference(commandHorizon, initialBaseState, command, planarTerrain.gridMap,
-                                                                    nominalStanceWidthInHeading, nominalStanceWidthLateral);
-  } else {
-    terrainAdaptedBaseReference = generateExtrapolatedBaseReference(commandHorizon, initialBaseState, command, TerrainPlane());
-  }
-
-  ocs2::TargetTrajectories targetTrajectories;
-  targetTrajectories.timeTrajectory.push_back(initTime);
-  targetTrajectories.timeTrajectory.push_back(stanceTime);
-  targetTrajectories.stateTrajectory.push_back(initSystemState);
-  targetTrajectories.stateTrajectory.push_back(initSystemState);
-  targetTrajectories.inputTrajectory.push_back(vector_t::Zero(INPUT_DIM));
-  targetTrajectories.inputTrajectory.push_back(vector_t::Zero(INPUT_DIM));
-  for (int k = 0; k < terrainAdaptedBaseReference.time.size(); ++k) {
-    targetTrajectories.timeTrajectory.push_back(terrainAdaptedBaseReference.time[k]);
-
-    const auto R_WtoB = rotationMatrixOriginToBase(terrainAdaptedBaseReference.eulerXyz[k]);
-
-    Eigen::VectorXd costReference(switched_model::STATE_DIM);
-    costReference << terrainAdaptedBaseReference.eulerXyz[k], terrainAdaptedBaseReference.positionInWorld[k],
-        R_WtoB * terrainAdaptedBaseReference.angularVelocityInWorld[k], R_WtoB * terrainAdaptedBaseReference.linearVelocityInWorld[k],
-        getJointPositions(initSystemState);
-    targetTrajectories.stateTrajectory.push_back(std::move(costReference));
-    targetTrajectories.inputTrajectory.push_back(vector_t::Zero(INPUT_DIM));
-  }
-  targetTrajectories.timeTrajectory.push_back(stanceTime + walkTime);
-  targetTrajectories.timeTrajectory.push_back(finalTime);
-  targetTrajectories.stateTrajectory.push_back(targetTrajectories.stateTrajectory.back());
-  targetTrajectories.stateTrajectory.push_back(targetTrajectories.stateTrajectory.back());
-  targetTrajectories.inputTrajectory.push_back(vector_t::Zero(INPUT_DIM));
-  targetTrajectories.inputTrajectory.push_back(vector_t::Zero(INPUT_DIM));
+  ocs2::MPC_MRT_Interface mpcInterface(*mpcPtr);
 
   // ====== Set the scenario to the correct interfaces ========
-  auto referenceManager = anymalInterface->getQuadrupedInterface().getSwitchedModelModeScheduleManagerPtr();
-
-  // Register the terrain model
-  referenceManager->getTerrainModel().reset(std::move(terrainModel));
+  auto referenceManager = legged_interface_->getSwitchedModelModeScheduleManagerPtr();
 
   // Register the gait
   referenceManager->getGaitSchedule()->setGaitSequenceAtTime(gaitSequence, initTime);
 
+  // Create observation
+  ocs2::SystemObservation observation;
+  observation.time = initTime;
+  observation.mode = MN::STANCE;
+  observation.state = legged_interface_->getInitialState();
+  observation.input.setZero(24);
+
+  ocs2::TargetTrajectories targetTrajectories({ observation.time }, { observation.state },
+                                                { observation.input });
+
   // Register the target trajectory
   referenceManager->setTargetTrajectories(targetTrajectories);
 
-  // ====== Create MPC solver ========
-  const auto mpcSettings = ocs2::mpc::loadSettings(taskFolder + configName + "/task.info");
+  // Wait for the first policy
+  mpcInterface.setCurrentObservation(observation);
+  while (!mpcInterface.initialPolicyReceived()) 
+  {
+    mpcInterface.advanceMpc();
+  }
 
-  std::unique_ptr<ocs2::MPC_BASE> mpcPtr;
-  const auto sqpSettings = ocs2::sqp::loadSettings(taskFolder + configName + "/multiple_shooting.info");
-  switch (anymalInterface->modelSettings().algorithm_) {
-    case switched_model::Algorithm::DDP: {
-      const auto ddpSettings = ocs2::ddp::loadSettings(taskFolder + configName + "/task.info");
-      mpcPtr = getDdpMpc(*anymalInterface, mpcSettings, ddpSettings);
+  // ====== Execute the scenario ========
+  ocs2::scalar_t finalTime = 5.0; // sec
+  while (observation.time < finalTime) 
+  {
+    try 
+    {
+      ROS_INFO_STREAM("observation (pre-mpc): \n");
+      ROS_INFO_STREAM("   time:                " << observation.time);
+      ROS_INFO_STREAM("   mode:                " << observation.mode);
+      ROS_INFO_STREAM("   state: ");
+      ROS_INFO_STREAM("     torso orientation: " << observation.state.segment(0,3).transpose());
+      ROS_INFO_STREAM("     torso position:    " << observation.state.segment(3,3).transpose());
+      ROS_INFO_STREAM("     torso angular vel: " << observation.state.segment(6,3).transpose());
+      ROS_INFO_STREAM("     torso linear vel:  " << observation.state.segment(9,3).transpose());
+      ROS_INFO_STREAM("     LF joint pos:      " << observation.state.segment(12,3).transpose());
+      ROS_INFO_STREAM("     RF joint pos:      " << observation.state.segment(15,3).transpose());
+      ROS_INFO_STREAM("     LH joint pos:      " << observation.state.segment(18,3).transpose());
+      ROS_INFO_STREAM("     RH joint pos:      " << observation.state.segment(21,3).transpose());
+      ROS_INFO_STREAM("   input: ");
+      ROS_INFO_STREAM("     LF contact force:  " << observation.input.segment(0,3).transpose());
+      ROS_INFO_STREAM("     RF contact force:  " << observation.input.segment(3,3).transpose());
+      ROS_INFO_STREAM("     LH contact force:  " << observation.input.segment(6,3).transpose());
+      ROS_INFO_STREAM("     RH contact force:  " << observation.input.segment(9,3).transpose());
+      ROS_INFO_STREAM("     LF joint vel:      " << observation.input.segment(12,3).transpose());
+      ROS_INFO_STREAM("     RF joint vel:      " << observation.input.segment(15,3).transpose());
+      ROS_INFO_STREAM("     LH joint vel:      " << observation.input.segment(18,3).transpose());
+      ROS_INFO_STREAM("     RH joint vel:      " << observation.input.segment(21,3).transpose());
+
+      // run MPC at current observation
+      mpcInterface.setCurrentObservation(observation);
+      mpcInterface.advanceMpc();
+      mpcInterface.updatePolicy();
+
+      // performances.push_back(mpcInterface.getPerformanceIndices());
+
+      // Evaluate the optimized solution - change to optimal controller
+      ocs2::vector_t tmp;
+      mpcInterface.evaluatePolicy(observation.time, observation.state, tmp, observation.input, observation.mode);
+
+      ROS_INFO_STREAM("observation (post-mpc): \n");
+      ROS_INFO_STREAM("   time:                " << observation.time);
+      ROS_INFO_STREAM("   mode:                " << observation.mode);
+      ROS_INFO_STREAM("   state: ");
+      ROS_INFO_STREAM("     torso orientation: " << observation.state.segment(0,3).transpose());
+      ROS_INFO_STREAM("     torso position:    " << observation.state.segment(3,3).transpose());
+      ROS_INFO_STREAM("     torso angular vel: " << observation.state.segment(6,3).transpose());
+      ROS_INFO_STREAM("     torso linear vel:  " << observation.state.segment(9,3).transpose());
+      ROS_INFO_STREAM("     LF joint pos:      " << observation.state.segment(12,3).transpose());
+      ROS_INFO_STREAM("     RF joint pos:      " << observation.state.segment(15,3).transpose());
+      ROS_INFO_STREAM("     LH joint pos:      " << observation.state.segment(18,3).transpose());
+      ROS_INFO_STREAM("     RH joint pos:      " << observation.state.segment(21,3).transpose());
+      ROS_INFO_STREAM("   input: ");
+      ROS_INFO_STREAM("     LF contact force:  " << observation.input.segment(0,3).transpose());
+      ROS_INFO_STREAM("     RF contact force:  " << observation.input.segment(3,3).transpose());
+      ROS_INFO_STREAM("     LH contact force:  " << observation.input.segment(6,3).transpose());
+      ROS_INFO_STREAM("     RH contact force:  " << observation.input.segment(9,3).transpose());
+      ROS_INFO_STREAM("     LF joint vel:      " << observation.input.segment(12,3).transpose());
+      ROS_INFO_STREAM("     RF joint vel:      " << observation.input.segment(15,3).transpose());
+      ROS_INFO_STREAM("     LH joint vel:      " << observation.input.segment(18,3).transpose());
+      ROS_INFO_STREAM("     RH joint vel:      " << observation.input.segment(21,3).transpose());
+
       break;
-    }
-    case switched_model::Algorithm::SQP: {
-      mpcPtr = getSqpMpc(*anymalInterface, mpcSettings, sqpSettings);
+
+    } catch (std::exception& e) 
+    {
+      std::cout << "MPC failed\n";
+      std::cout << e.what() << "\n";
       break;
     }
   }
-  ocs2::MPC_MRT_Interface mpcInterface(*mpcPtr);
+
+  return 0;
+
+  /*
+
+  const ocs2::vector_t initSystemState = anymalInterface->getInitialState().head(switched_model::STATE_DIM);
+
+  // ====== Scenario settings ========
+
 
   std::unique_ptr<ocs2::RolloutBase> rollout(anymalInterface->getRollout().clone());
 
-  // ====== Execute the scenario ========
   ocs2::SystemObservation observation;
   observation.time = initTime;
   observation.state = anymalInterface->getInitialState();
@@ -308,12 +304,12 @@ int main(int argc, char* argv[])
   QuadrupedVisualizer visualizer(anymalInterface->getKinematicModel(), 
                                   anymalInterface->getJointNames(), 
                                   anymalInterface->getBaseName(),
-                                 nodeHandle);
-  ros::Publisher elevationmapPublisher = nodeHandle.advertise<grid_map_msgs::GridMap>("elevation_map", 1);
-  ros::Publisher filteredmapPublisher = nodeHandle.advertise<grid_map_msgs::GridMap>("filtered_map", 1);
-  ros::Publisher boundaryPublisher = nodeHandle.advertise<visualization_msgs::MarkerArray>("boundaries", 1);
-  ros::Publisher insetPublisher = nodeHandle.advertise<visualization_msgs::MarkerArray>("insets", 1);
-  ros::Publisher distanceFieldPublisher = nodeHandle.advertise<sensor_msgs::PointCloud2>("signed_distance_field", 1, true);
+                                 nh);
+  ros::Publisher elevationmapPublisher = nh.advertise<grid_map_msgs::GridMap>("elevation_map", 1);
+  ros::Publisher filteredmapPublisher = nh.advertise<grid_map_msgs::GridMap>("filtered_map", 1);
+  ros::Publisher boundaryPublisher = nh.advertise<visualization_msgs::MarkerArray>("boundaries", 1);
+  ros::Publisher insetPublisher = nh.advertise<visualization_msgs::MarkerArray>("insets", 1);
+  ros::Publisher distanceFieldPublisher = nh.advertise<sensor_msgs::PointCloud2>("signed_distance_field", 1, true);
 
   // Create pointcloud for visualization (terrain model ownership is now with the swing planner
   const auto* sdfPtr =
@@ -370,4 +366,5 @@ int main(int argc, char* argv[])
 
     ros::WallDuration(1.0).sleep();
   }
+  */
 }
