@@ -25,11 +25,11 @@
 // #include <ocs2_anymal_models/AnymalModels.h>
 #include <ocs2_quadruped_interface/QuadrupedVisualizer.h>
 // #include <ocs2_quadruped_loopshaping_interface/QuadrupedLoopshapingMpc.h>
-#include <ocs2_quadruped_interface/QuadrupedMpc.h>
+// #include <ocs2_quadruped_interface/QuadrupedMpc.h>
 
 #include <ocs2_switched_model_interface/core/MotionPhaseDefinition.h>
 #include <ocs2_switched_model_interface/core/Rotations.h>
-#include <segmented_planes_terrain_model/SegmentedPlanesTerrainModel.h>
+// #include <segmented_planes_terrain_model/SegmentedPlanesTerrainModel.h>
 
 // go2
 #include <ocs2_go2_mpc/Go2Interface.h>
@@ -46,7 +46,7 @@ int main(int argc, char* argv[])
 
   ros::NodeHandle nh;
 
-  std::string taskFile, urdfFile, frameFile, envFile, sqpFile, refFile, controllerConfigFile;
+  std::string taskFile, urdfFile, frameFile, envFile, sqpFile, controllerConfigFile;
   nh.getParam("/taskFile", taskFile);
   nh.getParam("/urdfFile", urdfFile);
   nh.getParam("/frameFile", frameFile);
@@ -107,11 +107,11 @@ int main(int argc, char* argv[])
   ocs2::scalar_t initTime = 0.0;
   ocs2::scalar_t stanceTime = 1.0;
   using MN = switched_model::ModeNumber;
-  switched_model::Gait stance;
-  stance.duration = stanceTime;
-  stance.eventPhases = {};
-  stance.modeSequence = {MN::STANCE};
-  GaitSchedule::GaitSequence gaitSequence{stance};
+  // switched_model::Gait stance;
+  // stance.duration = stanceTime;
+  // stance.eventPhases = {};
+  // stance.modeSequence = {MN::STANCE};
+  // GaitSchedule::GaitSequence gaitSequence{stance};
 
   ROS_INFO_STREAM("Creating MPC_MRT_Interface");
 
@@ -121,7 +121,7 @@ int main(int argc, char* argv[])
   auto referenceManager = legged_interface_->getSwitchedModelModeScheduleManagerPtr(); // getQuadrupedInterface().
 
   // Register the gait
-  referenceManager->getGaitSchedule()->setGaitSequenceAtTime(gaitSequence, initTime);
+  // referenceManager->getGaitSchedule()->setGaitSequenceAtTime(gaitSequence, initTime);
 
   // Create observation
   ocs2::SystemObservation observation;
@@ -203,8 +203,6 @@ int main(int argc, char* argv[])
       ROS_INFO_STREAM("     RF joint vel:      " << observation.input.segment(15,3).transpose());
       ROS_INFO_STREAM("     LH joint vel:      " << observation.input.segment(18,3).transpose());
       ROS_INFO_STREAM("     RH joint vel:      " << observation.input.segment(21,3).transpose());
-
-      break;
 
     } catch (std::exception& e) 
     {
