@@ -1,4 +1,5 @@
 <launch>
+
     <arg name="env_prefix"                          default="flat"/>
 
     <!-- The URDF model of the robot -->
@@ -20,13 +21,34 @@
     <!-- The environment layout file -->
     <arg name="envFile"                                               default="$(find mmp_quadruped)/config/environment/$(arg env_prefix).json" />
 
-    <!-- make the files into global parameters -->
     <param name="taskFile"                                            value="$(arg taskFile)"/>
     <param name="urdfFile"                                            value="$(arg urdfFile)"/>
     <param name="frameFile"                                           value="$(arg frameFile)" />
     <param name="envFile"                                             value="$(arg envFile)" />
     <param name="sqpFile"                                             value="$(arg sqpFile)"/>
     <param name="controllerConfigFile"                                value="$(arg controllerConfigFile)"/>
+
+    <arg name="robot_name"                          default="go2" />
+    <arg name="config_name"                         default="go2" />
+    <arg name="description_name"                    default="ocs2_anymal_description"/>
+    <arg name="perception_parameter_file"           default="$(find convex_plane_decomposition_ros)/config/parameters.yaml" />
+
+    <param name="config_name"                       value="$(arg config_name)"/>
+
+    <param name="forward_velocity"                  value="0.5"/>
+    <param name="terrain_name"                      value="step.png"/>
+    <param name="terrain_scale"                     value="0.35"/>
+    <param name="adaptReferenceToTerrain"           value="true"/>
+
+    <!-- Load robot description -->
+    <include file="$(find ocs2_anymal_models)/launch/load_urdf.launch">
+        <arg name="robot_name"                      value="$(arg robot_name)"/>
+        <arg name="description_name"                value="$(arg description_name)"/>
+    </include>
+
+    <!-- Launch rviz with specific configuration -->
+    <node name="rviz_ocs2" pkg="rviz" type="rviz"  args="-d $(find ocs2_anymal_loopshaping_mpc)/config/rviz/demo_config.rviz">
+    </node>
 
     <!-- Launch node -->
     <node pkg="ocs2_anymal_loopshaping_mpc" 

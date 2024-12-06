@@ -30,7 +30,8 @@
 
 using namespace switched_model;
 
-int main(int argc, char* argv[]) {
+int main(int argc, char* argv[]) 
+{
   const std::string path(__FILE__);
   const std::string ocs2_anymal = path.substr(0, path.find_last_of("/")) + "/../../";
   const std::string taskFolder = ocs2_anymal + "ocs2_anymal_loopshaping_mpc/config/";

@@ -21,18 +21,22 @@
 // ocs2_anymal
 #include <ocs2_anymal_commands/ReferenceExtrapolation.h>
 // #include <ocs2_anymal_loopshaping_mpc/AnymalLoopshapingInterface.h>
-// #include <ocs2_anymal_models/AnymalModels.h>
+#include <ocs2_anymal_mpc/AnymalInterface.h>
+#include <ocs2_anymal_models/AnymalModels.h>
 #include <ocs2_quadruped_interface/QuadrupedVisualizer.h>
+// #include <ocs2_quadruped_loopshaping_interface/QuadrupedLoopshapingMpc.h>
+#include <ocs2_quadruped_interface/QuadrupedMpc.h>
+
 #include <ocs2_switched_model_interface/core/MotionPhaseDefinition.h>
 #include <ocs2_switched_model_interface/core/Rotations.h>
 #include <segmented_planes_terrain_model/SegmentedPlanesTerrainModel.h>
 
 // go2
-#include <ocs2_go2_mpc/Go2Interface.h>
-#include <ocs2_custom_quadruped_interface/QuadrupedMpc.h>
+// #include <ocs2_go2_mpc/Go2Interface.h>
+// #include <ocs2_custom_quadruped_interface/QuadrupedMpc.h>
 
 using namespace switched_model;
-using namespace go2;
+// using namespace go2;
 
 int main(int argc, char* argv[]) 
 {
@@ -42,37 +46,49 @@ int main(int argc, char* argv[])
 
   ros::NodeHandle nh;
 
-  ROS_INFO_STREAM("Grabbing config files");
-
-  std::string taskFile, urdfFile, frameFile, envFile, sqpFile, refFile, controllerConfigFile;
-  nh.getParam("/taskFile", taskFile);
-  nh.getParam("/urdfFile", urdfFile);
-  nh.getParam("/frameFile", frameFile);
-  nh.getParam("/envFile", envFile);
-  nh.getParam("/sqpFile", sqpFile);
-  nh.getParam("/controllerConfigFile", controllerConfigFile);
+  // std::string taskFile, urdfFile, frameFile, envFile, sqpFile, refFile, controllerConfigFile;
+  // nh.getParam("/taskFile", taskFile);
+  // nh.getParam("/urdfFile", urdfFile);
+  // nh.getParam("/frameFile", frameFile);
+  // nh.getParam("/envFile", envFile);
+  // nh.getParam("/sqpFile", sqpFile);
+  // nh.getParam("/controllerConfigFile", controllerConfigFile);
   
-  ROS_INFO_STREAM("Creating URDF");
+  // std::string urdfString = anymal::getUrdfString(urdfFile);
 
-  std::string urdfString = anymal::getUrdfString(urdfFile);
+  // auto legged_interface_ = go2::getGo2Interface(urdfString, taskFile, frameFile, envFile);
 
-  ROS_INFO_STREAM("Creating interface");
+  const std::string path(__FILE__);
+  const std::string ocs2_anymal = path.substr(0, path.find_last_of("/")) + "/../../";
+  const std::string taskFolder = ocs2_anymal + "ocs2_anymal_loopshaping_mpc/config/";
 
-  auto legged_interface_ = go2::getGo2Interface(urdfString, taskFile, frameFile, envFile);
+  std::string urdfString = getUrdfString(anymal::AnymalModel::Go2);
+
+  std::string configName = "go2";
+
+  ros::param::get("ocs2_anymal_description", urdfString);
+  nh.getParam("/config_name", configName);
+
+  std::cout << "urdfString: " << urdfString << std::endl;
+
+  // auto legged_interface_ = anymal::getAnymalLoopshapingInterface(urdfString, taskFolder + configName);
+  auto legged_interface_ = anymal::getAnymalInterface(urdfString, taskFolder + configName);
 
   // ====== Create MPC solver ========
 
-  ROS_INFO_STREAM("Creating MPC solver");
-
-  ocs2::mpc::Settings mpcSettings = ocs2::mpc::loadSettings(taskFile);
+  // ocs2::mpc::Settings mpcSettings = ocs2::mpc::loadSettings(taskFile);
+  const auto mpcSettings = ocs2::mpc::loadSettings(taskFolder + configName + "/task.info");
 
   std::unique_ptr<ocs2::MPC_BASE> mpcPtr;
-  ocs2::sqp::Settings sqpSettings = ocs2::sqp::loadSettings(sqpFile); // const ocs2::log::Settings 
+  // ocs2::sqp::Settings sqpSettings = ocs2::sqp::loadSettings(sqpFile); // const ocs2::log::Settings 
+  const auto sqpSettings = ocs2::sqp::loadSettings(taskFolder + configName + "/multiple_shooting.info");
+  
   switch (legged_interface_->modelSettings().algorithm_) 
   {
     case switched_model::Algorithm::DDP: 
     {
-      const auto ddpSettings = ocs2::ddp::loadSettings(taskFile);
+      // const auto ddpSettings = ocs2::ddp::loadSettings(taskFile);
+      const auto ddpSettings = ocs2::ddp::loadSettings(taskFolder + configName + "/task.info");
       mpcPtr = getDdpMpc(*legged_interface_, mpcSettings, ddpSettings);
       break;
     }
@@ -102,7 +118,7 @@ int main(int argc, char* argv[])
   ocs2::MPC_MRT_Interface mpcInterface(*mpcPtr);
 
   // ====== Set the scenario to the correct interfaces ========
-  auto referenceManager = legged_interface_->getSwitchedModelModeScheduleManagerPtr();
+  auto referenceManager = legged_interface_->getSwitchedModelModeScheduleManagerPtr(); // getQuadrupedInterface().
 
   // Register the gait
   referenceManager->getGaitSchedule()->setGaitSequenceAtTime(gaitSequence, initTime);
