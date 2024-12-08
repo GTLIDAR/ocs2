@@ -37,8 +37,6 @@ int main(int argc, char* argv[])
   const std::string taskFolder = ocs2_anymal + "ocs2_anymal_loopshaping_mpc/config/";
   const std::string terrainFolder = ocs2_anymal + "ocs2_anymal_loopshaping_mpc/data/";
 
-  const bool use_ros = false;
-
   std::string urdfString = getUrdfString(anymal::AnymalModel::Go2);
 
   std::cout << "urdfString: " << urdfString << std::endl;

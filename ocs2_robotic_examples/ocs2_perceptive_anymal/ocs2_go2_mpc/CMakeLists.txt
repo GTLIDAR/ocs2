@@ -6,6 +6,8 @@ find_package(catkin REQUIRED COMPONENTS
   ocs2_anymal_models
   ocs2_quadruped_interface
   ocs2_custom_quadruped_interface
+  ocs2_anymal_mpc
+  ocs2_quadruped_loopshaping_interface
 )
 
 ## Eigen3
@@ -31,6 +33,8 @@ catkin_package(
     ocs2_anymal_models
     ocs2_quadruped_interface
     ocs2_custom_quadruped_interface
+    ocs2_anymal_mpc
+    ocs2_quadruped_loopshaping_interface    
   DEPENDS
     Boost
 )
