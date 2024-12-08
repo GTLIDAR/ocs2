@@ -30,8 +30,7 @@ namespace switched_model {
 CustomQuadrupedInterface::CustomQuadrupedInterface(const kinematic_model_t& kinematicModel, const ad_kinematic_model_t& adKinematicModel,
                                                     const com_model_t& comModel, const ad_com_model_t& adComModel,
                                                     const InverseKinematicsModelBase* inverseKinematics, Settings settings,
-                                                    std::vector<std::string> jointNames, std::string baseName,
-                                                    const std::string& envFile)
+                                                    std::vector<std::string> jointNames, std::string baseName) // const std::string& envFile
     : settings_(std::move(settings)),
       jointNames_(std::move(jointNames)),
       baseName_(std::move(baseName)),

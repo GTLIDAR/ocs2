@@ -15,9 +15,6 @@
     <!-- The SQP configuration file. -->
     <arg name="sqpFile"                                               default="$(find mmp_quadruped)/config/mpc/sqp.info"/>
 
-    <!-- The controller configuration file. -->
-    <arg name="controllerConfigFile"                                  default="$(find mmp_quadruped)/config/mpc/controllers.info"/>
-
     <!-- The environment layout file -->
     <arg name="envFile"                                               default="$(find mmp_quadruped)/config/environment/$(arg env_prefix).json" />
 
@@ -26,7 +23,6 @@
     <param name="frameFile"                                           value="$(arg frameFile)" />
     <param name="envFile"                                             value="$(arg envFile)" />
     <param name="sqpFile"                                             value="$(arg sqpFile)"/>
-    <param name="controllerConfigFile"                                value="$(arg controllerConfigFile)"/>
 
     <!-- <arg name="robot_name"                          default="go2" />
     <arg name="config_name"                         default="go2" />

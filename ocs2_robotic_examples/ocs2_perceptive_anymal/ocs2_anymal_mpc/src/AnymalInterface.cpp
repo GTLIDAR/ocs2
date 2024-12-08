@@ -10,7 +10,9 @@
 
 namespace anymal {
 
-std::unique_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std::string& urdf, const std::string& taskFolder) {
+std::unique_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std::string& urdf, 
+                                                                        const std::string& taskFolder) 
+{
   std::cerr << "Loading task file from: " << taskFolder << std::endl;
 
   return getAnymalInterface(urdf, switched_model::loadQuadrupedSettings(taskFolder + "/task.info"),
