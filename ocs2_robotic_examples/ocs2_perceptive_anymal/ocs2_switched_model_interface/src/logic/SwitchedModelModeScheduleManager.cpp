@@ -35,7 +35,7 @@ void SwitchedModelModeScheduleManager::modifyReferences(scalar_t initTime, scala
   // std::cout << "    swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon: " << 
   //                   swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon << std::endl;
 
-  // std::cout << "    (PRE) modeSchedule: " << modeSchedule << std::endl;
+  std::cout << "    (PRE) modeSchedule: " << modeSchedule << std::endl;
 
   // Max: don't want gait schedule to overwrite mode schedule, commenting out for now. 
   if (swingTrajectoryPtr_->settings().setModeScheduleFromGait) 
@@ -46,7 +46,7 @@ void SwitchedModelModeScheduleManager::modifyReferences(scalar_t initTime, scala
     modeSchedule = lockedGaitSchedulePtr->getModeSchedule(timeHorizon + swingTrajectoryPtr_->settings().referenceExtensionAfterHorizon);
   }
 
-  // std::cout << "    (POST) modeSchedule: " << modeSchedule << std::endl;
+  std::cout << "    (POST) modeSchedule: " << modeSchedule << std::endl;
 
   // Transfer terrain ownership if a new terrain is available
   std::unique_ptr<TerrainModel> newTerrain;

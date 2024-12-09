@@ -67,21 +67,32 @@ void GaitSchedule::setGaitSequenceAtTime(const GaitSequence& gaitSequence, scala
   gaitSchedule_.insert(gaitSchedule_.end(), gaitSequence.begin(), gaitSequence.end());
 }
 
-void GaitSchedule::setGaitAfterTime(const Gait& gait, scalar_t time) {
+void GaitSchedule::setGaitAfterTime(const Gait& gait, scalar_t time) 
+{
   setGaitSequenceAfterTime({gait}, time);
 }
 
-void GaitSchedule::setGaitSequenceAfterTime(const GaitSequence& gaitSequence, scalar_t time) {
+void GaitSchedule::setGaitSequenceAfterTime(const GaitSequence& gaitSequence, scalar_t time) 
+{
+  // std::cout << "[GaitSchedule::setGaitSequenceAfterTime]" << std::endl;
+
   assert(time >= time_);
 
   rolloutGaitScheduleTillTime(time);
+
+  // std::cout << "      gaitSchedule_ (post rollout): " << gaitSchedule_ << std::endl;
 
   scalar_t newPhase;
   std::deque<Gait>::iterator newActiveGait;
   std::tie(newPhase, newActiveGait) = advancePhase(phase_, time - time_, gaitSchedule_.begin(), gaitSchedule_.end());
 
+  // std::cout << "      gaitSequence: " << gaitSequence << std::endl;
+
   gaitSchedule_.erase(newActiveGait + 1, gaitSchedule_.end());
   gaitSchedule_.insert(gaitSchedule_.end(), gaitSequence.begin(), gaitSequence.end());
+
+  // std::cout << "      gaitSchedule_ (post-insertion): " << gaitSchedule_ << std::endl;
+
 }
 
 void GaitSchedule::adaptCurrentGait(

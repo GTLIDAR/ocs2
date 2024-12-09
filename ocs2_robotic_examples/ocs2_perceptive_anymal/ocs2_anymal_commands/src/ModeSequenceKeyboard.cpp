@@ -19,7 +19,8 @@ ModeSequenceKeyboard::ModeSequenceKeyboard(ros::NodeHandle nodeHandle, const std
   modeSequenceTemplatePublisher_ = nodeHandle.advertise<ocs2_msgs::mode_schedule>(robotName + "_mpc_mode_schedule", 1, true);
 
   gaitMap_.clear();
-  for (const auto& gaitName : gaitList_) {
+  for (const auto& gaitName : gaitList_) 
+  {
     gaitMap_.insert({gaitName, loadModeSequenceTemplate(gaitFile, gaitName, verbose)});
   }
   ROS_INFO_STREAM(robotName + "_mpc_mode_schedule command node is ready.");

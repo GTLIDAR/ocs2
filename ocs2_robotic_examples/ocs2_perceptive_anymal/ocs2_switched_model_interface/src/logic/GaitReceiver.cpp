@@ -9,13 +9,27 @@
 
 namespace switched_model {
 
-GaitReceiver::GaitReceiver(ros::NodeHandle nodeHandle, ocs2::Synchronized<GaitSchedule>& gaitSchedule, const std::string& robotName)
-    : gaitSchedulePtr_(&gaitSchedule), gaitUpdated_(false) {
-  mpcModeSequenceSubscriber_ = nodeHandle.subscribe(robotName + "_mpc_mode_schedule", 1, &GaitReceiver::mpcModeSequenceCallback, this,
+GaitReceiver::GaitReceiver(ros::NodeHandle nodeHandle, 
+                            ocs2::Synchronized<GaitSchedule>& gaitSchedule, 
+                            const std::string& robotName)
+    : gaitSchedulePtr_(&gaitSchedule), gaitUpdated_(false) 
+{
+  mpcModeSequenceSubscriber_ = nodeHandle.subscribe(robotName + "_mpc_mode_schedule", 
+                                                    1, 
+                                                    &GaitReceiver::mpcModeSequenceCallback, 
+                                                    this,
                                                     ::ros::TransportHints().udp());
-  mpcScheduledModeSequenceSubscriber_ = nodeHandle.subscribe(
-      robotName + "_mpc_scheduled_mode_schedule", 1, &GaitReceiver::mpcModeScheduledGaitCallback, this, ::ros::TransportHints().udp());
-  mpcGaitSequenceSubscriber_ = nodeHandle.subscribe(robotName + "_mpc_gait_schedule", 1, &GaitReceiver::mpcGaitSequenceCallback, this,
+
+  mpcScheduledModeSequenceSubscriber_ = nodeHandle.subscribe(robotName + "_mpc_scheduled_mode_schedule", 
+                                                              1, 
+                                                              &GaitReceiver::mpcModeScheduledGaitCallback, 
+                                                              this, 
+                                                              ::ros::TransportHints().udp());
+  
+  mpcGaitSequenceSubscriber_ = nodeHandle.subscribe(robotName + "_mpc_gait_schedule", 
+                                                    1, 
+                                                    &GaitReceiver::mpcGaitSequenceCallback, 
+                                                    this,
                                                     ::ros::TransportHints().udp());
 }
 
@@ -31,18 +45,28 @@ void GaitReceiver::preSolverRun(scalar_t initTime, scalar_t finalTime, const vec
   }
 }
 
-void GaitReceiver::mpcModeSequenceCallback(const ocs2_msgs::mode_schedule::ConstPtr& msg) {
+void GaitReceiver::mpcModeSequenceCallback(const ocs2_msgs::mode_schedule::ConstPtr& msg) 
+{
+  // std::cout << "[GaitReceiver::mpcModeSequenceCallback]" << std::endl;
+
   const auto modeSequenceTemplate = readModeSequenceTemplateMsg(*msg);
+
+  // std::cout << "      modeSequenceTemplate: " << modeSequenceTemplate << std::endl;
+
   const auto gait = toGait(modeSequenceTemplate);
+
+  // std::cout << "      gait: " << gait << std::endl;
 
   {
     std::lock_guard<std::mutex> lock(receivedGaitMutex_);
     setGaitAction_ = [=](scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
-                         const ocs2::TargetTrajectories& targetTrajectories) {
-      std::cout << "[GaitReceiver]: Setting new gait after time " << finalTime << "\n[GaitReceiver]: " << gait;
+                         const ocs2::TargetTrajectories& targetTrajectories) 
+    {
+      // std::cout << "[GaitReceiver]: Setting new gait after time " << finalTime << "\n[GaitReceiver]: " << gait;
       this->gaitSchedulePtr_->lock()->setGaitAfterTime(gait, finalTime);
     };
     gaitUpdated_ = true;
+    // std::cout << "      gait updated" << std::endl;
   }
 }
 

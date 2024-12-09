@@ -30,7 +30,7 @@ namespace switched_model {
 CustomQuadrupedInterface::CustomQuadrupedInterface(const kinematic_model_t& kinematicModel, const ad_kinematic_model_t& adKinematicModel,
                                                     const com_model_t& comModel, const ad_com_model_t& adComModel,
                                                     const InverseKinematicsModelBase* inverseKinematics, Settings settings,
-                                                    std::vector<std::string> jointNames, std::string baseName) // const std::string& envFile
+                                                    std::vector<std::string> jointNames, std::string baseName, const std::string& envFile) // 
     : settings_(std::move(settings)),
       jointNames_(std::move(jointNames)),
       baseName_(std::move(baseName)),
@@ -51,11 +51,11 @@ CustomQuadrupedInterface::CustomQuadrupedInterface(const kinematic_model_t& kine
   std::unique_ptr<SwingTrajectoryPlanner> swingTrajectoryPlanner(
       new SwingTrajectoryPlanner(settings_.swingTrajectoryPlannerSettings_, getKinematicModel(), getInverseKinematicModelPtr()));
 
-  std::unique_ptr<TerrainModel> terrainModel(new PlanarTerrainModel(std::move(settings_.terrainPlane_)));
+  // std::unique_ptr<TerrainModel> terrainModel(new PlanarTerrainModel(std::move(settings_.terrainPlane_)));
 
-  // populateTerrain(envFile);
+  populateTerrain(envFile);
 
-  // std::unique_ptr<TerrainModel> terrainModel(new SegmentedPlanesTerrainModel(std::move(planarTerrain_)));
+  std::unique_ptr<TerrainModel> terrainModel(new SegmentedPlanesTerrainModel(std::move(planarTerrain_)));
 
   // Mode schedule manager
   modeScheduleManagerPtr_ = std::make_shared<SwitchedModelModeScheduleManager>(std::move(gaitSchedule), std::move(swingTrajectoryPlanner),
