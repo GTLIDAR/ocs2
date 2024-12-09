@@ -75,8 +75,8 @@ int main(int argc, char* argv[])
   // std::string urdfString = anymal::getUrdfString(urdfFile);
 
   // // NEW
-  // auto legged_interface_ = go2::getGo2Interface(urdfString, taskFolder + configName);
-  auto legged_interface_ = go2::getGo2Interface(urdfString, taskFile, frameFile);
+  auto legged_interface_ = go2::getGo2Interface(urdfString, taskFolder + configName);
+  // auto legged_interface_ = go2::getGo2Interface(urdfString, taskFile, frameFile);
 
   // ====== Create MPC solver ========
 
