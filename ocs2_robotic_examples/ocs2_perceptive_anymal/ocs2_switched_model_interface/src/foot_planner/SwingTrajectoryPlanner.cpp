@@ -74,17 +74,27 @@ void SwingTrajectoryPlanner::updateSwingMotions(scalar_t initTime, scalar_t fina
     // Update last contacts
     if (!contactTimings.empty()) 
     {
+      // std::cout << "        !contactTimings.empty()" << std::endl;
+
       if (startsWithStancePhase(contactTimings)) 
       {
+        // std::cout << "          startsWithStancePhase(contactTimings)" << std::endl;
         // If currently in contact -> update expected liftoff.
-        if (hasEndTime(contactTimings.front())) {
+        if (hasEndTime(contactTimings.front())) 
+        {
+          // std::cout << "            hasEndTime(contactTimings.front())" << std::endl;
           updateLastContact(leg, contactTimings.front().end, feetPositions[leg], *terrainModel_);
-        } else {  // Expected liftoff unknown, set to end of horizon
+        } else 
+        {  // Expected liftoff unknown, set to end of horizon
+          // std::cout << "            !hasEndTime(contactTimings.front())" << std::endl;
           updateLastContact(leg, finalTime, feetPositions[leg], *terrainModel_);
         }
-      } else {
-        // If currently in swing -> verify that liftoff was before the horizon. If not, assume liftoff happened exactly at initTime
-        if (lastContacts_[leg].first > initTime) {
+      } else 
+      { // If currently in swing -> verify that liftoff was before the horizon. If not, assume liftoff happened exactly at initTime
+        // std::cout << "          !startsWithStancePhase(contactTimings)" << std::endl;
+        if (lastContacts_[leg].first > initTime) 
+        {
+          // std::cout << "            lastContacts_[leg].first > initTime" << std::endl;
           updateLastContact(leg, initTime, feetPositions[leg], *terrainModel_);
         }
       }
@@ -93,24 +103,33 @@ void SwingTrajectoryPlanner::updateSwingMotions(scalar_t initTime, scalar_t fina
     // std::cout << "  contactTimings: " << contactTimings << std::endl;
 
     // Select heuristic footholds.
+    // std::cout << "  pre-selectHeuristicFootholds" << std::endl;
     heuristicFootholdsPerLeg_[leg] = selectHeuristicFootholds(leg, contactTimings, targetTrajectories, initTime, currentState, finalTime);
+    // std::cout << "  post-selectHeuristicFootholds" << std::endl;
 
     // Select terrain constraints based on the heuristic footholds.
+    // std::cout << "  pre-selectNominalFootholdTerrain" << std::endl;
     nominalFootholdsPerLeg_[leg] = selectNominalFootholdTerrain(leg, contactTimings, heuristicFootholdsPerLeg_[leg], targetTrajectories,
                                                                 initTime, currentState, finalTime, *terrainModel_);
+    // std::cout << "  post-selectNominalFootholdTerrain" << std::endl;
 
     // Create swing trajectories
     if (settings_.swingTrajectoryFromReference) 
     {
+      // std::cout << "  swingTrajectoryFromReference" << std::endl;
       std::tie(feetNormalTrajectoriesEvents_[leg], feetNormalTrajectories_[leg]) =
           extractSwingTrajectoriesFromReference(leg, contactTimings, finalTime);
-    } else {
+    } else 
+    {
+      // std::cout << "  !swingTrajectoryFromReference" << std::endl;    
       std::tie(feetNormalTrajectoriesEvents_[leg], feetNormalTrajectories_[leg]) =
           generateSwingTrajectories(leg, contactTimings, finalTime);
     }
   }
 
-  if (inverseKinematicsModelPtr_ && !settings_.swingTrajectoryFromReference) {
+  if (inverseKinematicsModelPtr_ && !settings_.swingTrajectoryFromReference) 
+  {
+    // std::cout << "  adaptJointReferencesWithInverseKinematics" << std::endl;
     adaptJointReferencesWithInverseKinematics(finalTime);
   }
 
@@ -587,7 +606,8 @@ void SwingTrajectoryPlanner::subsampleReferenceTrajectory(const ocs2::TargetTraj
   }
 }
 
-void SwingTrajectoryPlanner::adaptJointReferencesWithInverseKinematics(scalar_t finalTime) {
+void SwingTrajectoryPlanner::adaptJointReferencesWithInverseKinematics(scalar_t finalTime) 
+{
   const scalar_t damping = 0.01;  // Quite some damping on the IK to get well conditions references.
 
   for (int k = 0; k < targetTrajectories_.timeTrajectory.size(); ++k) {
@@ -597,7 +617,8 @@ void SwingTrajectoryPlanner::adaptJointReferencesWithInverseKinematics(scalar_t 
     const vector3_t basePositionInWorld = getPositionInOrigin(basePose);
     const vector3_t eulerXYZ = getOrientation(basePose);
 
-    for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) {
+    for (int leg = 0; leg < NUM_CONTACT_POINTS; ++leg) 
+    {
       const auto& footPhase = this->getFootPhase(leg, t);
 
       // Joint positions
