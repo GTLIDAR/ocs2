@@ -147,7 +147,7 @@ auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vecto
     -> std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> 
 {
   // std::cout << "      [SwingTrajectoryPlanner::generateSwingTrajectories]" << std::endl;
-  // std::cout << "        leg: " << leg << std::endl;
+  // std::cout << "          leg: " << leg << std::endl;
 
   std::vector<scalar_t> eventTimes;
   std::vector<std::unique_ptr<FootPhase>> footPhases;
@@ -224,7 +224,21 @@ auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vecto
   // }
 
   // std::cout << "        footPhases: " << std::endl;
-
+  // for (int i = 0; i < footPhases.size(); ++i) 
+  // {
+  //   if (footPhases[i]->contactFlag())   // StancePhase
+  //   {     
+  //     std::cout << "          " << i << ": Stance" << std::endl;
+  //     std::cout << "                          nominal foothold: " << footPhases[i]->nominalFootholdLocation().transpose() << std::endl;
+  //   } else // SwingPhase 
+  //   {  
+  //     std::cout << "          " << i << ": Swing" << std::endl;
+  //     for (scalar_t t = 0.0; t < finalTime; t += 0.01)
+  //     {
+  //       std::cout << "                        t: " << t << ", position: " << footPhases[i]->getPositionInWorld(t).transpose() << std::endl;
+  //     }
+  //   }
+  // }
   // if (footPhases.size() == 1)
   // {
   //   for (scalar_t t = 0; t < 0.50; t += 0.01)
