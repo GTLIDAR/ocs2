@@ -119,6 +119,20 @@ target_link_libraries(motion_command_node
   )
 target_compile_options(motion_command_node PRIVATE ${OCS2_CXX_FLAGS})
 
+# Target trajectories publish node
+add_executable(legged_target_trajectories_publisher
+        src/target_trajectories_publisher.cpp
+        )
+add_dependencies(legged_target_trajectories_publisher
+        ${PROJECT_NAME}
+        ${catkin_EXPORTED_TARGETS}
+        )
+target_link_libraries(legged_target_trajectories_publisher
+        ${PROJECT_NAME}
+        ${catkin_LIBRARIES}
+        )
+target_compile_options(legged_target_trajectories_publisher PRIVATE ${OCS2_CXX_FLAGS})
+
 #############
 ## Install ##
 #############
