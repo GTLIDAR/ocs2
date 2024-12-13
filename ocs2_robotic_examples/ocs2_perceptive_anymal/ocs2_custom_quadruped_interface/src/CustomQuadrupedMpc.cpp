@@ -2,7 +2,7 @@
 // Created by rgrandia on 06.07.21.
 //
 
-#include "ocs2_custom_quadruped_interface/QuadrupedMpc.h"
+#include "ocs2_custom_quadruped_interface/CustomQuadrupedMpc.h"
 
 #include <ocs2_ddp/GaussNewtonDDP_MPC.h>
 #include <ocs2_sqp/SqpMpc.h>

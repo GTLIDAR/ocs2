@@ -56,11 +56,14 @@ include_directories(
 
 # Declare a C++ library
 add_library(${PROJECT_NAME}
+  src/CustomQuadrupedDummyNode.cpp
   src/CustomQuadrupedInterface.cpp
+  src/CustomQuadrupedLogger.cpp
+  src/CustomQuadrupedMpc.cpp
+  src/CustomQuadrupedMpcNode.cpp
   src/CustomQuadrupedPointfootInterface.cpp
-  src/LocalTerrainReceiver.cpp
-  src/QuadrupedMpc.cpp
-  src/QuadrupedMpcNode.cpp
+  src/CustomQuadrupedTfPublisher.cpp
+  src/CustomQuadrupedVisualizer.cpp
   src/SwingPlanningVisualizer.cpp
   src/TerrainPlaneVisualizer.cpp
   src/TerrainReceiver.cpp

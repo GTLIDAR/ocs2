@@ -93,19 +93,6 @@ target_link_libraries(gait_command_node
 )
 target_compile_options(gait_command_node PRIVATE ${OCS2_CXX_FLAGS})
 
-add_executable(go2_gait_command_node
-  src/Go2GaitNode.cpp
-)
-add_dependencies(go2_gait_command_node
-  ${${PROJECT_NAME}_EXPORTED_TARGETS}
-  ${catkin_EXPORTED_TARGETS}
-)
-target_link_libraries(go2_gait_command_node
-  ${PROJECT_NAME}
-  ${catkin_LIBRARIES}
-)
-target_compile_options(go2_gait_command_node PRIVATE ${OCS2_CXX_FLAGS})
-
 add_executable(motion_command_node
   src/AnymalMotionCommandNode.cpp
   )
@@ -118,20 +105,6 @@ target_link_libraries(motion_command_node
   ${catkin_LIBRARIES}
   )
 target_compile_options(motion_command_node PRIVATE ${OCS2_CXX_FLAGS})
-
-# Target trajectories publish node
-add_executable(legged_target_trajectories_publisher
-        src/target_trajectories_publisher.cpp
-        )
-add_dependencies(legged_target_trajectories_publisher
-        ${PROJECT_NAME}
-        ${catkin_EXPORTED_TARGETS}
-        )
-target_link_libraries(legged_target_trajectories_publisher
-        ${PROJECT_NAME}
-        ${catkin_LIBRARIES}
-        )
-target_compile_options(legged_target_trajectories_publisher PRIVATE ${OCS2_CXX_FLAGS})
 
 #############
 ## Install ##

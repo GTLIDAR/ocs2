@@ -2,7 +2,7 @@
 // Created by rgrandia on 17.02.20.
 //
 
-#include "ocs2_custom_quadruped_interface/QuadrupedMpcNode.h"
+#include "ocs2_custom_quadruped_interface/CustomQuadrupedMpcNode.h"
 
 #include <ocs2_ros_interfaces/mpc/MPC_ROS_Interface.h>
 #include <ocs2_ros_interfaces/synchronized_module/RosReferenceManager.h>
@@ -16,7 +16,9 @@
 
 namespace switched_model {
 
-void quadrupedMpcNode(ros::NodeHandle& nodeHandle, const CustomQuadrupedInterface& quadrupedInterface, std::unique_ptr<ocs2::MPC_BASE> mpcPtr) 
+void customQuadrupedMpcNode(ros::NodeHandle& nodeHandle, 
+                            const CustomQuadrupedInterface& quadrupedInterface, 
+                            std::unique_ptr<ocs2::MPC_BASE> mpcPtr) 
 {
   const std::string robotName = "legged_robot";
 
