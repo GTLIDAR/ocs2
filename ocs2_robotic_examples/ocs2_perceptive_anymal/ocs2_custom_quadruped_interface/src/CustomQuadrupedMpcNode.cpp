@@ -53,7 +53,7 @@ void customQuadrupedMpcNode(ros::NodeHandle& nodeHandle,
   mpcPtr->getSolverPtr()->setSynchronizedModules(solverModules);
 
   // launch MPC nodes
-//   ocs2::MPC_ROS_Interface mpcNode(*mpcPtr, robotName);
-//   mpcNode.launchNodes(nodeHandle);
+  ocs2::MPC_ROS_Interface mpcNode(*mpcPtr, robotName);
+  mpcNode.launchNodes(nodeHandle);
 }
 }  // namespace switched_model
