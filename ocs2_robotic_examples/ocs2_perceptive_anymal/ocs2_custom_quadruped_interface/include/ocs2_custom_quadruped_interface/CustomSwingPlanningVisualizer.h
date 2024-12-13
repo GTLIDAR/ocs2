@@ -14,7 +14,7 @@
 
 namespace switched_model {
 
-class SwingPlanningVisualizer : public ocs2::SolverSynchronizedModule {
+class CustomSwingPlanningVisualizer : public ocs2::SolverSynchronizedModule {
  public:
   /** Visualization settings (publicly available) */
   std::string frameId_ = "world";  // Frame name all messages are published in
@@ -22,7 +22,7 @@ class SwingPlanningVisualizer : public ocs2::SolverSynchronizedModule {
   switched_model::feet_array_t<ocs2::Color> feetColorMap_ = {ocs2::Color::blue, ocs2::Color::orange, ocs2::Color::yellow,
                                                              ocs2::Color::purple};  // Colors for markers per feet
 
-  SwingPlanningVisualizer(const SwingTrajectoryPlanner& swingTrajectoryPlanner, ros::NodeHandle& nodeHandle);
+  CustomSwingPlanningVisualizer(const SwingTrajectoryPlanner& swingTrajectoryPlanner, ros::NodeHandle& nodeHandle);
 
   void preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
                     const ocs2::ReferenceManagerInterface& referenceManager) override;

@@ -2,7 +2,7 @@
 // Created by rgrandia on 30.04.20.
 //
 
-#include "ocs2_custom_quadruped_interface/SwingPlanningVisualizer.h"
+#include "ocs2_custom_quadruped_interface/CustomSwingPlanningVisualizer.h"
 
 #include <geometry_msgs/PoseArray.h>
 #include <visualization_msgs/MarkerArray.h>
@@ -11,7 +11,7 @@
 
 namespace switched_model {
 
-SwingPlanningVisualizer::SwingPlanningVisualizer(const SwingTrajectoryPlanner& swingTrajectoryPlanner, ros::NodeHandle& nodeHandle)
+CustomSwingPlanningVisualizer::CustomSwingPlanningVisualizer(const SwingTrajectoryPlanner& swingTrajectoryPlanner, ros::NodeHandle& nodeHandle)
     : swingTrajectoryPlannerPtr_(&swingTrajectoryPlanner) {
   nominalFootholdPublishers_[0] = nodeHandle.advertise<geometry_msgs::PoseArray>("/ocs2_go2/swing_planner/nominalFootholds_LF", 1);
   nominalFootholdPublishers_[1] = nodeHandle.advertise<geometry_msgs::PoseArray>("/ocs2_go2/swing_planner/nominalFootholds_RF", 1);
@@ -23,7 +23,7 @@ SwingPlanningVisualizer::SwingPlanningVisualizer(const SwingTrajectoryPlanner& s
   swingTrajectoryPublishers_[3] = nodeHandle.advertise<visualization_msgs::MarkerArray>("/ocs2_go2/swing_planner/trajectory_RH", 1);
 }
 
-void SwingPlanningVisualizer::preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
+void CustomSwingPlanningVisualizer::preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
                                            const ocs2::ReferenceManagerInterface& referenceManager) {
   const auto timeStamp = ros::Time::now();
 
@@ -54,13 +54,15 @@ void SwingPlanningVisualizer::preSolverRun(scalar_t initTime, scalar_t finalTime
   // Feet trajectories
   visualization_msgs::Marker deleteMarker;
   deleteMarker.action = visualization_msgs::Marker::DELETEALL;
-  for (int leg = 0; leg < NUM_CONTACT_POINTS; leg++) {
+  for (int leg = 0; leg < NUM_CONTACT_POINTS; leg++) 
+  {
     // Initialize and add marker that deletes old visualizations
     visualization_msgs::MarkerArray swingTrajectoriesMessage;
     swingTrajectoriesMessage.markers.reserve(swingTrajectoryPlannerPtr_->getTargetTrajectories().timeTrajectory.size() + 1);  // lower bound
     swingTrajectoriesMessage.markers.push_back(deleteMarker);
 
-    for (const auto& t : swingTrajectoryPlannerPtr_->getTargetTrajectories().timeTrajectory) {
+    for (const auto& t : swingTrajectoryPlannerPtr_->getTargetTrajectories().timeTrajectory) 
+    {
       if (t < initTime || t > finalTime) {
         continue;
       }

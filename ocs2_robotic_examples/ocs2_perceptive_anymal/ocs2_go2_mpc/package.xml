@@ -12,7 +12,6 @@
 
   <depend>roslib</depend>
   <depend>ocs2_go2_models</depend>
-  <depend>ocs2_quadruped_interface</depend>
   <depend>ocs2_custom_quadruped_interface</depend>
   <depend>ocs2_quadruped_loopshaping_interface</depend>
   

@@ -10,7 +10,7 @@
 #include <ocs2_switched_model_interface/logic/GaitReceiver.h>
 #include <ocs2_switched_model_interface/terrain/TerrainPlane.h>
 
-#include <ocs2_custom_quadruped_interface/SwingPlanningVisualizer.h>
+#include <ocs2_custom_quadruped_interface/CustomSwingPlanningVisualizer.h>
 #include <ocs2_custom_quadruped_interface/TerrainPlaneVisualizer.h>
 #include <ocs2_custom_quadruped_interface/TerrainReceiver.h>
 
@@ -40,7 +40,7 @@ void customQuadrupedMpcNode(ros::NodeHandle& nodeHandle,
   solverModules.push_back(terrainVisualizer);
 
   // Swing planner
-  auto swingPlanningVisualizer = std::make_shared<SwingPlanningVisualizer>(
+  auto swingPlanningVisualizer = std::make_shared<CustomSwingPlanningVisualizer>(
       quadrupedInterface.getSwitchedModelModeScheduleManagerPtr()->getSwingTrajectoryPlanner(), nodeHandle);
   solverModules.push_back(swingPlanningVisualizer);
 

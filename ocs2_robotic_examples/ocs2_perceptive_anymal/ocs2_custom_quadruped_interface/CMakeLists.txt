@@ -64,7 +64,7 @@ add_library(${PROJECT_NAME}
   src/CustomQuadrupedPointfootInterface.cpp
   src/CustomQuadrupedTfPublisher.cpp
   src/CustomQuadrupedVisualizer.cpp
-  src/SwingPlanningVisualizer.cpp
+  src/CustomSwingPlanningVisualizer.cpp
   src/TerrainPlaneVisualizer.cpp
   src/TerrainReceiver.cpp
 )
