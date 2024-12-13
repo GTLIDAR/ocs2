@@ -1,8 +1,0 @@
-<launch>
-
-  <include file="$(find ocs2_go2_mpc)/launch/mpc.launch">
-   <arg name="robot_name"           value="unitree"/>
-   <arg name="config_name"          value="go2"/>
-  </include>
-
-</launch>

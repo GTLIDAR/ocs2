@@ -80,18 +80,18 @@ target_link_libraries(target_command_node
   )
 target_compile_options(target_command_node PRIVATE ${OCS2_CXX_FLAGS})
 
-add_executable(go2_gait_command_node
+add_executable(gait_command_node
   src/Go2GaitNode.cpp
 )
-add_dependencies(go2_gait_command_node
+add_dependencies(gait_command_node
   ${${PROJECT_NAME}_EXPORTED_TARGETS}
   ${catkin_EXPORTED_TARGETS}
 )
-target_link_libraries(go2_gait_command_node
+target_link_libraries(gait_command_node
   ${PROJECT_NAME}
   ${catkin_LIBRARIES}
 )
-target_compile_options(go2_gait_command_node PRIVATE ${OCS2_CXX_FLAGS})
+target_compile_options(gait_command_node PRIVATE ${OCS2_CXX_FLAGS})
 
 add_executable(motion_command_node
   src/Go2MotionCommandNode.cpp
@@ -132,7 +132,7 @@ install(TARGETS ${PROJECT_NAME}
   LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
   )
-install(TARGETS target_command_node go2_gait_command_node motion_command_node
+install(TARGETS target_command_node gait_command_node motion_command_node
   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 install(DIRECTORY config

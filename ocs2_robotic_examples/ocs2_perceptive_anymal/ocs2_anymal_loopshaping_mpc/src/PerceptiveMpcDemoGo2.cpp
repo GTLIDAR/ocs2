@@ -47,7 +47,7 @@ int main(int argc, char* argv[])
   ros::init(argc, argv, "anymal_perceptive_mpc_demo");
   ros::NodeHandle nodeHandle;
 
-  ros::param::get("ocs2_anymal_description", urdfString);
+  ros::param::get("ocs2_go2_description", urdfString);
   nodeHandle.getParam("/config_name", configName);
 
   std::cout << "urdfString: " << urdfString << std::endl;

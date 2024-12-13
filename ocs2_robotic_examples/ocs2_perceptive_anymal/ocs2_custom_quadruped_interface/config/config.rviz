@@ -425,7 +425,7 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
       Name: "ANYmal "
-      Robot Description: /ocs2_anymal_description
+      Robot Description: /ocs2_go2_description
       TF Prefix: ""
       Update Interval: 0
       Value: true
@@ -434,7 +434,7 @@ Visualization Manager:
       Displays:
         - Class: rviz/Marker
           Enabled: true
-          Marker Topic: /ocs2_anymal/desiredBaseTrajectory
+          Marker Topic: /ocs2_go2/desiredBaseTrajectory
           Name: Base Position Trajectory
           Namespaces:
             "": true
@@ -442,7 +442,7 @@ Visualization Manager:
           Value: true
         - Class: rviz/MarkerArray
           Enabled: false
-          Marker Topic: /ocs2_anymal/desiredVelTrajectory
+          Marker Topic: /ocs2_go2/desiredVelTrajectory
           Name: Base Velocity Trajectory
           Namespaces:
             {}
@@ -450,7 +450,7 @@ Visualization Manager:
           Value: false
         - Class: rviz/MarkerArray
           Enabled: false
-          Marker Topic: /ocs2_anymal/desiredAngVelTrajectory
+          Marker Topic: /ocs2_go2/desiredAngVelTrajectory
           Name: Base Angular Velocity Trajectory
           Namespaces:
             {}
@@ -470,14 +470,14 @@ Visualization Manager:
           Shaft Length: 0.23000000417232513
           Shaft Radius: 0.009999999776482582
           Shape: Axes
-          Topic: ocs2_anymal/desiredPoseTrajectory
+          Topic: ocs2_go2/desiredPoseTrajectory
           Unreliable: false
           Value: true
         - Class: rviz/Group
           Displays:
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /ocs2_anymal/desiredFeetTrajectory/LF
+              Marker Topic: /ocs2_go2/desiredFeetTrajectory/LF
               Name: LF
               Namespaces:
                 {}
@@ -485,7 +485,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /ocs2_anymal/desiredFeetTrajectory/RF
+              Marker Topic: /ocs2_go2/desiredFeetTrajectory/RF
               Name: RF
               Namespaces:
                 {}
@@ -493,7 +493,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /ocs2_anymal/desiredFeetTrajectory/LH
+              Marker Topic: /ocs2_go2/desiredFeetTrajectory/LH
               Name: LH
               Namespaces:
                 {}
@@ -501,7 +501,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /ocs2_anymal/desiredFeetTrajectory/RH
+              Marker Topic: /ocs2_go2/desiredFeetTrajectory/RH
               Name: RH
               Namespaces:
                 {}
@@ -521,12 +521,12 @@ Visualization Manager:
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_anymal/swing_planner/nominalFootholds_LF
+              Topic: /ocs2_go2/swing_planner/nominalFootholds_LF
               Unreliable: false
               Value: true
             - Class: rviz/MarkerArray
               Enabled: false
-              Marker Topic: /ocs2_anymal/swing_planner/trajectory_LF
+              Marker Topic: /ocs2_go2/swing_planner/trajectory_LF
               Name: ref trajectory LF
               Namespaces:
                 {}
@@ -538,7 +538,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/MarkerArray
               Enabled: false
-              Marker Topic: /ocs2_anymal/desiredFeetVelTrajectory/LF
+              Marker Topic: /ocs2_go2/desiredFeetVelTrajectory/LF
               Name: LF
               Namespaces:
                 {}
@@ -546,7 +546,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/MarkerArray
               Enabled: false
-              Marker Topic: /ocs2_anymal/desiredFeetVelTrajectory/RF
+              Marker Topic: /ocs2_go2/desiredFeetVelTrajectory/RF
               Name: RF
               Namespaces:
                 {}
@@ -554,7 +554,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/MarkerArray
               Enabled: false
-              Marker Topic: /ocs2_anymal/desiredFeetVelTrajectory/LH
+              Marker Topic: /ocs2_go2/desiredFeetVelTrajectory/LH
               Name: LH
               Namespaces:
                 {}
@@ -562,7 +562,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/MarkerArray
               Enabled: false
-              Marker Topic: /ocs2_anymal/desiredFeetVelTrajectory/RH
+              Marker Topic: /ocs2_go2/desiredFeetVelTrajectory/RH
               Name: RH
               Namespaces:
                 {}
@@ -586,7 +586,7 @@ Visualization Manager:
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_anymal/desiredFeetPoseTrajectory/LF
+              Topic: /ocs2_go2/desiredFeetPoseTrajectory/LF
               Unreliable: false
               Value: true
             - Alpha: 1
@@ -603,7 +603,7 @@ Visualization Manager:
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_anymal/desiredFeetPoseTrajectory/LH
+              Topic: /ocs2_go2/desiredFeetPoseTrajectory/LH
               Unreliable: false
               Value: true
             - Alpha: 1
@@ -620,7 +620,7 @@ Visualization Manager:
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_anymal/desiredFeetPoseTrajectory/RF
+              Topic: /ocs2_go2/desiredFeetPoseTrajectory/RF
               Unreliable: false
               Value: true
             - Alpha: 1
@@ -637,7 +637,7 @@ Visualization Manager:
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_anymal/desiredFeetPoseTrajectory/RH
+              Topic: /ocs2_go2/desiredFeetPoseTrajectory/RH
               Unreliable: false
               Value: true
           Enabled: false
@@ -660,12 +660,12 @@ Visualization Manager:
           Shaft Length: 0.23000000417232513
           Shaft Radius: 0.009999999776482582
           Shape: Axes
-          Topic: ocs2_anymal/optimizedPoseTrajectory
+          Topic: ocs2_go2/optimizedPoseTrajectory
           Unreliable: false
           Value: false
         - Class: rviz/MarkerArray
           Enabled: true
-          Marker Topic: /ocs2_anymal/optimizedStateTrajectory
+          Marker Topic: /ocs2_go2/optimizedStateTrajectory
           Name: State Trajectory
           Namespaces:
             Base Trajectory: true
@@ -689,7 +689,7 @@ Visualization Manager:
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_anymal/optimizedFeetPoseTrajectory/LF
+              Topic: /ocs2_go2/optimizedFeetPoseTrajectory/LF
               Unreliable: false
               Value: true
             - Alpha: 1
@@ -706,7 +706,7 @@ Visualization Manager:
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_anymal/optimizedFeetPoseTrajectory/LH
+              Topic: /ocs2_go2/optimizedFeetPoseTrajectory/LH
               Unreliable: false
               Value: true
             - Alpha: 1
@@ -723,7 +723,7 @@ Visualization Manager:
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_anymal/optimizedFeetPoseTrajectory/RF
+              Topic: /ocs2_go2/optimizedFeetPoseTrajectory/RF
               Unreliable: false
               Value: true
             - Alpha: 1
@@ -740,7 +740,7 @@ Visualization Manager:
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_anymal/optimizedFeetPoseTrajectory/RH
+              Topic: /ocs2_go2/optimizedFeetPoseTrajectory/RH
               Unreliable: false
               Value: true
           Enabled: false
@@ -763,12 +763,12 @@ Visualization Manager:
           Shaft Length: 0.23000000417232513
           Shaft Radius: 0.009999999776482582
           Shape: Axes
-          Topic: ocs2_anymal/currentPose
+          Topic: ocs2_go2/currentPose
           Unreliable: false
           Value: true
         - Class: rviz/MarkerArray
           Enabled: true
-          Marker Topic: /ocs2_anymal/currentState
+          Marker Topic: /ocs2_go2/currentState
           Name: State
           Namespaces:
             Center of Pressure: true
@@ -791,12 +791,12 @@ Visualization Manager:
           Shaft Length: 0.23000000417232513
           Shaft Radius: 0.009999999776482582
           Shape: Axes
-          Topic: /ocs2_anymal/currentFeetPoses
+          Topic: /ocs2_go2/currentFeetPoses
           Unreliable: false
           Value: false
         - Class: rviz/Marker
           Enabled: false
-          Marker Topic: /ocs2_anymal/localTerrain
+          Marker Topic: /ocs2_go2/localTerrain
           Name: LocalTerrain
           Namespaces:
             {}
@@ -804,7 +804,7 @@ Visualization Manager:
           Value: false
         - Class: rviz/MarkerArray
           Enabled: false
-          Marker Topic: /ocs2_anymal/currentCollisionSpheres
+          Marker Topic: /ocs2_go2/currentCollisionSpheres
           Name: Collisions
           Namespaces:
             {}
