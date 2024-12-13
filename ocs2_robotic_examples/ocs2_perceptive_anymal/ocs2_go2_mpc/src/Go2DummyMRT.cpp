@@ -13,15 +13,6 @@
 
 int main(int argc, char* argv[]) 
 {
-  std::vector<std::string> programArgs{};
-  ros::removeROSArgs(argc, argv, programArgs);
-  if (programArgs.size() < 3) 
-  {
-    throw std::runtime_error("No robot name and config folder specified. Aborting.");
-  }
-  const std::string descriptionName(programArgs[1]);
-  const std::string configName(programArgs[2]);
-
   // Initialize ros node
   ros::init(argc, argv, "go2_mrt");
   ros::NodeHandle nodeHandle;
@@ -33,9 +24,8 @@ int main(int argc, char* argv[])
   nodeHandle.getParam("/envFile", envFile);
   nodeHandle.getParam("/sqpFile", sqpFile);
   
-  std::string urdfString = anymal::getUrdfString(urdfFile);
+  std::string urdfString = go2::getUrdfString(urdfFile);
 
-  // auto anymalInterface = anymal::getAnymalInterface(urdfString, anymal::getConfigFolder(configName));
   auto go2Interface = go2::getGo2Interface(urdfString, taskFile, frameFile, envFile);
   ocs2::mpc::Settings mpcSettings = ocs2::mpc::loadSettings(taskFile); // new
 

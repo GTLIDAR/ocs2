@@ -24,7 +24,8 @@ void customQuadrupedDummyNode(ros::NodeHandle& nodeHandle,
 
   // MRT
   ocs2::MRT_ROS_Interface mrt(robotName);
-  if (rolloutPtr != nullptr) {
+  if (rolloutPtr != nullptr) 
+  {
     mrt.initRollout(rolloutPtr);
   }
   mrt.launchNodes(nodeHandle);

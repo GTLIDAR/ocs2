@@ -424,7 +424,7 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-      Name: "ANYmal "
+      Name: "Go2 "
       Robot Description: /ocs2_go2_description
       TF Prefix: ""
       Update Interval: 0

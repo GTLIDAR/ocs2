@@ -6,12 +6,10 @@
 
 #include <ocs2_custom_quadruped_interface/CustomQuadrupedInterface.h>
 
-#include <ocs2_anymal_models/AnymalModels.h>
-#include <ocs2_anymal_models/FrameDeclaration.h>
+#include <ocs2_go2_models/Go2Models.h>
+#include <ocs2_go2_models/FrameDeclaration.h>
 
 namespace go2 {
-
-using namespace anymal;
 
 std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf, 
                                                                             const std::string& taskFolder,

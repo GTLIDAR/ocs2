@@ -19,7 +19,7 @@ PoseCommandToCostDesiredRos::PoseCommandToCostDesiredRos(::ros::NodeHandle& node
   ocs2::loadData::loadEigenMatrix(configFile, "defaultJointState", defaultJointState);
 
   // Setup ROS communication
-  terrainSubscriber_ = nodeHandle.subscribe("/ocs2_anymal/localTerrain", 1, &PoseCommandToCostDesiredRos::terrainCallback, this);
+  terrainSubscriber_ = nodeHandle.subscribe("/ocs2_go2/localTerrain", 1, &PoseCommandToCostDesiredRos::terrainCallback, this);
 }
 
 ocs2::TargetTrajectories PoseCommandToCostDesiredRos::commandLineToTargetTrajectories(const vector_t& commadLineTarget,

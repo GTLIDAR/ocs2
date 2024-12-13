@@ -23,7 +23,7 @@ MotionCommandDummy::MotionCommandDummy(ros::NodeHandle& nodeHandle, const std::s
 
   // Subsribers
   observationSubscriber_ = nodeHandle.subscribe(robotName + "_mpc_observation", 1, &MotionCommandDummy::observationCallback, this);
-  terrainSubscriber_ = nodeHandle.subscribe("/ocs2_anymal/localTerrain", 1, &MotionCommandDummy::terrainCallback, this);
+  terrainSubscriber_ = nodeHandle.subscribe("/ocs2_go2/localTerrain", 1, &MotionCommandDummy::terrainCallback, this);
 }
 
 void MotionCommandDummy::observationCallback(const ocs2_msgs::mpc_observation::ConstPtr& msg) {

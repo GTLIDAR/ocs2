@@ -3,10 +3,9 @@ project(ocs2_go2_mpc)
 
 find_package(catkin REQUIRED COMPONENTS
   roslib
-  ocs2_anymal_models
+  ocs2_go2_models
   ocs2_quadruped_interface
   ocs2_custom_quadruped_interface
-  ocs2_anymal_mpc
   ocs2_quadruped_loopshaping_interface
 )
 
@@ -30,10 +29,9 @@ catkin_package(
   LIBRARIES
     ${PROJECT_NAME}
   CATKIN_DEPENDS
-    ocs2_anymal_models
+    ocs2_go2_models
     ocs2_quadruped_interface
     ocs2_custom_quadruped_interface
-    ocs2_anymal_mpc
     ocs2_quadruped_loopshaping_interface    
   DEPENDS
     Boost

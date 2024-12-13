@@ -41,13 +41,13 @@ std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const 
 
   if (settings.modelSettings_.analyticalInverseKinematics_) 
   {
-    invKin = getAnymalInverseKinematics(frameDeclaration, urdf);
+    invKin = getGo2InverseKinematics(frameDeclaration, urdf);
   }
   
-  auto kin = getAnymalKinematics(frameDeclaration, urdf);
-  auto kinAd = getAnymalKinematicsAd(frameDeclaration, urdf);
-  auto com = getAnymalComModel(frameDeclaration, urdf);
-  auto comAd = getAnymalComModelAd(frameDeclaration, urdf);
+  auto kin = getGo2Kinematics(frameDeclaration, urdf);
+  auto kinAd = getGo2KinematicsAd(frameDeclaration, urdf);
+  auto com = getGo2ComModel(frameDeclaration, urdf);
+  auto comAd = getGo2ComModelAd(frameDeclaration, urdf);
   auto jointNames = getJointNames(frameDeclaration);
   auto baseName = frameDeclaration.root;
 
