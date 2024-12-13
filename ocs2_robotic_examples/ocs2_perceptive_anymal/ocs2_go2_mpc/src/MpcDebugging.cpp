@@ -26,7 +26,7 @@
 // NEW //
 /////////
 #include <ocs2_go2_mpc/Go2Interface.h>
-#include <ocs2_custom_quadruped_interface/QuadrupedMpc.h>
+#include <ocs2_custom_quadruped_interface/CustomQuadrupedMpc.h>
 /////////
 // NEW //
 /////////

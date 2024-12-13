@@ -10,10 +10,10 @@
 
 namespace switched_model {
 
-void quadrupedDummyNode(ros::NodeHandle& nodeHandle, 
-                        const CustomQuadrupedInterface& quadrupedInterface, 
-                        const ocs2::RolloutBase* rolloutPtr,
-                        double mrtDesiredFrequency, 
-                        double mpcDesiredFrequency);
+void customQuadrupedDummyNode(ros::NodeHandle& nodeHandle, 
+                                const CustomQuadrupedInterface& quadrupedInterface, 
+                                const ocs2::RolloutBase* rolloutPtr,
+                                double mrtDesiredFrequency, 
+                                double mpcDesiredFrequency);
 
 } // namespace switched_model

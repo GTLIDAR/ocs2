@@ -65,10 +65,41 @@ target_compile_options(${PROJECT_NAME} PUBLIC ${OCS2_CXX_FLAGS})
 add_executable(${PROJECT_NAME}_debugging_demo
   src/MpcDebugging.cpp
   )
+add_dependencies(${PROJECT_NAME}_debugging_demo
+  ${PROJECT_NAME}
+  ${${PROJECT_NAME}_EXPORTED_TARGETS}
+  ${catkin_EXPORTED_TARGETS}
+)
 target_link_libraries(${PROJECT_NAME}_debugging_demo
   ${PROJECT_NAME}
   ${catkin_LIBRARIES}
   )
+
+add_executable(${PROJECT_NAME}_mpc_node
+  src/Go2MpcNode.cpp
+)
+add_dependencies(${PROJECT_NAME}_mpc_node
+  ${PROJECT_NAME}
+  ${${PROJECT_NAME}_EXPORTED_TARGETS}
+  ${catkin_EXPORTED_TARGETS}
+)
+target_link_libraries(${PROJECT_NAME}_mpc_node
+  ${PROJECT_NAME}
+  ${catkin_LIBRARIES}
+)
+
+add_executable(${PROJECT_NAME}_dummy_mrt_node
+  src/Go2DummyMRT.cpp
+)
+add_dependencies(${PROJECT_NAME}_dummy_mrt_node
+  ${PROJECT_NAME}
+  ${${PROJECT_NAME}_EXPORTED_TARGETS}
+  ${catkin_EXPORTED_TARGETS}
+)
+target_link_libraries(${PROJECT_NAME}_dummy_mrt_node
+  ${PROJECT_NAME}
+  ${catkin_LIBRARIES}
+)
   
 #########################
 ###   CLANG TOOLING   ###

@@ -9,7 +9,7 @@
 #include <ros/init.h>
 
 #include <ocs2_mpc/MPC_Settings.h>
-#include "ocs2_anymal_mpc/AnymalInterface.h"
+#include "ocs2_go2_mpc/Go2Interface.h"
 
 int main(int argc, char* argv[]) 
 {
@@ -26,15 +26,24 @@ int main(int argc, char* argv[])
   ros::init(argc, argv, "go2_mrt");
   ros::NodeHandle nodeHandle;
 
-  std::string urdfString;
-  nodeHandle.getParam(descriptionName, urdfString);
+  std::string taskFile, frameFile, urdfFile, envFile, sqpFile;
+  nodeHandle.getParam("/taskFile", taskFile);
+  nodeHandle.getParam("/urdfFile", urdfFile);
+  nodeHandle.getParam("/frameFile", frameFile);
+  nodeHandle.getParam("/envFile", envFile);
+  nodeHandle.getParam("/sqpFile", sqpFile);
+  
+  std::string urdfString = anymal::getUrdfString(urdfFile);
 
   // auto anymalInterface = anymal::getAnymalInterface(urdfString, anymal::getConfigFolder(configName));
   auto go2Interface = go2::getGo2Interface(urdfString, taskFile, frameFile, envFile);
-  const auto mpcSettings = ocs2::mpc::loadSettings(anymal::getTaskFilePath(configName));
+  ocs2::mpc::Settings mpcSettings = ocs2::mpc::loadSettings(taskFile); // new
 
-  quadrupedDummyNode(nodeHandle, *go2Interface, &anymalInterface->getRollout(), mpcSettings.mrtDesiredFrequency_,
-                     mpcSettings.mpcDesiredFrequency_);
+  customQuadrupedDummyNode(nodeHandle, 
+                            *go2Interface, 
+                            &go2Interface->getRollout(), 
+                            mpcSettings.mrtDesiredFrequency_,
+                            mpcSettings.mpcDesiredFrequency_);
 
   return 0;
 }
