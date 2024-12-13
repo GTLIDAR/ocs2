@@ -2,9 +2,9 @@
 // Created by rgrandia on 05.10.21.
 //
 
-#include "ocs2_anymal_commands/LoadMotions.h"
+#include "ocs2_go2_commands/LoadMotions.h"
 
-#include <ocs2_anymal_commands/TerrainAdaptation.h>
+#include <ocs2_go2_commands/TerrainAdaptation.h>
 #include <ocs2_robotic_tools/common/RotationTransforms.h>
 #include <ocs2_switched_model_interface/core/MotionPhaseDefinition.h>
 #include <ocs2_switched_model_interface/core/Rotations.h>

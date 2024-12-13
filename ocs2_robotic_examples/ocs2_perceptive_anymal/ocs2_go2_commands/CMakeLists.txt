@@ -68,7 +68,7 @@ target_compile_options(${PROJECT_NAME} PUBLIC ${OCS2_CXX_FLAGS})
 
 # Declare a C++ Executable
 add_executable(target_command_node
-  src/AnymalPoseCommandNode.cpp
+  src/Go2PoseCommandNode.cpp
   )
 add_dependencies(target_command_node
   ${${PROJECT_NAME}_EXPORTED_TARGETS}
@@ -94,7 +94,7 @@ target_link_libraries(go2_gait_command_node
 target_compile_options(go2_gait_command_node PRIVATE ${OCS2_CXX_FLAGS})
 
 add_executable(motion_command_node
-  src/AnymalMotionCommandNode.cpp
+  src/Go2MotionCommandNode.cpp
   )
 add_dependencies(motion_command_node
   ${${PROJECT_NAME}_EXPORTED_TARGETS}

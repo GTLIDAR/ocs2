@@ -2,11 +2,11 @@
 // Created by rgrandia on 04.05.20.
 //
 
-#include "ocs2_anymal_commands/PoseCommandToCostDesiredRos.h"
+#include "ocs2_go2_commands/PoseCommandToCostDesiredRos.h"
 
 #include <ocs2_core/misc/LoadData.h>
 
-#include "ocs2_anymal_commands/TerrainAdaptation.h"
+#include "ocs2_go2_commands/TerrainAdaptation.h"
 
 namespace switched_model {
 

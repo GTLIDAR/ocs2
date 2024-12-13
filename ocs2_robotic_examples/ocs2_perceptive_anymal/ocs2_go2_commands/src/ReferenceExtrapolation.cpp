@@ -2,9 +2,9 @@
 // Created by rgrandia on 02.03.20.
 //
 
-#include "ocs2_anymal_commands/ReferenceExtrapolation.h"
+#include "ocs2_go2_commands/ReferenceExtrapolation.h"
 
-#include <ocs2_anymal_commands/TerrainAdaptation.h>
+#include <ocs2_go2_commands/TerrainAdaptation.h>
 #include <ocs2_switched_model_interface/core/Rotations.h>
 #include <ocs2_switched_model_interface/terrain/PlaneFitting.h>
 #include <grid_map_filters_rsl/lookup.hpp>

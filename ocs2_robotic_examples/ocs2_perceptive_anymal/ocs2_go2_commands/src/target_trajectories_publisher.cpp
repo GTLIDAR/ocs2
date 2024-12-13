@@ -2,7 +2,7 @@
 // Created by qiayuan on 2022/7/24.
 //
 
-#include "ocs2_anymal_commands/target_trajectories_publisher.h"
+#include "ocs2_go2_commands/target_trajectories_publisher.h"
 
 #include <ocs2_core/Types.h>
 #include <ocs2_core/misc/LoadData.h>

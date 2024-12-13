@@ -2,7 +2,7 @@
 // Created by rgrandia on 18.03.20.
 //
 
-#include "ocs2_anymal_commands/ModeSequenceKeyboard.h"
+#include "ocs2_go2_commands/ModeSequenceKeyboard.h"
 
 #include <ocs2_core/misc/CommandLine.h>
 #include <ocs2_core/misc/LoadData.h>

@@ -7,7 +7,7 @@
 
 #include <ros/package.h>
 
-#include "ocs2_anymal_commands/ModeSequenceKeyboard.h"
+#include "ocs2_go2_commands/ModeSequenceKeyboard.h"
 
 int main(int argc, char* argv[]) 
 {

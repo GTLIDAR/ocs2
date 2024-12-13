@@ -1,12 +1,13 @@
 
 #include <ros/package.h>
 
-#include "ocs2_anymal_commands/MotionCommandController.h"
-#include "ocs2_anymal_commands/MotionCommandDummy.h"
+#include "ocs2_go2_commands/MotionCommandController.h"
+#include "ocs2_go2_commands/MotionCommandDummy.h"
 
-int main(int argc, char* argv[]) {
-  const std::string robotName = "anymal";
-  std::string motionFile = ros::package::getPath("ocs2_anymal_commands") + "/config/motions.info";
+int main(int argc, char* argv[]) 
+{
+  const std::string robotName = "legged_robot";
+  std::string motionFile = ros::package::getPath("ocs2_go2_commands") + "/config/motions.info";
   std::cerr << "Loading motion file: " << motionFile << std::endl;
 
   const std::string controllerName = [&] {
@@ -22,14 +23,17 @@ int main(int argc, char* argv[]) {
   ros::NodeHandle nodeHandle;
 
   std::unique_ptr<switched_model::MotionCommandInterface> motionCommandInterface;
-  if (controllerName == "dummy") {
+  if (controllerName == "dummy") 
+  {
     motionCommandInterface.reset(new switched_model::MotionCommandDummy(nodeHandle, motionFile, robotName));
-  } else {
+  } else 
+  {
     motionCommandInterface.reset(new switched_model::MotionCommandController(nodeHandle, motionFile, controllerName));
   }
 
   ros::Rate rate(10);
-  while (ros::ok() && ros::master::check()) {
+  while (ros::ok() && ros::master::check()) 
+  {
     motionCommandInterface->getKeyboardCommand();
     rate.sleep();
   }

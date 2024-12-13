@@ -4,10 +4,11 @@
 #include <ocs2_core/misc/LoadData.h>
 #include <ocs2_ros_interfaces/command/TargetTrajectoriesKeyboardPublisher.h>
 
-#include "ocs2_anymal_commands/PoseCommandToCostDesiredRos.h"
+#include "ocs2_go2_commands/PoseCommandToCostDesiredRos.h"
 
-int main(int argc, char* argv[]) {
-  const std::string robotName = "anymal";
+int main(int argc, char* argv[]) 
+{
+  const std::string robotName = "legged_robot";
 
   const std::string filename = [&] {
     std::vector<std::string> programArgs{};

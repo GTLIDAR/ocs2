@@ -2,7 +2,7 @@
 // Created by Timon Kaufmann in June 2021
 //
 
-#include "ocs2_anymal_commands/MotionCommandController.h"
+#include "ocs2_go2_commands/MotionCommandController.h"
 
 #include <ocs2_ros_interfaces/common/RosMsgConversions.h>
 #include <ocs2_switched_model_interface/ros_msg_conversions/RosMsgConversions.h>

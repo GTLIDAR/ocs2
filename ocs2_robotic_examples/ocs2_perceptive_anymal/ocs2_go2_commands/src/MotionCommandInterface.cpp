@@ -2,14 +2,14 @@
 // Created by Timon Kaufmann in June 2021
 //
 
-#include "ocs2_anymal_commands/MotionCommandInterface.h"
+#include "ocs2_go2_commands/MotionCommandInterface.h"
 
 #include <ros/package.h>
 
 #include <ocs2_core/misc/CommandLine.h>
 #include <ocs2_core/misc/LoadData.h>
 
-#include "ocs2_anymal_commands/LoadMotions.h"
+#include "ocs2_go2_commands/LoadMotions.h"
 
 namespace switched_model {
 
@@ -22,7 +22,7 @@ MotionCommandInterface::MotionCommandInterface(const std::string& configFile) {
   std::vector<std::string> motionList;
   ocs2::loadData::loadStdVector(configFile, "motionList", motionList, verbose);
 
-  const std::string motionFilesPath = ros::package::getPath("ocs2_anymal_commands") + "/config/motions/";
+  const std::string motionFilesPath = ros::package::getPath("ocs2_go2_commands") + "/config/motions/";
   for (const auto& motionName : motionList) {
     const auto csvData = readCsv(motionFilesPath + motionName + ".txt");
     motionData_.insert({motionName, readMotion(csvData, dt)});

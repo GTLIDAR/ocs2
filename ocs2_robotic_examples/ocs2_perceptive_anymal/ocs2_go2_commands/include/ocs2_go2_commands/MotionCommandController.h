@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include "ocs2_anymal_commands/MotionCommandInterface.h"
+#include "ocs2_go2_commands/MotionCommandInterface.h"
 
 #include <visualization_msgs/Marker.h>
 
