@@ -2,11 +2,11 @@
 // Created by rgrandia on 28.09.20.
 //
 
-#include "ocs2_custom_quadruped_interface/TerrainReceiver.h"
+#include "ocs2_custom_quadruped_interface/CustomTerrainReceiver.h"
 
 namespace switched_model {
 
-TerrainReceiverSynchronizedModule::TerrainReceiverSynchronizedModule(ocs2::Synchronized<TerrainModel>& terrainModel,
+CustomTerrainReceiverSynchronizedModule::CustomTerrainReceiverSynchronizedModule(ocs2::Synchronized<TerrainModel>& terrainModel,
                                                                      ros::NodeHandle& nodeHandle)
     : terrainModelPtr_(&terrainModel), 
       segmentedPlanesRos_(new switched_model::SegmentedPlanesTerrainModelRos(nodeHandle)) 
@@ -14,10 +14,10 @@ TerrainReceiverSynchronizedModule::TerrainReceiverSynchronizedModule(ocs2::Synch
 
 }
 
-void TerrainReceiverSynchronizedModule::preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
+void CustomTerrainReceiverSynchronizedModule::preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
                                                      const ocs2::ReferenceManagerInterface& referenceManager)
 {
-  // std::cout << "      [TerrainReceiverSynchronizedModule::preSolverRun]" << std::endl;
+  // std::cout << "      [CustomTerrainReceiverSynchronizedModule::preSolverRun]" << std::endl;
   auto newTerrain = segmentedPlanesRos_->getTerrainModel();
   if (newTerrain) 
   {

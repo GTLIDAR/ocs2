@@ -11,8 +11,8 @@
 #include <ocs2_switched_model_interface/terrain/TerrainPlane.h>
 
 #include <ocs2_custom_quadruped_interface/CustomSwingPlanningVisualizer.h>
-#include <ocs2_custom_quadruped_interface/TerrainPlaneVisualizer.h>
-#include <ocs2_custom_quadruped_interface/TerrainReceiver.h>
+#include <ocs2_custom_quadruped_interface/CustomTerrainPlaneVisualizer.h>
+#include <ocs2_custom_quadruped_interface/CustomTerrainReceiver.h>
 
 namespace switched_model {
 
@@ -30,12 +30,12 @@ void customQuadrupedMpcNode(ros::NodeHandle& nodeHandle,
   solverModules.push_back(gaitReceiver);
 
   // Terrain Receiver
-  auto terrainReceiver = std::make_shared<TerrainReceiverSynchronizedModule>(
+  auto terrainReceiver = std::make_shared<CustomTerrainReceiverSynchronizedModule>(
       quadrupedInterface.getSwitchedModelModeScheduleManagerPtr()->getTerrainModel(), nodeHandle);
   solverModules.push_back(terrainReceiver);
 
   // Terrain plane visualization
-  auto terrainVisualizer = std::make_shared<TerrainPlaneVisualizerSynchronizedModule>(
+  auto terrainVisualizer = std::make_shared<CustomTerrainPlaneVisualizerSynchronizedModule>(
       quadrupedInterface.getSwitchedModelModeScheduleManagerPtr()->getSwingTrajectoryPlanner(), nodeHandle);
   solverModules.push_back(terrainVisualizer);
 

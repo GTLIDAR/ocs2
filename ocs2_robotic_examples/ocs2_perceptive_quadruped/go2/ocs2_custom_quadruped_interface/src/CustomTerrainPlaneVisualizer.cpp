@@ -2,7 +2,7 @@
 // Created by rgrandia on 30.04.20.
 //
 
-#include "ocs2_custom_quadruped_interface/TerrainPlaneVisualizer.h"
+#include "ocs2_custom_quadruped_interface/CustomTerrainPlaneVisualizer.h"
 
 #include <ocs2_ros_interfaces/visualization/VisualizationHelpers.h>
 
@@ -10,11 +10,11 @@
 
 namespace switched_model {
 
-TerrainPlaneVisualizer::TerrainPlaneVisualizer(ros::NodeHandle& nodeHandle) {
+CustomTerrainPlaneVisualizer::CustomTerrainPlaneVisualizer(ros::NodeHandle& nodeHandle) {
   terrainPublisher_ = nodeHandle.advertise<visualization_msgs::Marker>("/ocs2_go2/localTerrain", 1, true);
 }
 
-void TerrainPlaneVisualizer::update(scalar_t time, const TerrainPlane& terrainPlane) {
+void CustomTerrainPlaneVisualizer::update(scalar_t time, const TerrainPlane& terrainPlane) {
   // Headers
   Eigen::Quaterniond terrainOrientation(terrainPlane.orientationWorldToTerrain.transpose());
   auto planeMsg =
@@ -26,11 +26,11 @@ void TerrainPlaneVisualizer::update(scalar_t time, const TerrainPlane& terrainPl
   terrainPublisher_.publish(planeMsg);
 }
 
-TerrainPlaneVisualizerSynchronizedModule::TerrainPlaneVisualizerSynchronizedModule(const SwingTrajectoryPlanner& swingTrajectoryPlanner,
+CustomTerrainPlaneVisualizerSynchronizedModule::CustomTerrainPlaneVisualizerSynchronizedModule(const SwingTrajectoryPlanner& swingTrajectoryPlanner,
                                                                                    ros::NodeHandle& nodeHandle)
     : swingTrajectoryPlanner_(&swingTrajectoryPlanner), planeVisualizer_(nodeHandle) {}
 
-void TerrainPlaneVisualizerSynchronizedModule::postSolverRun(const ocs2::PrimalSolution& primalSolution) {
+void CustomTerrainPlaneVisualizerSynchronizedModule::postSolverRun(const ocs2::PrimalSolution& primalSolution) {
   std::vector<vector3_t> regressionPoints;
   for (size_t leg = 0; leg < NUM_CONTACT_POINTS; ++leg) {
     const auto& footholds = swingTrajectoryPlanner_->getNominalFootholds(leg);

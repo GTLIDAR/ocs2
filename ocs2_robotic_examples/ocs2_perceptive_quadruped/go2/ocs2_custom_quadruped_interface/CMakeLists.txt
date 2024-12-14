@@ -65,8 +65,8 @@ add_library(${PROJECT_NAME}
   src/CustomQuadrupedTfPublisher.cpp
   src/CustomQuadrupedVisualizer.cpp
   src/CustomSwingPlanningVisualizer.cpp
-  src/TerrainPlaneVisualizer.cpp
-  src/TerrainReceiver.cpp
+  src/CustomTerrainPlaneVisualizer.cpp
+  src/CustomTerrainReceiver.cpp
 )
 add_dependencies(${PROJECT_NAME}
   ${${PROJECT_NAME}_EXPORTED_TARGETS}

@@ -16,10 +16,10 @@
 
 namespace switched_model {
 
-class TerrainReceiverSynchronizedModule : public ocs2::SolverSynchronizedModule {
+class CustomTerrainReceiverSynchronizedModule : public ocs2::SolverSynchronizedModule {
  public:
-  TerrainReceiverSynchronizedModule(ocs2::Synchronized<TerrainModel>& terrainModel, ros::NodeHandle& nodeHandle);
-  ~TerrainReceiverSynchronizedModule() override = default;
+  CustomTerrainReceiverSynchronizedModule(ocs2::Synchronized<TerrainModel>& terrainModel, ros::NodeHandle& nodeHandle);
+  ~CustomTerrainReceiverSynchronizedModule() override = default;
 
   void preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
                     const ocs2::ReferenceManagerInterface& referenceManager) override;

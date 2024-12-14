@@ -17,7 +17,7 @@
 
 namespace switched_model {
 
-class TerrainPlaneVisualizer {
+class CustomTerrainPlaneVisualizer {
  public:
   /** Visualization settings (publicly available) */
   std::string frameId_ = "world";  // Frame name all messages are published in
@@ -26,7 +26,7 @@ class TerrainPlaneVisualizer {
   double planeThickness_ = 0.005;
   double planeAlpha_ = 0.5;
 
-  explicit TerrainPlaneVisualizer(ros::NodeHandle& nodeHandle);
+  explicit CustomTerrainPlaneVisualizer(ros::NodeHandle& nodeHandle);
 
   void update(scalar_t time, const TerrainPlane& terrainPlane);
 
@@ -34,9 +34,9 @@ class TerrainPlaneVisualizer {
   ros::Publisher terrainPublisher_;
 };
 
-class TerrainPlaneVisualizerSynchronizedModule : public ocs2::SolverSynchronizedModule {
+class CustomTerrainPlaneVisualizerSynchronizedModule : public ocs2::SolverSynchronizedModule {
  public:
-  TerrainPlaneVisualizerSynchronizedModule(const SwingTrajectoryPlanner& swingTrajectoryPlanner, ros::NodeHandle& nodeHandle);
+  CustomTerrainPlaneVisualizerSynchronizedModule(const SwingTrajectoryPlanner& swingTrajectoryPlanner, ros::NodeHandle& nodeHandle);
 
   void preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
                     const ocs2::ReferenceManagerInterface& referenceManager) override{};
@@ -45,7 +45,7 @@ class TerrainPlaneVisualizerSynchronizedModule : public ocs2::SolverSynchronized
 
  private:
   const SwingTrajectoryPlanner* swingTrajectoryPlanner_;
-  TerrainPlaneVisualizer planeVisualizer_;
+  CustomTerrainPlaneVisualizer planeVisualizer_;
 };
 
 }  // namespace switched_model
