@@ -1,5 +1,5 @@
 /*
- * AnymalModeSequenceCommand.cpp
+ * Go2ModeSequenceCommand.cpp
  *
  *  Created on: Oct 11, 2018
  *      Author: farbod
@@ -11,7 +11,7 @@
 
 int main(int argc, char* argv[]) 
 {
-  const std::string robotName = "legged_robot";
+  const std::string robotName = "go2";
   ros::init(argc, argv, robotName + "_mpc_mode_sequence");
   ros::NodeHandle nodeHandle;
 

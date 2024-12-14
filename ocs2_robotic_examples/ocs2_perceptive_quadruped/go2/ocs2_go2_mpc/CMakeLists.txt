@@ -5,7 +5,6 @@ find_package(catkin REQUIRED COMPONENTS
   roslib
   ocs2_go2_models
   ocs2_custom_quadruped_interface
-  ocs2_quadruped_loopshaping_interface
 )
 
 ## Eigen3
@@ -29,8 +28,7 @@ catkin_package(
     ${PROJECT_NAME}
   CATKIN_DEPENDS
     ocs2_go2_models
-    ocs2_custom_quadruped_interface
-    ocs2_quadruped_loopshaping_interface    
+    ocs2_custom_quadruped_interface    
   DEPENDS
     Boost
 )

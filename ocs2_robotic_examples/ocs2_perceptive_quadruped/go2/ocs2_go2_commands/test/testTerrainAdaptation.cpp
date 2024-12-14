@@ -4,7 +4,7 @@
 
 #include <gtest/gtest.h>
 
-#include "ocs2_anymal_commands/TerrainAdaptation.h"
+#include "ocs2_go2_commands/TerrainAdaptation.h"
 
 using namespace switched_model;
 

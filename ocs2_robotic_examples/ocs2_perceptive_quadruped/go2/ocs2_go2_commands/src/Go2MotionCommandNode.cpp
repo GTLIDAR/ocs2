@@ -6,7 +6,7 @@
 
 int main(int argc, char* argv[]) 
 {
-  const std::string robotName = "legged_robot";
+  const std::string robotName = "go2";
   std::string motionFile = ros::package::getPath("ocs2_go2_commands") + "/config/motions.info";
   std::cerr << "Loading motion file: " << motionFile << std::endl;
 

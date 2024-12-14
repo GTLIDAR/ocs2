@@ -8,7 +8,7 @@
 
 int main(int argc, char* argv[]) 
 {
-  const std::string robotName = "legged_robot";
+  const std::string robotName = "go2";
 
   const std::string filename = [&] {
     std::vector<std::string> programArgs{};

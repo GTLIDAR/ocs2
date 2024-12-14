@@ -20,7 +20,7 @@ void customQuadrupedDummyNode(ros::NodeHandle& nodeHandle,
                               double mrtDesiredFrequency, 
                               double mpcDesiredFrequency) 
 {
-  const std::string robotName = "legged_robot";
+  const std::string robotName = "go2";
 
   // MRT
   ocs2::MRT_ROS_Interface mrt(robotName);

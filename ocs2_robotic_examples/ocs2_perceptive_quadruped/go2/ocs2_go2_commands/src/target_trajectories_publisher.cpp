@@ -131,7 +131,7 @@ TargetTrajectories cmdVelToTargetTrajectories(const geometry_msgs::Twist& cmd_ve
 
 int main(int argc, char* argv[])
 {
-  const std::string robot_name = "legged_robot";
+  const std::string robot_name = "go2";
 
   // Initialize ros node
   ::ros::init(argc, argv, robot_name + "_target");

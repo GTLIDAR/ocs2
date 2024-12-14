@@ -4,7 +4,7 @@
 
 #include <gtest/gtest.h>
 
-#include <ocs2_anymal_commands/ReferenceExtrapolation.h>
+#include <ocs2_go2_commands/ReferenceExtrapolation.h>
 
 #include <ocs2_switched_model_interface/core/Rotations.h>
 

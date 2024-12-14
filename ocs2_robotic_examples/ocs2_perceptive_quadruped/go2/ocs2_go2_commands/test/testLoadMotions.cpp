@@ -6,7 +6,7 @@
 
 #include <experimental/filesystem>
 
-#include "ocs2_anymal_commands/LoadMotions.h"
+#include "ocs2_go2_commands/LoadMotions.h"
 
 using namespace switched_model;
 

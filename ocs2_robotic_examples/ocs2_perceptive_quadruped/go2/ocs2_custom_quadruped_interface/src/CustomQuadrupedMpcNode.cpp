@@ -20,7 +20,7 @@ void customQuadrupedMpcNode(ros::NodeHandle& nodeHandle,
                             const CustomQuadrupedInterface& quadrupedInterface, 
                             std::unique_ptr<ocs2::MPC_BASE> mpcPtr) 
 {
-  const std::string robotName = "legged_robot";
+  const std::string robotName = "go2";
 
   auto solverModules = quadrupedInterface.getSynchronizedModules();
 
