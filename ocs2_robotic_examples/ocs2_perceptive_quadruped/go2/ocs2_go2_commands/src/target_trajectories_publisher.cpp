@@ -157,7 +157,16 @@ int main(int argc, char* argv[])
                                                   robot_name, 
                                                   &cmdVelToTargetTrajectories);
 
-  ros::spin();
+  ros::Rate rate(1.0);
+  while (ros::ok())
+  {
+    target_pose_command.send_target_trajectories();
+
+    ros::spinOnce();
+    rate.sleep();
+  }
+
+  // ros::spin();
   // Successful exit
   return 0;
 }

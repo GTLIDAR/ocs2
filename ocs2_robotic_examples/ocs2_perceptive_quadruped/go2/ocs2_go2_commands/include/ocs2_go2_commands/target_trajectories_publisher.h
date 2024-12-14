@@ -45,8 +45,8 @@ public:
     {
       // std::cout << "[cmd_vel_callback]" << std::endl;
       
-      if (latest_observation_.time == 0.0)
-        return;
+      // if (latest_observation_.time == 0.0)
+      //   return;
 
       // std::cout << "Twist: " << std::endl;
       // std::cout << "    linear: " << std::endl;
@@ -65,11 +65,23 @@ public:
       // cmd_vel[2] = msg->linear.z;
       // cmd_vel[3] = msg->angular.z;
 
-      const auto trajectories = cmd_vel_to_target_trajectories_(*msg, latest_observation_);
-      target_trajectories_publisher_->publishTargetTrajectories(trajectories);
+      latest_cmd_vel_ = *msg;
+      new_cmd_vel = true;
     };
 
     cmd_vel_sub_ = nh.subscribe<geometry_msgs::Twist>("/cmd_vel", 1, cmd_vel_callback);
+  }
+
+  void send_target_trajectories()
+  {
+    if (latest_observation_.time == 0.0 || !new_cmd_vel)
+      return;
+
+    // latest_cmd_vel_.linear.x = -0.05;
+
+    const auto trajectories = cmd_vel_to_target_trajectories_(latest_cmd_vel_, latest_observation_);
+    target_trajectories_publisher_->publishTargetTrajectories(trajectories);
+    new_cmd_vel = false;
   }
 
 private:
@@ -81,8 +93,12 @@ private:
   tf2_ros::Buffer buffer_;
   tf2_ros::TransformListener tf2_;
 
+  geometry_msgs::Twist latest_cmd_vel_;
+
   mutable std::mutex latest_observation_mutex_;
   SystemObservation latest_observation_;
+
+  bool new_cmd_vel;
 };
 
 }  // namespace quaruped
