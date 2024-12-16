@@ -12,7 +12,8 @@
 namespace switched_model {
 
 ModeSequenceKeyboard::ModeSequenceKeyboard(ros::NodeHandle nodeHandle, const std::string& gaitFile, const std::string& robotName,
-                                           bool verbose) {
+                                           bool verbose) 
+{
   ROS_INFO_STREAM(robotName + "_mpc_mode_schedule node is setting up ...");
   ocs2::loadData::loadStdVector(gaitFile, "list", gaitList_, verbose);
 
@@ -26,7 +27,8 @@ ModeSequenceKeyboard::ModeSequenceKeyboard(ros::NodeHandle nodeHandle, const std
   ROS_INFO_STREAM(robotName + "_mpc_mode_schedule command node is ready.");
 }
 
-void ModeSequenceKeyboard::getKeyboardCommand() {
+void ModeSequenceKeyboard::getKeyboardCommand() 
+{
   const std::string commadMsg = "Enter the desired gait, for the list of available gait enter \"list\"";
   std::cout << commadMsg << ": ";
 
@@ -51,7 +53,8 @@ void ModeSequenceKeyboard::getKeyboardCommand() {
   }
 }
 
-void ModeSequenceKeyboard::printGaitList(const std::vector<std::string>& gaitList) const {
+void ModeSequenceKeyboard::printGaitList(const std::vector<std::string>& gaitList) const 
+{
   std::cout << "List of available gaits:\n";
   size_t itr = 0;
   for (const auto& s : gaitList) {
@@ -60,7 +63,8 @@ void ModeSequenceKeyboard::printGaitList(const std::vector<std::string>& gaitLis
   std::cout << std::endl;
 }
 
-void ModeSequenceKeyboard::publishModeSequenceTemplate(const ModeSequenceTemplate& modeSchedule) {
+void ModeSequenceKeyboard::publishModeSequenceTemplate(const ModeSequenceTemplate& modeSchedule) 
+{
   modeSequenceTemplatePublisher_.publish(createModeSequenceTemplateMsg(modeSchedule));
 }
 
