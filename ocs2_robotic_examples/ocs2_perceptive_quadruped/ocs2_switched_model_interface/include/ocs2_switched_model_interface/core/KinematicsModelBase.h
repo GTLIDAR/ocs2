@@ -45,9 +45,15 @@ class KinematicsModelBase {
   virtual vector3_s_t<SCALAR_T> positionBaseToFootInBaseFrame(size_t footIndex,
                                                               const joint_coordinate_s_t<SCALAR_T>& jointPositions) const = 0;
 
+  virtual vector3_s_t<SCALAR_T> positionBaseToCalfInBaseFrame(size_t footIndex,
+                                                              const joint_coordinate_s_t<SCALAR_T>& jointPositions) const = 0;
+
   feet_array_t<vector3_s_t<SCALAR_T>> positionBaseToFeetInBaseFrame(const joint_coordinate_s_t<SCALAR_T>& jointPositions) const;
 
   vector3_s_t<SCALAR_T> footPositionInOriginFrame(size_t footIndex, const base_coordinate_s_t<SCALAR_T>& basePoseInOriginFrame,
+                                                  const joint_coordinate_s_t<SCALAR_T>& jointPositions) const;
+
+  vector3_s_t<SCALAR_T> calfPositionInOriginFrame(size_t footIndex, const base_coordinate_s_t<SCALAR_T>& basePoseInOriginFrame,
                                                   const joint_coordinate_s_t<SCALAR_T>& jointPositions) const;
 
   feet_array_t<vector3_s_t<SCALAR_T>> feetPositionsInOriginFrame(const base_coordinate_s_t<SCALAR_T>& basePose,

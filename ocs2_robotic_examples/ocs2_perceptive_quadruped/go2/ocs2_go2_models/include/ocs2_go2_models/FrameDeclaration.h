@@ -18,6 +18,7 @@ struct CollisionDeclaration {
 struct LimbFrames {
   std::string root;
   std::string tip;
+  std::string calf;
   std::vector<std::string> joints;
 };
 

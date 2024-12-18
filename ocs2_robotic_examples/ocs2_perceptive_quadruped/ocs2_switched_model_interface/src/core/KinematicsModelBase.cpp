@@ -69,6 +69,17 @@ vector3_s_t<SCALAR_T> KinematicsModelBase<SCALAR_T>::footPositionInOriginFrame(s
 }
 
 template <typename SCALAR_T>
+vector3_s_t<SCALAR_T> KinematicsModelBase<SCALAR_T>::calfPositionInOriginFrame(size_t footIndex,
+                                                                               const base_coordinate_s_t<SCALAR_T>& basePose,
+                                                                               const joint_coordinate_s_t<SCALAR_T>& jointPositions) const {
+  const vector3_s_t<SCALAR_T> o_basePosition = getPositionInOrigin(basePose);
+
+  const vector3_s_t<SCALAR_T> b_baseToFoot = positionBaseToCalfInBaseFrame(footIndex, jointPositions);
+  const vector3_s_t<SCALAR_T> o_baseToFoot = rotateVectorBaseToOrigin<SCALAR_T>(b_baseToFoot, getOrientation(basePose));
+  return o_baseToFoot + o_basePosition;
+}
+
+template <typename SCALAR_T>
 matrix3_s_t<SCALAR_T> KinematicsModelBase<SCALAR_T>::footOrientationInOriginFrame(
     size_t footIndex, const base_coordinate_s_t<SCALAR_T>& basePose, const joint_coordinate_s_t<SCALAR_T>& jointPositions) const {
   const matrix3_s_t<SCALAR_T> o_R_b = rotationMatrixBaseToOrigin<SCALAR_T>(getOrientation(basePose));

@@ -26,6 +26,8 @@ class QuadrupedPinocchioMapping {
 
   size_t getHipFrameId(size_t ocs2FootIdx) const { return hipFrameIds_[ocs2FootIdx]; }
 
+  size_t getCalfFrameId(size_t ocs2FootIdx) const { return calfFrameIds_[ocs2FootIdx]; }
+
   const std::vector<size_t>& getCollisionLinkFrameIds() const { return collisionLinkFrameIds_; }
   const std::vector<CollisionDeclaration>& getCollisionDeclaration() const { return collisionDeclaration_; }
 
@@ -42,6 +44,7 @@ class QuadrupedPinocchioMapping {
   // Frame Ids
   switched_model::feet_array_t<size_t> hipFrameIds_;
   switched_model::feet_array_t<size_t> footFrameIds_;
+  switched_model::feet_array_t<size_t> calfFrameIds_;
 
   // Collisions
   std::vector<size_t> collisionLinkFrameIds_;
