@@ -331,7 +331,7 @@ CustomQuadrupedInterface::Settings loadCustomQuadrupedSettings(const std::string
   settings.terrainPlane_ = loadTerrainPlane(pathToConfigFile, true);
 
   // Qf
-  ocs2::loadData::loadEigenMatrix(pathToConfigFile, "Qfinal", settings.Qf_);
+  // ocs2::loadData::loadEigenMatrix(pathToConfigFile, "Qfinal", settings.Qf_);
 
   return settings;
 }
