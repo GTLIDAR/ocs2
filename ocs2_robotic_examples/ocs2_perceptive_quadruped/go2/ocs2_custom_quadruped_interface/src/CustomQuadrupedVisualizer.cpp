@@ -46,7 +46,7 @@ void CustomQuadrupedVisualizer::launchVisualizerNode(ros::NodeHandle& nodeHandle
   currentFeetPosesPublisher_ = nodeHandle.advertise<geometry_msgs::PoseArray>("/ocs2_go2/currentFeetPoses", 1);
   currentCollisionSpheresPublisher_ = nodeHandle.advertise<visualization_msgs::MarkerArray>("/ocs2_go2/currentCollisionSpheres", 1);
 
-  quadrupedTfPublisher_.launchNode(nodeHandle, "ocs2_go2_description", std::move(jointNames), std::move(baseName));
+  // quadrupedTfPublisher_.launchNode(nodeHandle, "robot_description", std::move(jointNames), std::move(baseName));
 }
 
 void CustomQuadrupedVisualizer::update(const ocs2::SystemObservation& observation, const ocs2::PrimalSolution& primalSolution,
@@ -84,7 +84,7 @@ void CustomQuadrupedVisualizer::publishObservation(ros::Time timeStamp, const oc
   }
 
   // Publish
-  quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
+  // quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
   publishCartesianMarkers(timeStamp, modeNumber2StanceLeg(observation.mode), feetPosition, feetForce);
   publishEndEffectorPoses(timeStamp, feetPosition, feetOrientations);
   publishCollisionSpheres(timeStamp, basePose, qJoints);
