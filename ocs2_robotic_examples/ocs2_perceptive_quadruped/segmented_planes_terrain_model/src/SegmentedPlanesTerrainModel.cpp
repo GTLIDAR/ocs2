@@ -99,21 +99,21 @@ void SegmentedPlanesTerrainModel::createSignedDistanceBetween(const Eigen::Vecto
   }
 }
 
-vector3_t SegmentedPlanesTerrainModel::getHighestObstacleAlongLine(const vector3_t& position1InWorld,
-                                                                   const vector3_t& position2InWorld) const {
-  const auto result = grid_map::lookup::maxValueBetweenLocations(
-      {position1InWorld.x(), position1InWorld.y()}, {position2InWorld.x(), position2InWorld.y()}, planarTerrain_.gridMap, *elevationData_);
-  if (result.isValid) {
-    return {result.position.x(), result.position.y(), result.value};
-  } else {
-    // return highest query point if the map didn't work.
-    if (position1InWorld.z() > position2InWorld.z()) {
-      return position1InWorld;
-    } else {
-      return position2InWorld;
-    }
-  }
-}
+// vector3_t SegmentedPlanesTerrainModel::getHighestObstacleAlongLine(const vector3_t& position1InWorld,
+//                                                                    const vector3_t& position2InWorld) const {
+//   const auto result = grid_map::lookup::maxValueBetweenLocations(
+//       {position1InWorld.x(), position1InWorld.y()}, {position2InWorld.x(), position2InWorld.y()}, planarTerrain_.gridMap, *elevationData_);
+//   if (result.isValid) {
+//     return {result.position.x(), result.position.y(), result.value};
+//   } else {
+//     // return highest query point if the map didn't work.
+//     if (position1InWorld.z() > position2InWorld.z()) {
+//       return position1InWorld;
+//     } else {
+//       return position2InWorld;
+//     }
+//   }
+// }
 
 std::vector<vector2_t> SegmentedPlanesTerrainModel::getHeightProfileAlongLine(const vector3_t& position1InWorld,
                                                                               const vector3_t& position2InWorld) const 

@@ -50,7 +50,7 @@ class TerrainModel {
   /** Returns the signed distance field for this terrain if one is available */
   virtual const SignedDistanceField* getSignedDistanceField() const { return nullptr; }
 
-  virtual vector3_t getHighestObstacleAlongLine(const vector3_t& position1InWorld, const vector3_t& position2InWorld) const = 0;
+  // virtual vector3_t getHighestObstacleAlongLine(const vector3_t& position1InWorld, const vector3_t& position2InWorld) const = 0;
 
   /**
    * Returns the height profiles between two points in world frame. Provided as a set of points {alpha, height}, where alpha in [0, 1] is
