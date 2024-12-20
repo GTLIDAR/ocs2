@@ -11,7 +11,6 @@ QuadrupedPinocchioMapping::QuadrupedPinocchioMapping(const FrameDeclaration& fra
   for (int i = 0; i < switched_model::NUM_CONTACT_POINTS; ++i) {
     hipFrameIds_[i] = getBodyId(frameDeclaration.legs[i].root, pinocchioInterface);
     footFrameIds_[i] = getBodyId(frameDeclaration.legs[i].tip, pinocchioInterface);
-    calfFrameIds_[i] = getBodyId(frameDeclaration.legs[i].calf, pinocchioInterface);
   }
   ocs2JointNames_ = getJointNames(frameDeclaration);
   extractPinocchioJointNames(pinocchioInterface);

@@ -21,7 +21,6 @@ LimbFrames limbFramesFromFile(const std::string& file, const std::string& field)
   LimbFrames frames;
   ocs2::loadData::loadCppDataType(file, field + ".root", frames.root);
   ocs2::loadData::loadCppDataType(file, field + ".tip", frames.tip);
-  ocs2::loadData::loadCppDataType(file, field + ".calf", frames.calf);
   ocs2::loadData::loadStdVector(file, field + ".joints", frames.joints, false);
   return frames;
 }

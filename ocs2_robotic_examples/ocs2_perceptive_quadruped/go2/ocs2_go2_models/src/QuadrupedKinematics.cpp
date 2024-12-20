@@ -41,14 +41,6 @@ switched_model::vector3_s_t<SCALAR_T> QuadrupedKinematics<SCALAR_T>::baseToLegRo
 }
 
 template <typename SCALAR_T>
-switched_model::vector3_s_t<SCALAR_T> QuadrupedKinematics<SCALAR_T>::positionBaseToCalfInBaseFrame(
-    size_t footIndex, const switched_model::joint_coordinate_s_t<SCALAR_T>& jointPositions) const {
-  pinocchio::FrameIndex frameId = pinocchioMapping_.getCalfFrameId(footIndex);
-  const auto pinocchioJointPositions = pinocchioMapping_.getPinocchioJointVector(jointPositions);
-  return relativeTranslationInBaseFrame(pinocchioJointPositions, frameId);
-}
-
-template <typename SCALAR_T>
 switched_model::vector3_s_t<SCALAR_T> QuadrupedKinematics<SCALAR_T>::positionBaseToFootInBaseFrame(
     size_t footIndex, const switched_model::joint_coordinate_s_t<SCALAR_T>& jointPositions) const {
   pinocchio::FrameIndex frameId = pinocchioMapping_.getFootFrameId(footIndex);
