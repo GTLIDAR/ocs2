@@ -69,7 +69,7 @@ class CustomQuadrupedInterface : public ocs2::RobotInterface
    */
   CustomQuadrupedInterface(const kinematic_model_t& kinematicModel, const ad_kinematic_model_t& adKinematicModel, const com_model_t& comModel,
                      const ad_com_model_t& adComModel, const InverseKinematicsModelBase* inverseKinematics, Settings settings,
-                     std::vector<std::string> jointNames, std::string baseName, const std::string& envFile); // 
+                     std::vector<std::string> jointNames, std::string baseName); // , const std::string& envFile 
 
   /** Destructor */
   ~CustomQuadrupedInterface() override = default;
@@ -151,8 +151,8 @@ class CustomQuadrupedInterface : public ocs2::RobotInterface
 
  private:
 
-  void populateTerrain(const std::string & envFile);
-  convex_plane_decomposition::PlanarTerrain planarTerrain_;
+  // void populateTerrain(const std::string & envFile);
+  // convex_plane_decomposition::PlanarTerrain planarTerrain_;
 
   Settings settings_;
   std::vector<std::string> jointNames_;

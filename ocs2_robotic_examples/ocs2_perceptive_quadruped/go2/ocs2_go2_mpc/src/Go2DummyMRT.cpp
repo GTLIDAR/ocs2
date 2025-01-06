@@ -17,16 +17,16 @@ int main(int argc, char* argv[])
   ros::init(argc, argv, "go2_mrt");
   ros::NodeHandle nodeHandle;
 
-  std::string taskFile, frameFile, urdfFile, envFile, sqpFile;
+  std::string taskFile, frameFile, urdfFile, sqpFile; // , envFile
   nodeHandle.getParam("/taskFile", taskFile);
   nodeHandle.getParam("/urdfFile", urdfFile);
   nodeHandle.getParam("/frameFile", frameFile);
-  nodeHandle.getParam("/envFile", envFile);
+  // nodeHandle.getParam("/envFile", envFile);
   nodeHandle.getParam("/sqpFile", sqpFile);
   
   std::string urdfString = go2::getUrdfString(urdfFile);
 
-  auto go2Interface = go2::getGo2Interface(urdfString, taskFile, frameFile, envFile);
+  auto go2Interface = go2::getGo2Interface(urdfString, taskFile, frameFile); // , envFile
   ocs2::mpc::Settings mpcSettings = ocs2::mpc::loadSettings(taskFile); // new
 
   customQuadrupedDummyNode(nodeHandle, 

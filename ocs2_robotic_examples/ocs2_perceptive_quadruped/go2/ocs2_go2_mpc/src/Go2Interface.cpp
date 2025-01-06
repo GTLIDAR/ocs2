@@ -11,31 +11,29 @@
 namespace go2 {
 
 std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf, 
-                                                                          const std::string& taskFolder,
-                                                                          const std::string& envFile) //  
+                                                                          const std::string& taskFolder) // const std::string& envFile  
 {
   std::cerr << "Loading task file from: " << taskFolder << std::endl;
 
   return getGo2Interface(urdf, switched_model::loadCustomQuadrupedSettings(taskFolder + "/task.info"),
-                            frameDeclarationFromFile(taskFolder + "/frame_declaration.info"), envFile); //
+                            frameDeclarationFromFile(taskFolder + "/frame_declaration.info")); // const std::string& envFile
 }
 
 
 std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf, 
                                                                           const std::string& taskFilePath,
-                                                                          const std::string& frameFilePath,
-                                                                          const std::string& envFile) //  
+                                                                          const std::string& frameFilePath) // const std::string& envFile
 {
   std::cerr << "Loading task file from: " << taskFilePath << std::endl;
   std::cerr << "Loading frame file from: " << frameFilePath << std::endl;
 
   return getGo2Interface(urdf, switched_model::loadCustomQuadrupedSettings(taskFilePath),
-                          frameDeclarationFromFile(frameFilePath), envFile); //            
+                          frameDeclarationFromFile(frameFilePath)); // , envFile            
 }
 
 std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf,
                                                                           switched_model::CustomQuadrupedInterface::Settings settings,
-                                                                          const FrameDeclaration& frameDeclaration, const std::string& envFile) //  
+                                                                          const FrameDeclaration& frameDeclaration) // , const std::string& envFile  
 {
   std::shared_ptr<switched_model::InverseKinematicsModelBase> invKin{nullptr};
 
@@ -52,7 +50,7 @@ std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const 
   auto baseName = frameDeclaration.root;
 
   return std::shared_ptr<switched_model::CustomQuadrupedInterface>(new switched_model::CustomQuadrupedPointfootInterface(
-      *kin, *kinAd, *com, *comAd, invKin.get(), std::move(settings), std::move(jointNames), std::move(baseName), envFile)); // 
+      *kin, *kinAd, *com, *comAd, invKin.get(), std::move(settings), std::move(jointNames), std::move(baseName))); // , envFile 
 }
 
 }  // namespace go2

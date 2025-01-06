@@ -66,18 +66,18 @@ int main(int argc, char* argv[])
   /////////
   // NEW //
   /////////
-  std::string taskFile, frameFile, urdfFile, envFile, sqpFile;
+  std::string taskFile, frameFile, urdfFile, sqpFile; // , envFile
   nh.getParam("/taskFile", taskFile);
   nh.getParam("/urdfFile", urdfFile);
   nh.getParam("/frameFile", frameFile);
-  nh.getParam("/envFile", envFile);
+  // nh.getParam("/envFile", envFile);
   nh.getParam("/sqpFile", sqpFile);
   
   std::string urdfString = go2::getUrdfString(urdfFile);
 
   // // NEW
   // auto legged_interface_ = go2::getGo2Interface(urdfString, taskFolder + configName);
-  auto legged_interface_ = go2::getGo2Interface(urdfString, taskFile, frameFile, envFile);
+  auto legged_interface_ = go2::getGo2Interface(urdfString, taskFile, frameFile); // , envFile
 
   // ====== Create MPC solver ========
 

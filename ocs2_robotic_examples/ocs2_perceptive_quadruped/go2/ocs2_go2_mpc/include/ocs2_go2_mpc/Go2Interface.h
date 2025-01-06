@@ -12,17 +12,14 @@
 namespace go2 {
 
 std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf, 
-                                                                            const std::string& taskFolder,
-                                                                            const std::string& envFile); // 
+                                                                            const std::string& taskFolder); // const std::string& envFile 
 
 std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf, 
                                                                             const std::string& taskFilePath,
-                                                                            const std::string& frameFilePath,
-                                                                            const std::string& envFile); // 
+                                                                            const std::string& frameFilePath); // const std::string& envFile 
 
 std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf,
                                                                             switched_model::CustomQuadrupedInterface::Settings settings,
-                                                                            const FrameDeclaration& frameDeclaration,
-                                                                            const std::string& envFile); // 
+                                                                            const FrameDeclaration& frameDeclaration); // const std::string& envFile 
 
 }  // namespace go2

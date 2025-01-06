@@ -14,9 +14,9 @@ CustomQuadrupedPointfootInterface::CustomQuadrupedPointfootInterface(const kinem
                                                          const ad_kinematic_model_t& adKinematicModel, const com_model_t& comModel,
                                                          const ad_com_model_t& adComModel,
                                                          const InverseKinematicsModelBase* inverseKinematics, Settings settings,
-                                                         std::vector<std::string> jointNames, std::string baseName, const std::string & envFile) // 
+                                                         std::vector<std::string> jointNames, std::string baseName) // , const std::string & envFile 
     : CustomQuadrupedInterface(kinematicModel, adKinematicModel, comModel, adComModel, inverseKinematics, std::move(settings),
-                                std::move(jointNames), std::move(baseName), envFile) //  
+                                std::move(jointNames), std::move(baseName)) // , envFile  
 {
   // nominal values
   const auto stanceFlags = switched_model::constantFeetArray(true);
