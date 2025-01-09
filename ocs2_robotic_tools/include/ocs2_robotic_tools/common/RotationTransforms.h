@@ -72,6 +72,21 @@ Eigen::Matrix<SCALAR_T, 3, 4> quaternionDistanceJacobian(const Eigen::Quaternion
 }
 
 /**
+ * Compute the quaternion corresponding to euler angles xyz
+ *
+ * @param [in] eulerAnglesXyz
+ * @return The corresponding quaternion
+ */
+template <typename SCALAR_T>
+Eigen::Quaternion<SCALAR_T> getQuaternionFromEulerAngles(const Eigen::Matrix<SCALAR_T, 3, 1>& eulerAnglesXyz) {
+  // clang-format off
+  return Eigen::AngleAxis<SCALAR_T>(eulerAnglesXyz(2), Eigen::Matrix<SCALAR_T, 3, 1>::UnitZ()) *
+         Eigen::AngleAxis<SCALAR_T>(eulerAnglesXyz(1), Eigen::Matrix<SCALAR_T, 3, 1>::UnitY()) *
+         Eigen::AngleAxis<SCALAR_T>(eulerAnglesXyz(0), Eigen::Matrix<SCALAR_T, 3, 1>::UnitX());
+  // clang-format on
+}
+
+/**
  * Compute the quaternion corresponding to euler angles zyx
  *
  * @param [in] eulerAnglesZyx
