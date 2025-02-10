@@ -17,7 +17,7 @@ CustomTerrainReceiverSynchronizedModule::CustomTerrainReceiverSynchronizedModule
 void CustomTerrainReceiverSynchronizedModule::preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
                                                      const ocs2::ReferenceManagerInterface& referenceManager)
 {
-  // std::cout << "      [CustomTerrainReceiverSynchronizedModule::preSolverRun]" << std::endl;
+  std::cout << "      [CustomTerrainReceiverSynchronizedModule::preSolverRun]" << std::endl;
   auto newTerrain = segmentedPlanesRos_->getTerrainModel();
   if (newTerrain) 
   {
