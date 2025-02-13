@@ -93,6 +93,13 @@ void SegmentedPlanesTerrainModelRos::callback(const convex_plane_decomposition_m
 
   // std::cout << "        terrainPtr_->planarTerrain().planarRegions.size(): " << terrainPtr_->planarTerrain().planarRegions.size() << std::endl;
 
+  // publish clear markers
+  visualization_msgs::MarkerArray clearMarkerArray;
+  visualization_msgs::Marker clearMarker;
+  clearMarker.action = visualization_msgs::Marker::DELETEALL;
+  clearMarkerArray.markers.emplace_back(clearMarker);
+  planarRegionsPublisher_.publish(clearMarkerArray);
+
   // Visualize regions
   const auto& planarRegions = terrainPtr->planarTerrain().planarRegions;
   visualization_msgs::MarkerArray markerArray;
