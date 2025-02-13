@@ -30,19 +30,19 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & marke
   ros::Time timeStamp = ros::Time::now();
 
   // needlessly complicated, I just want the same regions to keep the same color across time
-  std::string regionID = std::to_string(convexTerrain.plane.positionInWorld.x()) + "_" +
-                          std::to_string(convexTerrain.plane.positionInWorld.y()) +  "_" +
-                          std::to_string(convexTerrain.plane.positionInWorld.z());
+  // std::string regionID = std::to_string(convexTerrain.plane.positionInWorld.x()) + "_" +
+  //                         std::to_string(convexTerrain.plane.positionInWorld.y()) +  "_" +
+  //                         std::to_string(convexTerrain.plane.positionInWorld.z());
 
-  std::default_random_engine generator;
-  generator.seed(std::hash<std::string>{}(regionID));
-  std::uniform_real_distribution<double> distribution(0.0,1.0);
+  // std::default_random_engine generator;
+  // generator.seed(std::hash<std::string>{}(regionID));
+  // std::uniform_real_distribution<double> distribution(0.0,1.0);
 
   // Define new color for region to keep constant color for each region
   std_msgs::ColorRGBA regionColor;
   regionColor.r = 0.0;
-  regionColor.g = distribution(generator);
-  regionColor.b = distribution(generator);
+  regionColor.g = 0.0; // distribution(generator);
+  regionColor.b = 0.0; // distribution(generator);
   regionColor.a = 1.0;
 
   // Mark the surface normal
@@ -51,6 +51,7 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & marke
   // std::cout << "    surfaceNormal = " << surfaceNormal.transpose() << std::endl;
 
   auto normalMsg = ocs2::getArrowAtPointMsg(surfaceNormal, convexTerrain.plane.positionInWorld, color);
+  normalMsg.lifetime = ros::Duration(0.0);
   normalMsg.color = regionColor;
   normalMsg.header = ocs2::getHeaderMsg(frameId, timeStamp);
   normalMsg.id = markerArray.markers.size();
@@ -82,6 +83,7 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & marke
     lineMsg.header = ocs2::getHeaderMsg(frameId, timeStamp);
     lineMsg.id = markerArray.markers.size();
     lineMsg.color = regionColor;
+    lineMsg.lifetime = ros::Duration(0.0);
 
     markerArray.markers.emplace_back(lineMsg);
   }
