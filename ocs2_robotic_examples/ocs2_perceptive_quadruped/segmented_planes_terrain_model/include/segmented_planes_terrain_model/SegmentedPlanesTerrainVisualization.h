@@ -12,12 +12,12 @@
 
 namespace switched_model {
 
-visualization_msgs::MarkerArray getConvexTerrainMarkers(const ConvexTerrain& convexTerrain, ocs2::Color color, double linewidth,
+visualization_msgs::MarkerArray getConvexTerrainMarkers(const ConvexTerrain& convexTerrain, const std_msgs::ColorRGBA & color, double linewidth,
                                                         double normalLength);
 
 void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & markerArray, 
                                           const ConvexTerrain& convexTerrain, 
-                                          ocs2::Color color, 
+                                          const std_msgs::ColorRGBA & color, 
                                           double linewidth,
                                           double normalLength);
 

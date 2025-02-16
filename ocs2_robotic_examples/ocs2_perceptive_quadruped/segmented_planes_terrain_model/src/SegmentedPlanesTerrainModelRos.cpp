@@ -108,7 +108,8 @@ void SegmentedPlanesTerrainModelRos::callback(const convex_plane_decomposition_m
   for (const auto & region : planarRegions)
   {
     const auto& normalLength = 0.1;
-    const auto& color = ocs2::Color::black;
+    const std_msgs::ColorRGBA color = msg->planarRegions[counter].color;
+    // const auto& color = ocs2::Color::black;
     const auto& linewidth = 0.02;
 
     // std::cout << "region " << counter << std::endl;

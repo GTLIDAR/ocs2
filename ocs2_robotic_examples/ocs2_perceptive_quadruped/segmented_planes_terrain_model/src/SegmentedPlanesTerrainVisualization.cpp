@@ -10,7 +10,7 @@
 
 namespace switched_model {
 
-visualization_msgs::MarkerArray getConvexTerrainMarkers(const ConvexTerrain& convexTerrain, ocs2::Color color, double linewidth,
+visualization_msgs::MarkerArray getConvexTerrainMarkers(const ConvexTerrain& convexTerrain, const std_msgs::ColorRGBA & color, double linewidth,
                                                         double normalLength) {
   visualization_msgs::MarkerArray markerArray;
   markerArray.markers.reserve(2);
@@ -22,10 +22,12 @@ visualization_msgs::MarkerArray getConvexTerrainMarkers(const ConvexTerrain& con
 
 void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & markerArray, 
                                           const ConvexTerrain& convexTerrain, 
-                                          ocs2::Color color, 
+                                          const std_msgs::ColorRGBA & color, 
                                           double linewidth,
                                           double normalLength)
 {
+  ocs2::Color colorBlack = ocs2::Color::black;
+
   std::string frameId = "odom";
   ros::Time timeStamp = ros::Time::now();
 
@@ -40,9 +42,9 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & marke
 
   // Define new color for region to keep constant color for each region
   std_msgs::ColorRGBA regionColor;
-  regionColor.r = 0.0;
-  regionColor.g = 0.0; // distribution(generator);
-  regionColor.b = 0.0; // distribution(generator);
+  regionColor.r = color.r;
+  regionColor.g = color.g; // distribution(generator);
+  regionColor.b = color.b; // distribution(generator);
   regionColor.a = 1.0;
 
   // Mark the surface normal
@@ -50,7 +52,7 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & marke
 
   // std::cout << "    surfaceNormal = " << surfaceNormal.transpose() << std::endl;
 
-  auto normalMsg = ocs2::getArrowAtPointMsg(surfaceNormal, convexTerrain.plane.positionInWorld, color);
+  auto normalMsg = ocs2::getArrowAtPointMsg(surfaceNormal, convexTerrain.plane.positionInWorld, colorBlack);
   normalMsg.lifetime = ros::Duration(0.0);
   normalMsg.color = regionColor;
   normalMsg.header = ocs2::getHeaderMsg(frameId, timeStamp);
@@ -79,7 +81,7 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & marke
 
     // Headers
 
-    auto lineMsg = ocs2::getLineMsg(std::move(boundary), color, linewidth);
+    auto lineMsg = ocs2::getLineMsg(std::move(boundary), colorBlack, linewidth);
     lineMsg.header = ocs2::getHeaderMsg(frameId, timeStamp);
     lineMsg.id = markerArray.markers.size();
     lineMsg.color = regionColor;
