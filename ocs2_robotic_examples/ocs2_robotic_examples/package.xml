@@ -10,7 +10,7 @@
 
   <license>TODO</license>
 
-  <buildtool_depend>catkin</buildtool_depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
 
   <run_depend>ocs2_ballbot</run_depend>
   <run_depend>ocs2_ballbot_ros</run_depend>
@@ -22,12 +22,13 @@
   <run_depend>ocs2_quadrotor_ros</run_depend>
   <run_depend>ocs2_mobile_manipulator</run_depend>
   <run_depend>ocs2_mobile_manipulator_ros</run_depend>
+  <run_depend>ocs2_anymal</run_depend>
   <run_depend>ocs2_legged_robot</run_depend>
   <run_depend>ocs2_legged_robot_ros</run_depend>
   <run_depend>xacro</run_depend>
 
-  <export>
-    <metapackage />
+  <export>                               
+   <build_type>ament_cmake</build_type>
   </export>
 
 </package>
