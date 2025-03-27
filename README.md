@@ -12,7 +12,7 @@ The OCS2 library is written in C++17. It is tested under Ubuntu 22.04 with libra
 
 ### Dependencies
 * C++ compiler with C++17 support
-* ros2 iron
+* ros2 jazzy
 * Eigen (v3.4)
 * Boost C++ (v1.74)
 * For rigid multi-body dynamics library and self collision support clone Pinocchio and HPP-FCL into your workspace
@@ -35,4 +35,9 @@ git clone --branch main https://github.gatech.edu/GeorgiaTechLIDARGroup/plane_se
 * others
 ```
 sudo apt-get install ros-jazzy-grid-map-cv ros-jazzy-grid-map-msgs ros-jazzy-grid-map-ros ros-jazzy-grid-map-sdf libmpfr-dev libpcap-dev libglpk-dev
+```
+
+### Build
+```
+colcon build ocs2
 ```
