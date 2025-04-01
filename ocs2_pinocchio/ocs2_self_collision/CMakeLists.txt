@@ -2,9 +2,6 @@ cmake_minimum_required(VERSION 3.5)
 set(CMAKE_CXX_STANDARD 17)
 project(ocs2_self_collision)
 
-
-
-
 set(dependencies
   ocs2_core
   ocs2_robotic_tools
@@ -30,6 +27,12 @@ find_package(Boost REQUIRED COMPONENTS
 )
 find_package(Eigen3 3.3 REQUIRED NO_MODULE)
 
+# Add TinyXML package or manually find it
+find_package(TinyXML REQUIRED)  # This assumes TinyXML is installed via a package manager
+
+# If TinyXML is installed manually or located elsewhere, use:
+# include_directories(/path/to/tinyxml/include)   # Replace with actual path
+
 ###########
 ## Build ##
 ###########
@@ -49,6 +52,7 @@ include_directories(
   ${EIGEN3_INCLUDE_DIRS}
   ${pinocchio_INCLUDE_DIRS}
   ${hpp-fcl_INCLUDE_DIRS}
+  ${TinyXML_INCLUDE_DIRS}  # Add TinyXML include directory
 )
 
 # ocs2 pinocchio interface library
@@ -63,6 +67,9 @@ ament_target_dependencies(${PROJECT_NAME}
   ${dependencies}
 )
 target_compile_options(${PROJECT_NAME} PUBLIC ${FLAGS})
+
+# Link TinyXML to the target
+target_link_libraries(${PROJECT_NAME} PRIVATE TinyXML)  # Add this line if TinyXML needs linking
 
 ####################
 ## Clang tooling ###
@@ -97,3 +104,4 @@ ament_export_dependencies(${dependencies})
 ament_export_include_directories("include/${PROJECT_NAME}")
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
 ament_package()
+

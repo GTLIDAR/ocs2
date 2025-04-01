@@ -26,6 +26,7 @@ find_package(ocs2_ros_interfaces REQUIRED)
 find_package(ocs2_cartpole REQUIRED)
 find_package(ocs2_robotic_assets REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(ament_index_cpp REQUIRED)
 
 find_package(Boost REQUIRED COMPONENTS
   system
@@ -52,6 +53,7 @@ add_executable(cartpole_mpc
 )
 ament_target_dependencies(cartpole_mpc
   ${dependencies}
+  ament_index_cpp
 )
 
 # Dummy node
@@ -61,6 +63,7 @@ add_executable(cartpole_dummy_test
 )
 ament_target_dependencies(cartpole_dummy_test
   ${dependencies}
+  ament_index_cpp
 )
 
 #########################

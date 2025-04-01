@@ -14,6 +14,7 @@ set(dependencies
   ocs2_robotic_assets
   ocs2_quadrotor
   Boost
+  ament_index_cpp
 )
 
 find_package(ament_cmake REQUIRED)
@@ -24,6 +25,7 @@ find_package(ocs2_ros_interfaces REQUIRED)
 find_package(ocs2_quadrotor REQUIRED)
 find_package(ocs2_robotic_assets REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(ament_index_cpp REQUIRED)
 
 find_package(Boost REQUIRED COMPONENTS
   system

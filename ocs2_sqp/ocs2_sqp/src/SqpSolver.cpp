@@ -31,6 +31,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include <iomanip>
 #include <iostream>
+#include <fstream>
 #include <numeric>
 
 #include <boost/filesystem.hpp>

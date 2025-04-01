@@ -19,6 +19,7 @@ set(dependencies
   ocs2_ballbot
   ocs2_robotic_assets
   Boost
+  ament_index_cpp
 )
 
 find_package(ament_cmake REQUIRED)
@@ -36,6 +37,7 @@ find_package(ocs2_msgs REQUIRED)
 find_package(visualization_msgs REQUIRED)
 find_package(ocs2_ballbot REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(ament_index_cpp REQUIRED)
 
 find_package(kdl_parser REQUIRED)
 find_package(robot_state_publisher REQUIRED)
@@ -64,6 +66,7 @@ include_directories(
 add_library(${PROJECT_NAME} src/BallbotDummyVisualization.cpp)
 ament_target_dependencies(${PROJECT_NAME}
   ${dependencies}
+  
 )
 target_compile_options(${PROJECT_NAME} PUBLIC ${OCS2_CXX_FLAGS})
 
