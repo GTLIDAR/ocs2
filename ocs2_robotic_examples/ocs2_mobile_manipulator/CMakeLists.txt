@@ -25,6 +25,7 @@ find_package(ocs2_mpc REQUIRED)
 find_package(ocs2_robotic_tools REQUIRED)
 find_package(ocs2_robotic_assets REQUIRED)
 find_package(ocs2_self_collision REQUIRED)
+find_package(tinyxml2 REQUIRED)
 
 find_package(Boost REQUIRED COMPONENTS
   system
@@ -33,9 +34,12 @@ find_package(Boost REQUIRED COMPONENTS
   log
 )
 
+set (PINOCCHIO_DIR "~/ros2_ws/install/pinocchio/lib")
+set (HPP_FCL_DIR "~/ros2_ws/install/hpp-fcl/lib")
+
 find_package(PkgConfig REQUIRED)
-pkg_check_modules(pinocchio REQUIRED pinocchio)
-pkg_check_modules(hpp-fcl REQUIRED hpp-fcl)
+pkg_check_modules(pinocchio REQUIRED PATHS ${PINOCCHIO_DIR})
+pkg_check_modules(hpp-fcl REQUIRED PATHS ${HPP_FCL_DIR})
 
 find_package(Eigen3 3.3 REQUIRED NO_MODULE)
 
@@ -135,6 +139,7 @@ macro(add_ocs2_test APP_NAME APP_SRC)
   )
   target_link_libraries(${APP_NAME}
     ${PROJECT_NAME}
+    tinyxml2
   )
 endmacro()
 

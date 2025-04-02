@@ -36,6 +36,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <urdf_parser/urdf_parser.h>
 
 #include <ocs2_sphere_approximation/PinocchioSphereInterface.h>
+#include <tinyxml2.h>
 
 namespace ocs2 {
 
@@ -109,12 +110,11 @@ void PinocchioSphereInterface::buildGeomFromPinocchioInterface(const PinocchioIn
         "does not contain a urdf model!");
   }
 
-  // TODO: Replace with pinocchio function that uses the ModelInterface directly
-  // As of 19-04-21 there is no buildGeom that takes a ModelInterface, so we deconstruct the modelInterface into a std::stringstream first
-  const std::unique_ptr<const TiXmlDocument> urdfAsXml(urdf::exportURDF(*pinocchioInterface.getUrdfModelPtr()));
-  TiXmlPrinter printer;
-  urdfAsXml->Accept(&printer);
-  const std::stringstream urdfAsStringStream(printer.Str());
+  // Update to use TinyXML2
+  const std::unique_ptr<const tinyxml2::XMLDocument> urdfAsXml(urdf::exportURDF(*pinocchioInterface.getUrdfModelPtr()));
+  tinyxml2::XMLPrinter printer;
+  urdfAsXml->Print(&printer);
+  const std::stringstream urdfAsStringStream(printer.CStr());
 
   pinocchio::urdf::buildGeom(pinocchioInterface.getModel(), urdfAsStringStream, pinocchio::COLLISION, geomModel);
 }

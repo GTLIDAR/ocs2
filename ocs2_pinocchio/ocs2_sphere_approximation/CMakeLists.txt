@@ -32,6 +32,7 @@ find_package(Boost REQUIRED COMPONENTS
   log
 )
 find_package(Eigen3 3.3 REQUIRED NO_MODULE)
+find_package(tinyxml2 REQUIRED)
 
 ###########
 ## Build ##
@@ -107,6 +108,7 @@ ament_add_gtest(PinocchioSphereKinematicsTest
 ament_target_dependencies(PinocchioSphereKinematicsTest ${dependencies})
 target_link_libraries(PinocchioSphereKinematicsTest
   ${PROJECT_NAME}
+  tinyxml2
 )
 target_compile_options(PinocchioSphereKinematicsTest PUBLIC ${FLAGS})
 

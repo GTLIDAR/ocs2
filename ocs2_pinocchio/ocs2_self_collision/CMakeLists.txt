@@ -28,10 +28,9 @@ find_package(Boost REQUIRED COMPONENTS
 find_package(Eigen3 3.3 REQUIRED NO_MODULE)
 
 # Add TinyXML package or manually find it
-find_package(TinyXML REQUIRED)  # This assumes TinyXML is installed via a package manager
-
-# If TinyXML is installed manually or located elsewhere, use:
-# include_directories(/path/to/tinyxml/include)   # Replace with actual path
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(TINYXML2 REQUIRED tinyxml2)
+include_directories(${TINYXML2_INCLUDE_DIRS})
 
 ###########
 ## Build ##
@@ -51,8 +50,7 @@ include_directories(
   include
   ${EIGEN3_INCLUDE_DIRS}
   ${pinocchio_INCLUDE_DIRS}
-  ${hpp-fcl_INCLUDE_DIRS}
-  ${TinyXML_INCLUDE_DIRS}  # Add TinyXML include directory
+  ${hpp-fcl_INCLUDE_DIRS}tinyxml2
 )
 
 # ocs2 pinocchio interface library
@@ -68,9 +66,6 @@ ament_target_dependencies(${PROJECT_NAME}
 )
 target_compile_options(${PROJECT_NAME} PUBLIC ${FLAGS})
 
-# Link TinyXML to the target
-target_link_libraries(${PROJECT_NAME} PRIVATE TinyXML)  # Add this line if TinyXML needs linking
-
 ####################
 ## Clang tooling ###
 ####################
@@ -84,6 +79,7 @@ if (cmake_clang_tools_FOUND)
     CT_HEADER_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/include
     CF_WERROR
   )
+  target_link_libraries(${PROJECT_NAME} ${TINYXML2_LIBRARIES})
 endif (cmake_clang_tools_FOUND)
 
 #############
