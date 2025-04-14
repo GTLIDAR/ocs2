@@ -35,9 +35,6 @@ find_package(Boost REQUIRED COMPONENTS
   log
 )
 
-# Add pinocchio configurations
-include(cmake/pinocchio_config.cmake)
-
 ###########
 ## Build ##
 ###########
