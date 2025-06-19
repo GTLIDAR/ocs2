@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <package format="2">
-  <name>ocs2_ros2</name>
+  <name>ocs2</name>
   <version>1.0.0</version>
   <description>Metapackage for OCS2</description>
 
@@ -25,8 +25,8 @@
   <exec_depend>ocs2_perceptive</exec_depend>
   <exec_depend>ocs2_robotic_examples</exec_depend>
   <exec_depend>ocs2_thirdparty</exec_depend>
-  <exec_depend>ocs2_raisim</exec_depend>
-  <exec_depend>ocs2_mpcnet</exec_depend>
+  <!-- <exec_depend>ocs2_raisim</exec_depend> -->
+  <!-- <exec_depend>ocs2_mpcnet</exec_depend> -->
   <exec_depend>hpipm_catkin</exec_depend>
 
   <export>                               
