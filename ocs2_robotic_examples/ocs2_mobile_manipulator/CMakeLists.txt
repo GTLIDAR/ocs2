@@ -2,15 +2,6 @@ cmake_minimum_required(VERSION 3.5)
 set(CMAKE_CXX_STANDARD 17)
 project(ocs2_mobile_manipulator)
 
-# Set the Pinocchio_DIR relative to the CMake source directory
-set(Pinocchio_DIR ${CMAKE_SOURCE_DIR}/../../../pinocchio/cmake)
-
-# Include Pinocchio headers using a relative path
-include_directories(
-  ${CMAKE_SOURCE_DIR}/../../../pinocchio/include
-)
-# Add pinocchio configurations
-include(cmake/pinocchio_config.cmake)
 set(dependencies
   ocs2_core
   ocs2_ddp
@@ -31,7 +22,7 @@ find_package(ocs2_mpc REQUIRED)
 find_package(ocs2_robotic_tools REQUIRED)
 find_package(ocs2_robotic_assets REQUIRED)
 find_package(ocs2_self_collision REQUIRED)
-find_package(tinyxml2 REQUIRED)
+# find_package(tinyxml2 REQUIRED)
 
 find_package(Boost REQUIRED COMPONENTS
   system
@@ -44,8 +35,6 @@ find_package(pinocchio REQUIRED)
 find_package(hpp-fcl REQUIRED)
 
 find_package(Eigen3 3.3 REQUIRED NO_MODULE)
-
-include(cmake/pinocchio_config.cmake)
 
 ###########
 ## Build ##

@@ -1,12 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
 project(ocs2_pinocchio_interface)
-# Set the Pinocchio_DIR relative to the CMake source directory
-set(Pinocchio_DIR ${CMAKE_SOURCE_DIR}/../../../pinocchio/cmake)
-
-# Include Pinocchio headers using a relative path
-include_directories(
-  ${CMAKE_SOURCE_DIR}/../../../pinocchio/include
-)
 
 set(dependencies
   ocs2_core
