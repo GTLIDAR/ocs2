@@ -15,12 +15,6 @@
 /////////
 // OLD //
 /////////
-// #include <ocs2_anymal_mpc/AnymalInterface.h>
-// #include <ocs2_quadruped_interface/QuadrupedMpc.h>
-
-/////////
-// OLD //
-/////////
 
 
 /////////
@@ -37,51 +31,39 @@ using MN = switched_model::ModeNumber;
 
 int main(int argc, char* argv[]) 
 {
-  ros::init(argc, argv, "mpc_debugging_demo");
+  // Initialize ros node
+  rclcpp::init(argc, argv);
+  rclcpp::Node::SharedPtr node = rclcpp::Node::make_shared("mpc_debugging_demo");
 
   ROS_INFO_STREAM("Starting the MPC debugging demo");
-
-  ros::NodeHandle nh;
-
-  /////////
-  // OLD //
-  /////////
-  // const std::string path(__FILE__);
-  // const std::string ocs2_anymal = path.substr(0, path.find_last_of("/")) + "/../../";
-  // const std::string taskFolder = ros::package::getPath("ocs2_go2_mpc") + "/config/";
-
-  // std::string urdfString = getUrdfString(anymal::AnymalModel::Go2);
-
-  // std::string configName = "go2";
-
-  // ros::param::get("ocs2_anymal_description", urdfString);
-  // nh.getParam("/config_name", configName);
-
-  // auto legged_interface_ = anymal::getAnymalInterface(urdfString, taskFolder + configName);
-
-  /////////
-  // OLD //
-  /////////
   
   /////////
   // NEW //
   /////////
-  std::string taskFile, frameFile, urdfFile, sqpFile; // , envFile
-  nh.getParam("/taskFile", taskFile);
-  nh.getParam("/urdfFile", urdfFile);
-  nh.getParam("/frameFile", frameFile);
-  // nh.getParam("/envFile", envFile);
-  nh.getParam("/sqpFile", sqpFile);
+
+  node->declare_parameter("taskFile", "N/A");
+  const std::string taskFile =
+      node->get_parameter("taskFile").as_string();
+
+  node->declare_parameter("urdfFile", "N/A");
+  const std::string urdfFile =
+      node->get_parameter("urdfFile").as_string();
+
+  node->declare_parameter("frameFile", "N/A");
+  const std::string frameFile =
+      node->get_parameter("frameFile").as_string();
+
+  node->declare_parameter("sqpFile", "N/A");
+  const std::string sqpFile =
+      node->get_parameter("sqpFile").as_string();    
   
   std::string urdfString = go2::getUrdfString(urdfFile);
 
   // // NEW
-  // auto legged_interface_ = go2::getGo2Interface(urdfString, taskFolder + configName);
   auto legged_interface_ = go2::getGo2Interface(urdfString, taskFile, frameFile); // , envFile
 
   // ====== Create MPC solver ========
 
-  // const auto mpcSettings = ocs2::mpc::loadSettings(taskFolder + configName + "/task.info"); // old
   ocs2::mpc::Settings mpcSettings = ocs2::mpc::loadSettings(taskFile); // new
 
   std::unique_ptr<ocs2::MPC_BASE> mpcPtr;
@@ -89,7 +71,6 @@ int main(int argc, char* argv[])
   {
     case switched_model::Algorithm::DDP: 
     {
-      // const auto ddpSettings = ocs2::ddp::loadSettings(taskFolder + configName + "/task.info"); // old
       const auto ddpSettings = ocs2::ddp::loadSettings(taskFile); // new
 
       mpcPtr = getDdpMpc(*legged_interface_, mpcSettings, ddpSettings);
@@ -97,7 +78,6 @@ int main(int argc, char* argv[])
     }
     case switched_model::Algorithm::SQP: 
     {
-      // const auto sqpSettings = ocs2::sqp::loadSettings(taskFolder + configName + "/multiple_shooting.info"); // old  
       ocs2::sqp::Settings sqpSettings = ocs2::sqp::loadSettings(sqpFile); // new
 
       mpcPtr = getSqpMpc(*legged_interface_, mpcSettings, sqpSettings);

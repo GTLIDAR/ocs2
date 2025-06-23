@@ -22,11 +22,11 @@
 #include <ocs2_switched_model_interface/logic/DynamicsParametersSynchronizedModule.h>
 #include <ocs2_switched_model_interface/logic/SwitchedModelModeScheduleManager.h>
 
-#include "segmented_planes_terrain_model/SegmentedPlanesTerrainModel.h"
-#include <convex_plane_decomposition/PlanarRegion.h>
-#include <grid_map_ros/GridMapRosConverter.hpp>
-#include <jsoncpp/json/json.h>
-#include <fstream>
+// #include "segmented_planes_terrain_model/SegmentedPlanesTerrainModel.h"
+// #include <convex_plane_decomposition/PlanarRegion.h>
+// #include <grid_map_ros/GridMapRosConverter.hpp>
+// #include <jsoncpp/json/json.h>
+// #include <fstream>
 
 namespace switched_model {
 

@@ -4,7 +4,8 @@
 
 #include "ocs2_go2_mpc/Go2Interface.h"
 
-#include <ros/package.h>
+// #include "rclcpp/rclcpp.hpp"
+// #include <ament_index_cpp/get_package_share_directory.hpp>
 
 #include <ocs2_custom_quadruped_interface/CustomQuadrupedPointfootInterface.h>
 

@@ -23,7 +23,7 @@
 #include <ocs2_switched_model_interface/initialization/ComKinoInitializer.h>
 #include <ocs2_switched_model_interface/logic/ModeSequenceTemplate.h>
 #include <ocs2_switched_model_interface/terrain/PlanarTerrainModel.h>
-#include <segmented_planes_terrain_model/SegmentedPlanesTerrainModel.h>
+// #include <segmented_planes_terrain_model/SegmentedPlanesTerrainModel.h>
 
 namespace switched_model {
 

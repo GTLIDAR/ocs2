@@ -15,7 +15,7 @@
 namespace switched_model {
 
 void customQuadrupedDummyNode(const rclcpp::Node::SharedPtr &node, const CustomQuadrupedInterface& quadrupedInterface, const ocs2::RolloutBase* rolloutPtr,
-                        double mrtDesiredFrequency, double mpcDesiredFrequency)
+                            double mrtDesiredFrequency, double mpcDesiredFrequency)
 {
   const std::string robotName = "go2";
 
