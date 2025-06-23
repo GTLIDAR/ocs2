@@ -63,6 +63,10 @@ class SqpSolver : public SolverBase {
 
   void reset() override;
 
+  void setInitialGuess(const PrimalSolution & primalSolution);
+
+  scalar_t getTotalTimeInMilliseconds() const;
+
   scalar_t getFinalTime() const override { return primalSolution_.timeTrajectory_.back(); };
 
   void getPrimalSolution(scalar_t finalTime, PrimalSolution* primalSolutionPtr) const override { *primalSolutionPtr = primalSolution_; }

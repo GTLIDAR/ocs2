@@ -1,0 +1,172 @@
+//
+// Created by qiayuan on 2022/7/24.
+//
+
+#include "ocs2_go2_commands/target_trajectories_publisher.h"
+
+#include <ocs2_core/Types.h>
+#include <ocs2_core/misc/LoadData.h>
+#include <ocs2_robotic_tools/common/RotationTransforms.h>
+#include <angles/angles.h>
+
+using namespace ocs2;
+using namespace quadruped;
+
+namespace
+{
+scalar_t TARGET_DISPLACEMENT_VELOCITY = 0.25;
+scalar_t TARGET_ROTATION_VELOCITY = 0.25;
+scalar_t COM_HEIGHT = 0.30;
+vector_t INITIAL_JOINT_STATE(12);
+scalar_t TIME_TO_TARGET = 1.0;
+}  // namespace
+
+scalar_t estimateTimeToTarget(const vector_t& desired_base_displacement)
+{
+  const scalar_t& dx = desired_base_displacement(0);
+  const scalar_t& dy = desired_base_displacement(1);
+  const scalar_t& dyaw = desired_base_displacement(3);
+  const scalar_t rotation_time = std::abs(dyaw) / TARGET_ROTATION_VELOCITY;
+  const scalar_t displacement = std::sqrt(dx * dx + dy * dy);
+  const scalar_t displacement_time = displacement / TARGET_DISPLACEMENT_VELOCITY;
+  return std::max(rotation_time, displacement_time);
+}
+
+TargetTrajectories targetPoseToTargetTrajectories(const vector_t& target_pose, const SystemObservation& observation,
+                                                  const scalar_t& target_reaching_time)
+{
+  // ROS_INFO_STREAM("[targetPoseToTargetTrajectories]");
+
+  // desired time trajectory
+  const scalar_array_t time_trajectory{ observation.time, target_reaching_time };
+
+  // desired state trajectory
+  vector_t current_pose = observation.state.head(6);
+
+  current_pose(0) = 0.0; // roll
+  current_pose(1) = 0.0; // pitch
+  /////////// leaving yaw //////////////
+  //////////// leaving x //////////////
+  //////////// leaving y //////////////
+  current_pose(5) = COM_HEIGHT;
+
+  // ROS_INFO_STREAM("   current_pose: " << current_pose.transpose());
+
+  vector_array_t state_trajectory(2, vector_t::Zero(observation.state.size()));
+  state_trajectory[0] << current_pose, vector_t::Zero(6), INITIAL_JOINT_STATE;
+  state_trajectory[1] << target_pose,  vector_t::Zero(6), INITIAL_JOINT_STATE;
+
+  // ROS_INFO_STREAM("   current state: ");
+  // ROS_INFO_STREAM("         torso pose: " << state_trajectory[0].head(6).transpose());
+  // ROS_INFO_STREAM("         torso momentum: " << state_trajectory[0].segment(6, 6).transpose());
+  // ROS_INFO_STREAM("         leg 0: " << state_trajectory[0].segment(12,3).transpose());
+  // ROS_INFO_STREAM("         leg 1: " << state_trajectory[0].segment(15,3).transpose());
+  // ROS_INFO_STREAM("         leg 2: " << state_trajectory[0].segment(18,3).transpose());
+  // ROS_INFO_STREAM("         leg 3: " << state_trajectory[0].segment(21,3).transpose());
+
+  // ROS_INFO_STREAM("   target state: ");
+  // ROS_INFO_STREAM("         torso pose: " << state_trajectory[1].head(6).transpose());
+  // ROS_INFO_STREAM("         torso momentum: " << state_trajectory[1].segment(6, 6).transpose());
+  // ROS_INFO_STREAM("         leg 0: " << state_trajectory[1].segment(12,3).transpose());
+  // ROS_INFO_STREAM("         leg 1: " << state_trajectory[1].segment(15,3).transpose());
+  // ROS_INFO_STREAM("         leg 2: " << state_trajectory[1].segment(18,3).transpose());
+  // ROS_INFO_STREAM("         leg 3: " << state_trajectory[1].segment(21,3).transpose());
+
+  // desired input trajectory (just right dimensions, they are not used)
+  const vector_array_t input_trajectory(2, vector_t::Zero(observation.input.size()));
+
+  return { time_trajectory, state_trajectory, input_trajectory };
+}
+
+TargetTrajectories cmdVelToTargetTrajectories(const geometry_msgs::Twist& cmd_vel, const SystemObservation& observation)
+{
+  // ROS_INFO_STREAM("[cmdVelToTargetTrajectories]");
+
+  // ROS_INFO_STREAM("cmd_vel: ");
+  // ROS_INFO_STREAM("    linear: ");
+  // ROS_INFO_STREAM("        x: " << cmd_vel.linear.x);
+  // ROS_INFO_STREAM("        y: " << cmd_vel.linear.y);
+  // ROS_INFO_STREAM("        z: " << cmd_vel.linear.z);
+  // ROS_INFO_STREAM("    angular: ");
+  // ROS_INFO_STREAM("        x: " << cmd_vel.angular.x);
+  // ROS_INFO_STREAM("        y: " << cmd_vel.angular.y);
+  // ROS_INFO_STREAM("        z: " << cmd_vel.angular.z);
+
+  vector_t current_pose = observation.state.head(6);
+
+  const Eigen::Matrix<scalar_t, 3, 1> torso_orientation = current_pose.head(3);
+  const Eigen::Matrix<scalar_t, 3, 1> torso_position = current_pose.tail(3);
+
+  // ROS_INFO_STREAM("      current_pose: ");
+  // ROS_INFO_STREAM("           orientation: " << torso_orientation.transpose());
+  // ROS_INFO_STREAM("           position:    " << torso_position.transpose());
+
+  Eigen::Matrix<scalar_t, 3, 1> cmd_vel_linear(cmd_vel.linear.x, cmd_vel.linear.y, cmd_vel.linear.z);
+
+  vector_t cmd_vel_linear_rot = getRotationMatrixFromXyzEulerAngles(torso_orientation) * cmd_vel_linear;
+
+  const scalar_t time_to_target = TIME_TO_TARGET;
+
+  const vector_t target_pose = [&]() 
+  {
+    vector_t target(6);
+    target(0) = 0;                                                        // roll
+    target(1) = 0;                                                        // pitch                
+    target(2) = current_pose(2) + cmd_vel.angular.z * time_to_target;     // yaw
+
+    target(3) = current_pose(3) + cmd_vel_linear_rot(0) * time_to_target; // x
+    target(4) = current_pose(4) + cmd_vel_linear_rot(1) * time_to_target; // y
+    target(5) = COM_HEIGHT;                                               // z
+    return target;
+  }();
+
+  // ROS_INFO_STREAM("      target_pose: ");
+  // ROS_INFO_STREAM("           orientation: " << target_pose.head(3).transpose());
+  // ROS_INFO_STREAM("           position:    " << target_pose.tail(3).transpose());
+
+  // target reaching duration
+  const scalar_t target_reaching_time = observation.time + time_to_target;
+  return targetPoseToTargetTrajectories(target_pose, observation, target_reaching_time);
+}
+
+int main(int argc, char* argv[])
+{
+  const std::string robot_name = "go2";
+
+  // Initialize ros node
+  ::ros::init(argc, argv, robot_name + "_target");
+  ::ros::NodeHandle node_handle;
+  // Get node parameters
+  std::string task_file; // reference_file, 
+  // node_handle.getParam("/referenceFile", reference_file);
+  node_handle.getParam("/taskFile", task_file);
+
+  // loadData::loadCppDataType(reference_file, "targetRotationVelocity", TARGET_ROTATION_VELOCITY);
+  // loadData::loadCppDataType(reference_file, "targetDisplacementVelocity", TARGET_DISPLACEMENT_VELOCITY);
+
+  vector_t initial_robot_state(24);
+  ocs2::loadData::loadEigenMatrix(task_file, "initialRobotState", initial_robot_state);
+
+  COM_HEIGHT = initial_robot_state(5);
+
+  INITIAL_JOINT_STATE = initial_robot_state.tail(12);
+
+  loadData::loadCppDataType(task_file, "mpc.timeHorizon", TIME_TO_TARGET);
+
+  TargetTrajectoriesPublisher target_pose_command(node_handle, 
+                                                  robot_name, 
+                                                  &cmdVelToTargetTrajectories);
+
+  ros::Rate rate(10.0);
+  while (ros::ok())
+  {
+    target_pose_command.send_target_trajectories();
+
+    ros::spinOnce();
+    rate.sleep();
+  }
+
+  // ros::spin();
+  // Successful exit
+  return 0;
+}

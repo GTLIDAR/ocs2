@@ -189,11 +189,16 @@ matrix_t CppAdInterface::getJacobian(const vector_t& x, const vector_t& p) const
 /******************************************************************************************************/
 /******************************************************************************************************/
 /******************************************************************************************************/
-ScalarFunctionQuadraticApproximation CppAdInterface::getGaussNewtonApproximation(const vector_t& x, const vector_t& p) const {
+ScalarFunctionQuadraticApproximation CppAdInterface::getGaussNewtonApproximation(const vector_t& x, const vector_t& p) const 
+{
+  // std::cout << "[CppAdInterface::getGaussNewtonApproximation] started" << std::endl;
+
   // Concatenate input
   vector_t xp(variableDim_ + parameterDim_);
   xp << x, p;
   CppAD::cg::ArrayView<scalar_t> xpArrayView(xp.data(), xp.size());
+
+  // std::cout << "[CppAdInterface::getGaussNewtonApproximation] 1" << std::endl;
 
   ScalarFunctionQuadraticApproximation gnApprox;
 
@@ -202,6 +207,8 @@ ScalarFunctionQuadraticApproximation CppAdInterface::getGaussNewtonApproximation
   model_->ForwardZero(xp, valueVector);
   gnApprox.f = 0.5 * valueVector.squaredNorm();
 
+  // std::cout << "[CppAdInterface::getGaussNewtonApproximation] 2" << std::endl;
+
   // Jacobian
   std::vector<scalar_t> sparseJacobian(nnzJacobian_);
   CppAD::cg::ArrayView<scalar_t> sparseJacobianArrayView(sparseJacobian);
@@ -209,11 +216,15 @@ ScalarFunctionQuadraticApproximation CppAdInterface::getGaussNewtonApproximation
   size_t const* cols;
   model_->SparseJacobian(xpArrayView, sparseJacobianArrayView, &rows, &cols);
 
+  // std::cout << "[CppAdInterface::getGaussNewtonApproximation] 3" << std::endl;
+
   // Sparse evaluation of J' * f
   gnApprox.dfdx.setZero(variableDim_);
   for (size_t i = 0; i < nnzJacobian_; i++) {
     gnApprox.dfdx(cols[i]) += sparseJacobian[i] * valueVector(rows[i]);
   }
+
+  // std::cout << "[CppAdInterface::getGaussNewtonApproximation] 4" << std::endl;
 
   /*
    * Sparse construction of the GN matrix, H = J' * J.
@@ -238,8 +249,13 @@ ScalarFunctionQuadraticApproximation CppAdInterface::getGaussNewtonApproximation
     }
   }
 
+  // std::cout << "[CppAdInterface::getGaussNewtonApproximation] 5" << std::endl;
+
   assert(gnApprox.dfdx.allFinite());
   assert(gnApprox.dfdxx.allFinite());
+
+  // std::cout << "[CppAdInterface::getGaussNewtonApproximation] finished" << std::endl;
+
   return gnApprox;
 }
 
@@ -289,11 +305,18 @@ matrix_t CppAdInterface::getHessian(const vector_t& w, const vector_t& x, const 
 /******************************************************************************************************/
 /******************************************************************************************************/
 void CppAdInterface::setFolderNames() {
+  std::cout << "folderName_: " << folderName_ << std::endl;
+  std::cout << "modelName_: " << modelName_ << std::endl;
+
   std::string homeDirectory = boost::filesystem::path(getenv("HOME")).string();     
 
+  std::cout << "homeDirectory: " << homeDirectory << std::endl;
+
   if (!folderName_.empty()) {
+    std::cout << "folder not empty!" << std::endl;
     libraryFolder_ = homeDirectory + folderName_ + "/" + modelName_ + "/cppad_generated";
   } else {
+    std::cout << "folder is empty!" << std::endl;
     libraryFolder_ = homeDirectory + "/" + modelName_ + "/cppad_generated";
   }
   tmpName_ = getUniqueTemporaryName();
