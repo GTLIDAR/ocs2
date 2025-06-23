@@ -14,11 +14,8 @@
 
 namespace switched_model {
 
-void customQuadrupedDummyNode(ros::NodeHandle& nodeHandle, 
-                              const CustomQuadrupedInterface& quadrupedInterface, 
-                              const ocs2::RolloutBase* rolloutPtr,
-                              double mrtDesiredFrequency, 
-                              double mpcDesiredFrequency) 
+void customQuadrupedDummyNode(const rclcpp::Node::SharedPtr &node, const CustomQuadrupedInterface& quadrupedInterface, const ocs2::RolloutBase* rolloutPtr,
+                        double mrtDesiredFrequency, double mpcDesiredFrequency)
 {
   const std::string robotName = "go2";
 
@@ -28,11 +25,11 @@ void customQuadrupedDummyNode(ros::NodeHandle& nodeHandle,
   {
     mrt.initRollout(rolloutPtr);
   }
-  mrt.launchNodes(nodeHandle);
+  mrt.launchNodes(node);
 
   // Visualization
   auto visualizer = std::make_shared<switched_model::CustomQuadrupedVisualizer>(
-      quadrupedInterface.getKinematicModel(), quadrupedInterface.getJointNames(), quadrupedInterface.getBaseName(), nodeHandle);
+      quadrupedInterface.getKinematicModel(), quadrupedInterface.getJointNames(), quadrupedInterface.getBaseName(), node);
 
   // Logging
   std::string logFileName = "/tmp/ocs2/QuadrupedDummyNodeLog.txt";

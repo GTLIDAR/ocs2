@@ -59,17 +59,17 @@ include_directories(
 
 # Declare a C++ library
 add_library(${PROJECT_NAME}
-  src/QuadrupedDummyNode.cpp
-  src/QuadrupedInterface.cpp
-  src/QuadrupedLogger.cpp
-  src/QuadrupedMpc.cpp
-  src/QuadrupedMpcNode.cpp
-  src/QuadrupedPointfootInterface.cpp
-  src/QuadrupedTfPublisher.cpp
-  src/QuadrupedVisualizer.cpp
-  src/SwingPlanningVisualizer.cpp
-  src/TerrainPlaneVisualizer.cpp
-  src/TerrainReceiver.cpp
+  src/CustomQuadrupedDummyNode.cpp
+  src/CustomQuadrupedInterface.cpp
+  src/CustomQuadrupedLogger.cpp
+  src/CustomQuadrupedMpc.cpp
+  src/CustomQuadrupedMpcNode.cpp
+  src/CustomQuadrupedPointfootInterface.cpp
+  src/CustomQuadrupedTfPublisher.cpp
+  src/CustomQuadrupedVisualizer.cpp
+  src/CustomSwingPlanningVisualizer.cpp
+  src/CustomTerrainPlaneVisualizer.cpp
+  src/CustomTerrainReceiver.cpp
 )
 ament_target_dependencies(${PROJECT_NAME}
   ${dependencies}

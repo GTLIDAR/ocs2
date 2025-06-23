@@ -10,6 +10,6 @@
 
 namespace switched_model {
 
-void quadrupedDummyNode(const rclcpp::Node::SharedPtr &node, const QuadrupedInterface& quadrupedInterface, const ocs2::RolloutBase* rolloutPtr,
+void quadrupedDummyNode(const rclcpp::Node::SharedPtr &node, const CustomQuadrupedInterface& quadrupedInterface, const ocs2::RolloutBase* rolloutPtr,
                         double mrtDesiredFrequency, double mpcDesiredFrequency);
 }

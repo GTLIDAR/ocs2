@@ -4,17 +4,17 @@
 
 #pragma once
 
-#include <ros/node_handle.h>
-#include <ros/publisher.h>
-
 #include <ocs2_core/thread_support/Synchronized.h>
 #include <ocs2_oc/synchronized_module/SolverSynchronizedModule.h>
-
 #include <ocs2_switched_model_interface/core/ComModelBase.h>
 #include <ocs2_switched_model_interface/core/KinematicsModelBase.h>
 #include <ocs2_switched_model_interface/foot_planner/SwingTrajectoryPlanner.h>
 #include <ocs2_switched_model_interface/terrain/TerrainModel.h>
 
+#include <visualization_msgs/msg/marker.hpp>
+
+#include "rclcpp/publisher.hpp"
+#include "rclcpp/rclcpp.hpp"
 namespace switched_model {
 
 class CustomTerrainPlaneVisualizer {
@@ -26,7 +26,7 @@ public:
   double planeThickness_ = 0.005;
   double planeAlpha_ = 0.5;
 
-  explicit TerrainPlaneVisualizer(const rclcpp::Node::SharedPtr& node);
+  explicit CustomTerrainPlaneVisualizer(const rclcpp::Node::SharedPtr& node);
 
   void update(scalar_t time, const TerrainPlane& terrainPlane);
 
@@ -38,7 +38,7 @@ public:
 
 class CustomTerrainPlaneVisualizerSynchronizedModule : public ocs2::SolverSynchronizedModule {
  public:
-  TerrainPlaneVisualizerSynchronizedModule(
+  CustomTerrainPlaneVisualizerSynchronizedModule(
       const SwingTrajectoryPlanner& swingTrajectoryPlanner,
       const rclcpp::Node::SharedPtr& node);
 
@@ -50,7 +50,7 @@ class CustomTerrainPlaneVisualizerSynchronizedModule : public ocs2::SolverSynchr
 
  private:
   const SwingTrajectoryPlanner* swingTrajectoryPlanner_;
-  TerrainPlaneVisualizer planeVisualizer_;
+  CustomTerrainPlaneVisualizer planeVisualizer_;
 };
 
 }  // namespace switched_model

@@ -16,9 +16,7 @@
 
 namespace switched_model {
 
-void customQuadrupedMpcNode(ros::NodeHandle& nodeHandle, 
-                            const CustomQuadrupedInterface& quadrupedInterface, 
-                            std::unique_ptr<ocs2::MPC_BASE> mpcPtr) 
+void customQuadrupedMpcNode(const rclcpp::Node::SharedPtr &node, const CustomQuadrupedInterface& quadrupedInterface, std::unique_ptr<ocs2::MPC_BASE> mpcPtr) 
 {
   const std::string robotName = "go2";
 
@@ -26,27 +24,27 @@ void customQuadrupedMpcNode(ros::NodeHandle& nodeHandle,
 
   // Gait
   auto gaitReceiver =
-      std::make_shared<GaitReceiver>(nodeHandle, quadrupedInterface.getSwitchedModelModeScheduleManagerPtr()->getGaitSchedule(), robotName);
+      std::make_shared<GaitReceiver>(node, quadrupedInterface.getSwitchedModelModeScheduleManagerPtr()->getGaitSchedule(), robotName);
   solverModules.push_back(gaitReceiver);
 
   // Terrain Receiver
   auto terrainReceiver = std::make_shared<CustomTerrainReceiverSynchronizedModule>(
-      quadrupedInterface.getSwitchedModelModeScheduleManagerPtr()->getTerrainModel(), nodeHandle);
+      quadrupedInterface.getSwitchedModelModeScheduleManagerPtr()->getTerrainModel(), node);
   solverModules.push_back(terrainReceiver);
 
   // Terrain plane visualization
   auto terrainVisualizer = std::make_shared<CustomTerrainPlaneVisualizerSynchronizedModule>(
-      quadrupedInterface.getSwitchedModelModeScheduleManagerPtr()->getSwingTrajectoryPlanner(), nodeHandle);
+      quadrupedInterface.getSwitchedModelModeScheduleManagerPtr()->getSwingTrajectoryPlanner(), node);
   solverModules.push_back(terrainVisualizer);
 
   // Swing planner
   auto swingPlanningVisualizer = std::make_shared<CustomSwingPlanningVisualizer>(
-      quadrupedInterface.getSwitchedModelModeScheduleManagerPtr()->getSwingTrajectoryPlanner(), nodeHandle);
+      quadrupedInterface.getSwitchedModelModeScheduleManagerPtr()->getSwingTrajectoryPlanner(), node);
   solverModules.push_back(swingPlanningVisualizer);
 
   // reference manager
   auto rosReferenceManagerPtr = std::make_shared<ocs2::RosReferenceManager>(robotName, quadrupedInterface.getReferenceManagerPtr());
-  rosReferenceManagerPtr->subscribe(nodeHandle);
+  rosReferenceManagerPtr->subscribe(node);
   mpcPtr->getSolverPtr()->setReferenceManager(rosReferenceManagerPtr);
 
   // MPC
@@ -54,6 +52,6 @@ void customQuadrupedMpcNode(ros::NodeHandle& nodeHandle,
 
   // launch MPC nodes
   ocs2::MPC_ROS_Interface mpcNode(*mpcPtr, robotName);
-  mpcNode.launchNodes(nodeHandle);
+  mpcNode.launchNodes(node);
 }
 }  // namespace switched_model

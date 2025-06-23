@@ -16,7 +16,7 @@ namespace switched_model {
 
 class CustomQuadrupedTfPublisher {
  public:
-  QuadrupedTfPublisher() = default;
+  CustomQuadrupedTfPublisher() = default;
 
   void launchNode(const rclcpp::Node::SharedPtr& node,
                   const std::string& descriptionName,

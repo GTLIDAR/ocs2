@@ -12,7 +12,7 @@
 
 #include <robot_state_publisher/robot_state_publisher.hpp>
 
-#include "ocs2_quadruped_interface/QuadrupedTfPublisher.h"
+#include "ocs2_custom_quadruped_interface/CustomQuadrupedTfPublisher.h"
 #include "rclcpp/rclcpp.hpp"
 
 // Additional messages not in the helpers file
@@ -89,7 +89,7 @@ class CustomQuadrupedVisualizer : public ocs2::DummyObserver {
   rclcpp::Node::SharedPtr node_;
   std::unique_ptr<kinematic_model_t> kinematicModelPtr_;
 
-  QuadrupedTfPublisher quadrupedTfPublisher_;
+  CustomQuadrupedTfPublisher quadrupedTfPublisher_;
 
   // Cost desired publisher.
   rclcpp::Publisher<visualization_msgs::msg::Marker>::SharedPtr
