@@ -1,38 +1,41 @@
 
-#include <ros/package.h>
-
+#include "rclcpp/rclcpp.hpp"
+#include <ament_index_cpp/get_package_share_directory.hpp>
 #include "ocs2_go2_commands/MotionCommandController.h"
 #include "ocs2_go2_commands/MotionCommandDummy.h"
 
 int main(int argc, char* argv[]) 
 {
   const std::string robotName = "go2";
-  std::string motionFile = ros::package::getPath("ocs2_go2_commands") + "/config/motions.info";
+  std::string motionFile = ament_index_cpp::get_package_share_directory("ocs2_go2_commands") + "/config/motions.info";
   std::cerr << "Loading motion file: " << motionFile << std::endl;
-
-  const std::string controllerName = [&] {
-    std::vector<std::string> programArgs{};
-    ros::removeROSArgs(argc, argv, programArgs);
-    if (programArgs.size() <= 1) {
+  
+  const std::string controllerName = [&]
+  {
+    std::vector<std::string> programArgs = rclcpp::remove_ros_arguments(argc, argv);
+    
+    if (programArgs.size() <= 1)
+    {
       throw std::runtime_error("No operation mode specified. Aborting.");
     }
     return programArgs[1];
   }();
 
-  ros::init(argc, argv, robotName + "_mpc_motion_command");
-  ros::NodeHandle nodeHandle;
+  rclcpp::init(argc, argv);
+  rclcpp::Node::SharedPtr node = rclcpp::Node::make_shared(robotName + "_mpc_motion_command");
 
   std::unique_ptr<switched_model::MotionCommandInterface> motionCommandInterface;
-  if (controllerName == "dummy") 
+  if (controllerName == "dummy")
   {
-    motionCommandInterface.reset(new switched_model::MotionCommandDummy(nodeHandle, motionFile, robotName));
-  } else 
+    motionCommandInterface.reset(new switched_model::MotionCommandDummy(node, motionFile, robotName));
+  }
+  else
   {
-    motionCommandInterface.reset(new switched_model::MotionCommandController(nodeHandle, motionFile, controllerName));
+    motionCommandInterface.reset(new switched_model::MotionCommandController(node, motionFile, controllerName));
   }
 
-  ros::Rate rate(10);
-  while (ros::ok() && ros::master::check()) 
+  rclcpp::Rate rate(10);
+  while (rclcpp::ok())
   {
     motionCommandInterface->getKeyboardCommand();
     rate.sleep();
