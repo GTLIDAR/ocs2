@@ -10,26 +10,29 @@
 
 namespace switched_model {
 
-visualization_msgs::MarkerArray getConvexTerrainMarkers(const ConvexTerrain& convexTerrain, const std_msgs::ColorRGBA & color, double linewidth,
-                                                        double normalLength) {
-  visualization_msgs::MarkerArray markerArray;
+visualization_msgs::msg::MarkerArray getConvexTerrainMarkers(const ConvexTerrain& convexTerrain, 
+                                                              const std_msgs::msg::ColorRGBA & color, 
+                                                              const rclcpp::Time & timeStamp,                                                              
+                                                              double linewidth,
+                                                              double normalLength) {
+  visualization_msgs::msg::MarkerArray markerArray;
   markerArray.markers.reserve(2);
 
-  addConvexTerrainMarkerToMarkerArray(markerArray, convexTerrain, color, linewidth, normalLength);
+  addConvexTerrainMarkerToMarkerArray(markerArray, convexTerrain, color, timeStamp, linewidth, normalLength);
 
   return markerArray;
 }
 
-void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & markerArray, 
+void addConvexTerrainMarkerToMarkerArray(visualization_msgs::msg::MarkerArray & markerArray, 
                                           const ConvexTerrain& convexTerrain, 
-                                          const std_msgs::ColorRGBA & color, 
+                                          const std_msgs::msg::ColorRGBA & color, 
+                                          const rclcpp::Time & timeStamp,
                                           double linewidth,
                                           double normalLength)
 {
   ocs2::Color colorBlack = ocs2::Color::black;
 
   std::string frameId = "odom";
-  ros::Time timeStamp = ros::Time::now();
 
   // needlessly complicated, I just want the same regions to keep the same color across time
   // std::string regionID = std::to_string(convexTerrain.plane.positionInWorld.x()) + "_" +
@@ -41,7 +44,7 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & marke
   // std::uniform_real_distribution<double> distribution(0.0,1.0);
 
   // Define new color for region to keep constant color for each region
-  std_msgs::ColorRGBA regionColor;
+  std_msgs::msg::ColorRGBA regionColor;
   regionColor.r = color.r;
   regionColor.g = color.g; // distribution(generator);
   regionColor.b = color.b; // distribution(generator);
@@ -53,7 +56,7 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & marke
   // std::cout << "    surfaceNormal = " << surfaceNormal.transpose() << std::endl;
 
   auto normalMsg = ocs2::getArrowAtPointMsg(surfaceNormal, convexTerrain.plane.positionInWorld, colorBlack);
-  normalMsg.lifetime = ros::Duration(0.0);
+  // normalMsg.lifetime = ros::Duration(0.0);
   normalMsg.color = regionColor;
   normalMsg.header = ocs2::getHeaderMsg(frameId, timeStamp);
   normalMsg.id = markerArray.markers.size();
@@ -63,7 +66,7 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & marke
   // Polygon message
   if (!convexTerrain.boundary.empty()) 
   {
-    std::vector<geometry_msgs::Point> boundary;
+    std::vector<geometry_msgs::msg::Point> boundary;
     boundary.reserve(convexTerrain.boundary.size() + 1);
   
     for (const auto& point : convexTerrain.boundary) 
@@ -85,7 +88,7 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::MarkerArray & marke
     lineMsg.header = ocs2::getHeaderMsg(frameId, timeStamp);
     lineMsg.id = markerArray.markers.size();
     lineMsg.color = regionColor;
-    lineMsg.lifetime = ros::Duration(0.0);
+    // lineMsg.lifetime = ros::Duration(0.0);
 
     markerArray.markers.emplace_back(lineMsg);
   }

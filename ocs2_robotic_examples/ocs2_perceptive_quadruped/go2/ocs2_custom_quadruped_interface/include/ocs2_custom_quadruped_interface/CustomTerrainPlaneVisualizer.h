@@ -18,7 +18,7 @@
 namespace switched_model {
 
 class CustomTerrainPlaneVisualizer {
- public:
+public:
   /** Visualization settings (publicly available) */
   std::string frameId_ = "world";  // Frame name all messages are published in
   double planeWidth_ = 1.5;
@@ -26,26 +26,31 @@ class CustomTerrainPlaneVisualizer {
   double planeThickness_ = 0.005;
   double planeAlpha_ = 0.5;
 
-  explicit CustomTerrainPlaneVisualizer(ros::NodeHandle& nodeHandle);
+  explicit TerrainPlaneVisualizer(const rclcpp::Node::SharedPtr& node);
 
   void update(scalar_t time, const TerrainPlane& terrainPlane);
 
  private:
-  ros::Publisher terrainPublisher_;
+  rclcpp::Node::SharedPtr node_;
+  rclcpp::Publisher<visualization_msgs::msg::Marker>::SharedPtr
+      terrainPublisher_;
 };
 
 class CustomTerrainPlaneVisualizerSynchronizedModule : public ocs2::SolverSynchronizedModule {
  public:
-  CustomTerrainPlaneVisualizerSynchronizedModule(const SwingTrajectoryPlanner& swingTrajectoryPlanner, ros::NodeHandle& nodeHandle);
+  TerrainPlaneVisualizerSynchronizedModule(
+      const SwingTrajectoryPlanner& swingTrajectoryPlanner,
+      const rclcpp::Node::SharedPtr& node);
 
-  void preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
-                    const ocs2::ReferenceManagerInterface& referenceManager) override{};
+  void preSolverRun(
+      scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
+      const ocs2::ReferenceManagerInterface& referenceManager) override{};
 
   void postSolverRun(const ocs2::PrimalSolution& primalSolution) override;
 
  private:
   const SwingTrajectoryPlanner* swingTrajectoryPlanner_;
-  CustomTerrainPlaneVisualizer planeVisualizer_;
+  TerrainPlaneVisualizer planeVisualizer_;
 };
 
 }  // namespace switched_model

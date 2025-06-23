@@ -4,16 +4,12 @@
 
 #pragma once
 
-#include <ros/node_handle.h>
+#include "rclcpp/rclcpp.hpp"
 
 #include "CustomQuadrupedInterface.h"
 
 namespace switched_model {
 
-void customQuadrupedDummyNode(ros::NodeHandle& nodeHandle, 
-                                const CustomQuadrupedInterface& quadrupedInterface, 
-                                const ocs2::RolloutBase* rolloutPtr,
-                                double mrtDesiredFrequency, 
-                                double mpcDesiredFrequency);
-
-} // namespace switched_model
+void quadrupedDummyNode(const rclcpp::Node::SharedPtr &node, const QuadrupedInterface& quadrupedInterface, const ocs2::RolloutBase* rolloutPtr,
+                        double mrtDesiredFrequency, double mpcDesiredFrequency);
+}

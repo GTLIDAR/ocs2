@@ -40,9 +40,13 @@ Clone plane segmentation (Branch: main, [link](https://github.gatech.edu/Georgia
 ```
 git clone --branch main https://github.gatech.edu/GeorgiaTechLIDARGroup/plane_segmentation.git
 ```
+Clone grid_map:
+```
+git clone --branch humble https://github.com/ANYbotics/grid_map.git
+```
 Install rest of dependencies from apt
 ```
-sudo apt-get install ros-humble-grid-map-cv ros-humble-grid-map-msgs ros-humble-grid-map-ros ros-humble-grid-map-sdf libmpfr-dev libpcap-dev libglpk-dev
+sudo apt-get install libmpfr-dev libpcap-dev libglpk-dev
 ```
 Lastly, if you haven't already, clone OCS2 (Branch: ros2_humble, [link](https://github.gatech.edu/GeorgiaTechLIDARGroup/ocs2/tree/ros2_humble))
 ```
