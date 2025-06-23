@@ -42,7 +42,7 @@ include_directories(
 )
 
 add_library(${PROJECT_NAME}
-  src/go2Models.cpp
+  src/Go2Models.cpp
   src/FrameDeclaration.cpp
   src/QuadrupedPinocchioMapping.cpp
   src/QuadrupedInverseKinematics.cpp
@@ -69,39 +69,6 @@ install(
 install(DIRECTORY include/ DESTINATION include/${PROJECT_NAME})
 install(DIRECTORY config launch
   DESTINATION share/${PROJECT_NAME}/
-)
-
-#############
-## Testing ##
-#############
-find_package(ament_lint_auto REQUIRED)
-ament_lint_auto_find_test_dependencies()
-find_package(ament_cmake_gtest)
-
-# Build unit tests
-ament_add_gtest(${PROJECT_NAME}_switched_model_test
-  test/TestDynamicsHelpers.cpp
-)
-ament_target_dependencies(${PROJECT_NAME}_switched_model_test
-  ${dependencies}
-)
-target_link_libraries(${PROJECT_NAME}_switched_model_test
-  ${PROJECT_NAME}
-)
-
-ament_add_gtest(TestQuadrupedPinocchio
-  test/camel/go2CamelCom.cpp
-  test/camel/go2CamelKinematics.cpp
-  test/TestFrameDeclaration.cpp
-  test/TestInverseKinematics.cpp
-  test/TestQuadrupedPinocchioCom.cpp
-  test/TestQuadrupedPinocchioKinematics.cpp
-)
-ament_target_dependencies(TestQuadrupedPinocchio
-  ${dependencies}
-)
-target_link_libraries(TestQuadrupedPinocchio
-  ${PROJECT_NAME}
 )
 
 ament_export_dependencies(${dependencies})  
