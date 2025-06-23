@@ -101,8 +101,6 @@ model_settings
     previousFootholdFactor        0.333
     previousFootholdDeadzone      0.05
     previousFootholdTimeDeadzone  0.25
-    swingTrajectoryFromReference      0 ; 1
-    setModeScheduleFromGait           1        
   }
 }
 

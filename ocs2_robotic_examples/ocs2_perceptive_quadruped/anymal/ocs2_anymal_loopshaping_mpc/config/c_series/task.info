@@ -102,7 +102,6 @@ model_settings
     previousFootholdTimeDeadzone      0.30
     referenceExtensionAfterHorizon    1.0
     swingTrajectoryFromReference      0
-    setModeScheduleFromGait           1
   }
 }
 
