@@ -6,25 +6,12 @@
 #include <ros/node_handle.h>
 #include <ros/package.h>
 
-// ocs2_dev
 #include <ocs2_mpc/MPC_MRT_Interface.h>
 
 #include <ocs2_switched_model_interface/core/MotionPhaseDefinition.h>
-// #include <ocs2_switched_model_interface/core/Rotations.h>
 
-/////////
-// OLD //
-/////////
-
-
-/////////
-// NEW //
-/////////
 #include <ocs2_go2_mpc/Go2Interface.h>
 #include <ocs2_custom_quadruped_interface/CustomQuadrupedMpc.h>
-/////////
-// NEW //
-/////////
 
 using namespace switched_model;
 using MN = switched_model::ModeNumber;
