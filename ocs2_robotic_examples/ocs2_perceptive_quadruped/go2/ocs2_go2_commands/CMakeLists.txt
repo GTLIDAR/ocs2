@@ -4,6 +4,8 @@ project(ocs2_go2_commands)
 
 set(dependencies
   rclcpp
+  tf2_ros
+  angles
   ocs2_ros_interfaces
   ocs2_robotic_tools
   ocs2_switched_model_interface
@@ -13,6 +15,8 @@ set(dependencies
 
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(angles REQUIRED)
+find_package(tf2_ros REQUIRED)
 find_package(ocs2_ros_interfaces REQUIRED)
 find_package(ocs2_robotic_tools REQUIRED)
 find_package(ocs2_switched_model_interface REQUIRED)
@@ -90,6 +94,21 @@ target_link_libraries(motion_command_node
 )
 target_compile_options(motion_command_node PRIVATE ${OCS2_CXX_FLAGS})
 
+# Target trajectories publish node
+add_executable(target_vel_command_node
+              src/Go2VelCommandNode.cpp
+              )
+add_dependencies(target_vel_command_node
+                  ${PROJECT_NAME}
+                  ${catkin_EXPORTED_TARGETS}
+                  )
+target_link_libraries(target_vel_command_node
+                      ${PROJECT_NAME}
+                      ${catkin_LIBRARIES}
+                      )
+target_compile_options(target_vel_command_node PRIVATE ${OCS2_CXX_FLAGS})
+
+
 #############
 ## Install ##
 #############
@@ -108,6 +127,7 @@ install(TARGETS
   target_command_node 
   gait_command_node 
   motion_command_node
+  target_vel_command_node
   DESTINATION lib/${PROJECT_NAME}
 )
 install(DIRECTORY config

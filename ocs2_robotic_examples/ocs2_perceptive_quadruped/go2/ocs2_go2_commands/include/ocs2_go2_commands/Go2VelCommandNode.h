@@ -5,11 +5,16 @@
 #pragma once
 
 #include <mutex>
-#include <ros/subscriber.h>
-#include <geometry_msgs/Twist.h>
-#include <geometry_msgs/PoseStamped.h>
-#include <tf2_ros/transform_listener.h>
-#include <tf2_geometry_msgs/tf2_geometry_msgs.h>
+// #include <ros/subscriber.h>
+#include "rclcpp/rclcpp.hpp"
+
+#include <geometry_msgs/msg/twist.hpp>
+#include <geometry_msgs/msg/pose_stamped.hpp>
+// #include <tf2_ros/transform_listener.h>
+// #include <tf2_ros/transform_broadcaster.h>
+// #include <tf2_ros/buffer.h>
+
+// #include <tf2_geometry_msgs/tf2_geometry_msgs.h>
 
 #include <ocs2_mpc/SystemObservation.h>
 #include <ocs2_ros_interfaces/command/TargetTrajectoriesRosPublisher.h>
@@ -21,27 +26,27 @@ class TargetTrajectoriesPublisher final
 {
 public:
   using CmdToTargetTrajectories =
-      std::function<TargetTrajectories(const geometry_msgs::Twist& cmd_vel, const SystemObservation& observation)>;
+      std::function<TargetTrajectories(const geometry_msgs::msg::Twist& cmd_vel, const SystemObservation& observation)>;
 
-  TargetTrajectoriesPublisher(::ros::NodeHandle& nh, const std::string& topic_prefix,
+  TargetTrajectoriesPublisher(const rclcpp::Node::SharedPtr & node, const std::string& topic_prefix,
                               CmdToTargetTrajectories cmd_vel_to_target_trajectories)
     : cmd_vel_to_target_trajectories_(std::move(cmd_vel_to_target_trajectories))
-    , tf2_(buffer_)
+    // , tf2_(buffer_)
   {
     // Trajectories publisher
-    target_trajectories_publisher_.reset(new TargetTrajectoriesRosPublisher(nh, topic_prefix));
+    target_trajectories_publisher_.reset(new TargetTrajectoriesRosPublisher(node, topic_prefix));
 
-    // observation subscriber
-    auto observation_callback = [this](const ocs2_msgs::mpc_observation::ConstPtr& msg) 
+    auto observation_callback = [this](const ocs2_msgs::msg::MpcObservation::ConstPtr& msg) 
     {
       std::lock_guard<std::mutex> lock(latest_observation_mutex_);
       latest_observation_ = ros_msg_conversions::readObservationMsg(*msg);
     };
+
     observation_sub_ =
-        nh.subscribe<ocs2_msgs::mpc_observation>(topic_prefix + "_mpc_observation", 1, observation_callback);
+        node->create_subscription<ocs2_msgs::msg::MpcObservation>(topic_prefix + "_mpc_observation", 1, observation_callback);
 
     // cmd_vel subscriber
-    auto cmd_vel_callback = [this](const geometry_msgs::Twist::ConstPtr& msg) 
+    auto cmd_vel_callback = [this](const geometry_msgs::msg::Twist::ConstPtr& msg) 
     {
       // std::cout << "[cmd_vel_callback]" << std::endl;
       
@@ -69,8 +74,10 @@ public:
       new_cmd_vel = true;
     };
 
-    cmd_vel_sub_ = nh.subscribe<geometry_msgs::Twist>("/cmd_vel", 1, cmd_vel_callback);
+    cmd_vel_sub_ = node->create_subscription<geometry_msgs::msg::Twist>("/cmd_vel", 1, cmd_vel_callback);
   }
+
+
 
   void send_target_trajectories()
   {
@@ -89,11 +96,13 @@ private:
 
   std::unique_ptr<TargetTrajectoriesRosPublisher> target_trajectories_publisher_;
 
-  ::ros::Subscriber observation_sub_, cmd_vel_sub_;
-  tf2_ros::Buffer buffer_;
-  tf2_ros::TransformListener tf2_;
+  rclcpp::Subscription<ocs2_msgs::msg::MpcObservation>::SharedPtr observation_sub_;
+  rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr cmd_vel_sub_;
 
-  geometry_msgs::Twist latest_cmd_vel_;
+  // tf2_ros::Buffer buffer_;
+  // tf2_ros::TransformListener tf2_;
+
+  geometry_msgs::msg::Twist latest_cmd_vel_;
 
   mutable std::mutex latest_observation_mutex_;
   SystemObservation latest_observation_;

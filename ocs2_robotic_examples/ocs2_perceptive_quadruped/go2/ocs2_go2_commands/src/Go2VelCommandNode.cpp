@@ -2,7 +2,7 @@
 // Created by qiayuan on 2022/7/24.
 //
 
-#include "ocs2_go2_commands/target_trajectories_publisher.h"
+#include "ocs2_go2_commands/Go2VelCommandNode.h"
 
 #include <ocs2_core/Types.h>
 #include <ocs2_core/misc/LoadData.h>
@@ -78,7 +78,7 @@ TargetTrajectories targetPoseToTargetTrajectories(const vector_t& target_pose, c
   return { time_trajectory, state_trajectory, input_trajectory };
 }
 
-TargetTrajectories cmdVelToTargetTrajectories(const geometry_msgs::Twist& cmd_vel, const SystemObservation& observation)
+TargetTrajectories cmdVelToTargetTrajectories(const geometry_msgs::msg::Twist& cmd_vel, const SystemObservation& observation)
 {
   // ROS_INFO_STREAM("[cmdVelToTargetTrajectories]");
 
@@ -133,36 +133,37 @@ int main(int argc, char* argv[])
 {
   const std::string robot_name = "go2";
 
-  // Initialize ros node
-  ::ros::init(argc, argv, robot_name + "_target");
-  ::ros::NodeHandle node_handle;
-  // Get node parameters
-  std::string task_file; // reference_file, 
-  // node_handle.getParam("/referenceFile", reference_file);
-  node_handle.getParam("/taskFile", task_file);
+  // ros node handle
+  rclcpp::init(argc, argv);
+  rclcpp::Node::SharedPtr node =
+      rclcpp::Node::make_shared(robot_name + "_vel_command_node",
+                                rclcpp::NodeOptions().automatically_declare_parameters_from_overrides(true)
+                                .allow_undeclared_parameters(true));
+
+  const std::string taskFile = node->get_parameter("taskFile").as_string();
 
   // loadData::loadCppDataType(reference_file, "targetRotationVelocity", TARGET_ROTATION_VELOCITY);
   // loadData::loadCppDataType(reference_file, "targetDisplacementVelocity", TARGET_DISPLACEMENT_VELOCITY);
 
   vector_t initial_robot_state(24);
-  ocs2::loadData::loadEigenMatrix(task_file, "initialRobotState", initial_robot_state);
+  ocs2::loadData::loadEigenMatrix(taskFile, "initialRobotState", initial_robot_state);
 
   COM_HEIGHT = initial_robot_state(5);
 
   INITIAL_JOINT_STATE = initial_robot_state.tail(12);
 
-  loadData::loadCppDataType(task_file, "mpc.timeHorizon", TIME_TO_TARGET);
+  loadData::loadCppDataType(taskFile, "mpc.timeHorizon", TIME_TO_TARGET);
 
-  TargetTrajectoriesPublisher target_pose_command(node_handle, 
+  TargetTrajectoriesPublisher target_pose_command(node, 
                                                   robot_name, 
                                                   &cmdVelToTargetTrajectories);
 
-  ros::Rate rate(10.0);
-  while (ros::ok())
+  rclcpp::Rate rate(10.0);
+  while (rclcpp::ok())
   {
     target_pose_command.send_target_trajectories();
 
-    ros::spinOnce();
+    rclcpp::spin_some(node);
     rate.sleep();
   }
 
