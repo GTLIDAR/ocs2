@@ -31,80 +31,71 @@
 using namespace switched_model;
 
 int main(int argc, char* argv[]) {
-  const std::string path(__FILE__);
-  const std::string ocs2_anymal =
-      path.substr(0, path.find_last_of("/")) + "/../../";
-  const std::string taskFolder =
-      ocs2_anymal + "ocs2_anymal_loopshaping_mpc/config/";
-  const std::string terrainFolder =
-      ocs2_anymal + "ocs2_anymal_loopshaping_mpc/data/";
+    const std::string path(__FILE__);
+    const std::string ocs2_anymal =
+        path.substr(0, path.find_last_of("/")) + "/../../";
+    const std::string taskFolder = ocs2_anymal + "ocs2_anymal_loopshaping_mpc/config/";
+    const std::string terrainFolder = ocs2_anymal + "ocs2_anymal_loopshaping_mpc/data/";
 
-  const bool use_ros = false;
+    const bool use_ros = false;
 
-  std::string urdfString = getUrdfString(anymal::AnymalModel::Camel);
-  const std::string robotName = "anymal";
+    std::string urdfString = getUrdfString(anymal::AnymalModel::Camel);
+    std::string configName = "c_series";
+    const std::string robotName = "anymal";
 
-  rclcpp::init(argc, argv);
-  rclcpp::Node::SharedPtr node =
-      rclcpp::Node::make_shared(robotName + "anymal_perceptive_mpc_demo");
-  node->declare_parameter("ocs2_anymal_description", "anymal");
-  const std::string urdfPath =
-      node->get_parameter("ocs2_anymal_description").as_string();
-  if (urdfPath != "anymal") urdfString = anymal::getUrdfString(urdfPath);
-  node->declare_parameter("config_name", "c_series");
-  const std::string configName = node->get_parameter("config_name").as_string();
+    rclcpp::init(argc, argv);
+    rclcpp::Node::SharedPtr node =
+        rclcpp::Node::make_shared("ocs2_anymal_loopshaping_mpc_perceptive_demo",
+                rclcpp::NodeOptions()
+                .allow_undeclared_parameters(true)
+                .automatically_declare_parameters_from_overrides(true));
 
-  convex_plane_decomposition::PlaneDecompositionPipeline::Config
-      perceptionConfig;
-  perceptionConfig.preprocessingParameters =
-      convex_plane_decomposition::loadPreprocessingParameters(
-          node.get(),
-          "/ocs2_anymal_loopshaping_mpc_perceptive_demo/preprocessing/");
-  perceptionConfig.contourExtractionParameters =
-      convex_plane_decomposition::loadContourExtractionParameters(
-          node.get(),
-          "/ocs2_anymal_loopshaping_mpc_perceptive_demo/contour_extraction/");
-  perceptionConfig.ransacPlaneExtractorParameters =
-      convex_plane_decomposition::loadRansacPlaneExtractorParameters(
-          node.get(),
-          "/ocs2_anymal_loopshaping_mpc_perceptive_demo/"
-          "ransac_plane_refinement/");
-  perceptionConfig.slidingWindowPlaneExtractorParameters =
-      convex_plane_decomposition::loadSlidingWindowPlaneExtractorParameters(
-          node.get(),
-          "/ocs2_anymal_loopshaping_mpc_perceptive_demo/"
-          "sliding_window_plane_extractor/");
-  perceptionConfig.postprocessingParameters =
-      convex_plane_decomposition::loadPostprocessingParameters(
-          node.get(),
-          "/ocs2_anymal_loopshaping_mpc_perceptive_demo/postprocessing/");
+//   node->declare_parameter("ocs2_anymal_description", "anymal");
+    const std::string urdfPath =
+        node->get_parameter("ocs2_anymal_description").as_string();
+//   if (urdfPath != "anymal") urdfString = anymal::getUrdfString(urdfPath);
 
-  auto anymalInterface = anymal::getAnymalLoopshapingInterface(
-      urdfString, taskFolder + configName);
-  const ocs2::vector_t initSystemState =
-      anymalInterface->getInitialState().head(switched_model::STATE_DIM);
+//   node->declare_parameter("config_name", "c_series");
+    configName = node->get_parameter("config_name").as_string();
+
+    convex_plane_decomposition::PlaneDecompositionPipeline::Config
+        perceptionConfig;
+    perceptionConfig.preprocessingParameters =
+        convex_plane_decomposition::loadPreprocessingParameters(node.get(), "preprocessing/");
+    perceptionConfig.contourExtractionParameters =
+        convex_plane_decomposition::loadContourExtractionParameters(node.get(), "contour_extraction/");
+    perceptionConfig.ransacPlaneExtractorParameters =
+        convex_plane_decomposition::loadRansacPlaneExtractorParameters(node.get(), "ransac_plane_refinement/");
+    perceptionConfig.slidingWindowPlaneExtractorParameters =
+        convex_plane_decomposition::loadSlidingWindowPlaneExtractorParameters(node.get(), "sliding_window_plane_extractor/");
+    perceptionConfig.postprocessingParameters =
+        convex_plane_decomposition::loadPostprocessingParameters(node.get(), "postprocessing/");
+
+    auto anymalInterface = anymal::getAnymalLoopshapingInterface(urdfString, taskFolder + configName);
+    const ocs2::vector_t initSystemState = anymalInterface->getInitialState().head(switched_model::STATE_DIM);
+
+    std::cout << "init system state: " << initSystemState.transpose() << "\n";
 
   // ====== Scenario settings ========
-  node->declare_parameter("forward_velocity", 0.5);
-  ocs2::scalar_t forwardVelocity =
-      node->get_parameter("forward_velocity").as_double();
-  ocs2::scalar_t gaitDuration{0.8};
-  ocs2::scalar_t forwardDistance{3.0};
+    //   node->declare_parameter("forward_velocity", 0.5);
+    ocs2::scalar_t forwardVelocity =
+        node->get_parameter("forward_velocity").as_double();
+    ocs2::scalar_t gaitDuration{0.8};
+    ocs2::scalar_t forwardDistance{3.0};
 
-  ocs2::scalar_t initTime = 0.0;
-  ocs2::scalar_t stanceTime = 1.0;
-  int numGaitCycles =
-      std::ceil((forwardDistance / forwardVelocity) / gaitDuration);
-  ocs2::scalar_t walkTime = numGaitCycles * gaitDuration;
-  ocs2::scalar_t finalTime = walkTime + 2 * stanceTime;
-  ocs2::scalar_t f_mpc = 100;  // hz
+    ocs2::scalar_t initTime = 0.0;
+    ocs2::scalar_t stanceTime = 1.0;
+    int numGaitCycles = std::ceil((forwardDistance / forwardVelocity) / gaitDuration);
+    ocs2::scalar_t walkTime = numGaitCycles * gaitDuration;
+    ocs2::scalar_t finalTime = walkTime + 2 * stanceTime;
+    ocs2::scalar_t f_mpc = 100;  // hz
 
   // Load a map
   const std::string elevationLayer{"elevation"};
   const std::string frameId{"world"};
-  node->declare_parameter("terrain_name", "step.png");
+//   node->declare_parameter("terrain_name", "step.png");
   std::string terrainFile = node->get_parameter("terrain_name").as_string();
-  node->declare_parameter("terrain_scale", 0.35);
+//   node->declare_parameter("terrain_scale", 0.35);
   double heightScale = node->get_parameter("terrain_scale").as_double();
   auto gridMap = convex_plane_decomposition::loadGridmapFromImage(
       terrainFolder + "/" + terrainFile, elevationLayer, frameId,
@@ -131,7 +122,7 @@ int main(int argc, char* argv[]) {
   gaitSequence.push_back(stance);
 
   // Reference trajectory
-  node->declare_parameter("adaptReferenceToTerrain", true);
+//   node->declare_parameter("adaptReferenceToTerrain", true);
   bool adaptReferenceToTerrain =
       node->get_parameter("adaptReferenceToTerrain").as_bool();
 
@@ -191,12 +182,11 @@ int main(int argc, char* argv[]) {
   targetTrajectories.stateTrajectory.push_back(initSystemState);
   targetTrajectories.inputTrajectory.push_back(vector_t::Zero(INPUT_DIM));
   targetTrajectories.inputTrajectory.push_back(vector_t::Zero(INPUT_DIM));
-  for (int k = 0; k < terrainAdaptedBaseReference.time.size(); ++k) {
-    targetTrajectories.timeTrajectory.push_back(
-        terrainAdaptedBaseReference.time[k]);
+  for (int k = 0; k < terrainAdaptedBaseReference.time.size(); ++k) 
+  {
+    targetTrajectories.timeTrajectory.push_back(terrainAdaptedBaseReference.time[k]);
 
-    const auto R_WtoB =
-        rotationMatrixOriginToBase(terrainAdaptedBaseReference.eulerXyz[k]);
+    const auto R_WtoB = rotationMatrixOriginToBase(terrainAdaptedBaseReference.eulerXyz[k]);
 
     Eigen::VectorXd costReference(switched_model::STATE_DIM);
     costReference << terrainAdaptedBaseReference.eulerXyz[k],
@@ -217,8 +207,7 @@ int main(int argc, char* argv[]) {
   targetTrajectories.inputTrajectory.push_back(vector_t::Zero(INPUT_DIM));
 
   // ====== Set the scenario to the correct interfaces ========
-  auto referenceManager = anymalInterface->getQuadrupedInterface()
-                              .getSwitchedModelModeScheduleManagerPtr();
+  auto referenceManager = anymalInterface->getQuadrupedInterface().getSwitchedModelModeScheduleManagerPtr();
 
   // Register the terrain model
   referenceManager->getTerrainModel().reset(std::move(terrainModel));
@@ -266,60 +255,71 @@ int main(int argc, char* argv[]) {
     mpcInterface.advanceMpc();
   }
 
+  std::cout << "final time: " << finalTime << "\n";
+
   // run MPC till final time
   ocs2::PrimalSolution closedLoopSolution;
   std::vector<ocs2::PerformanceIndex> performances;
-  while (observation.time < finalTime) {
+  while (observation.time < finalTime) 
+  {
     std::cout << "t: " << observation.time << "\n";
-    try {
-      // run MPC at current observation
-      mpcInterface.setCurrentObservation(observation);
-      mpcInterface.advanceMpc();
-      mpcInterface.updatePolicy();
+    try 
+    {
+        std::cout << "MPC iteration\n";
+        // run MPC at current observation
+        mpcInterface.setCurrentObservation(observation);
+        mpcInterface.advanceMpc();
+        mpcInterface.updatePolicy();
 
-      performances.push_back(mpcInterface.getPerformanceIndices());
+        performances.push_back(mpcInterface.getPerformanceIndices());
 
-      // Evaluate the optimized solution - change to optimal controller
-      ocs2::vector_t tmp;
-      mpcInterface.evaluatePolicy(observation.time, observation.state, tmp,
-                                  observation.input, observation.mode);
-      observation.input = ocs2::LinearInterpolation::interpolate(
-          observation.time, mpcInterface.getPolicy().timeTrajectory_,
-          mpcInterface.getPolicy().inputTrajectory_);
+        std::cout << "MPC evaluation\n";
 
-      closedLoopSolution.timeTrajectory_.push_back(observation.time);
-      closedLoopSolution.stateTrajectory_.push_back(observation.state);
-      closedLoopSolution.inputTrajectory_.push_back(observation.input);
-      if (closedLoopSolution.modeSchedule_.modeSequence.empty()) {
-        closedLoopSolution.modeSchedule_.modeSequence.push_back(
-            observation.mode);
-      } else if (closedLoopSolution.modeSchedule_.modeSequence.back() !=
-                 observation.mode) {
-        closedLoopSolution.modeSchedule_.modeSequence.push_back(
-            observation.mode);
-        closedLoopSolution.modeSchedule_.eventTimes.push_back(observation.time -
-                                                              0.5 / f_mpc);
-      }
+        // Evaluate the optimized solution - change to optimal controller
+        ocs2::vector_t tmp;
+        mpcInterface.evaluatePolicy(observation.time, observation.state, tmp,
+                                    observation.input, observation.mode);
+        observation.input = ocs2::LinearInterpolation::interpolate(
+            observation.time, mpcInterface.getPolicy().timeTrajectory_,
+            mpcInterface.getPolicy().inputTrajectory_);
 
-      // perform a rollout
-      scalar_array_t timeTrajectory;
-      size_array_t postEventIndicesStock;
-      vector_array_t stateTrajectory, inputTrajectory;
-      const scalar_t finalTime = observation.time + 1.0 / f_mpc;
-      auto modeschedule = mpcInterface.getPolicy().modeSchedule_;
-      rollout->run(observation.time, observation.state, finalTime,
-                   mpcInterface.getPolicy().controllerPtr_.get(), modeschedule,
-                   timeTrajectory, postEventIndicesStock, stateTrajectory,
-                   inputTrajectory);
+        std::cout << "Pushing back\n";
+        closedLoopSolution.timeTrajectory_.push_back(observation.time);
+        closedLoopSolution.stateTrajectory_.push_back(observation.state);
+        closedLoopSolution.inputTrajectory_.push_back(observation.input);
+        if (closedLoopSolution.modeSchedule_.modeSequence.empty()) {
+            closedLoopSolution.modeSchedule_.modeSequence.push_back(
+                observation.mode);
+        } else if (closedLoopSolution.modeSchedule_.modeSequence.back() !=
+                    observation.mode) {
+            closedLoopSolution.modeSchedule_.modeSequence.push_back(
+                observation.mode);
+            closedLoopSolution.modeSchedule_.eventTimes.push_back(observation.time -
+                                                                0.5 / f_mpc);
+        }
 
-      observation.time = finalTime;
-      observation.state = stateTrajectory.back();
-      observation.input.setZero(
-          switched_model_loopshaping::INPUT_DIM);  // reset
-    } catch (std::exception& e) {
-      std::cout << "MPC failed\n";
-      std::cout << e.what() << "\n";
-      break;
+        std::cout << "Roll out\n";
+
+        // perform a rollout
+        scalar_array_t timeTrajectory;
+        size_array_t postEventIndicesStock;
+        vector_array_t stateTrajectory, inputTrajectory;
+        const scalar_t finalTime = observation.time + 1.0 / f_mpc;
+        auto modeschedule = mpcInterface.getPolicy().modeSchedule_;
+        rollout->run(observation.time, observation.state, finalTime,
+                    mpcInterface.getPolicy().controllerPtr_.get(), modeschedule,
+                    timeTrajectory, postEventIndicesStock, stateTrajectory,
+                    inputTrajectory);
+
+        observation.time = finalTime;
+        observation.state = stateTrajectory.back();
+        observation.input.setZero(
+            switched_model_loopshaping::INPUT_DIM);  // reset
+    } catch (std::exception& e) 
+    {
+        std::cout << "MPC failed\n";
+        std::cout << e.what() << "\n";
+        break;
     }
   }
   const auto closedLoopSystemSolution = ocs2::loopshapingToSystemPrimalSolution(
