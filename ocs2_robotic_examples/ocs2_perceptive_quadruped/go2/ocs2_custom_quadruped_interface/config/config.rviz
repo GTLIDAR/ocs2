@@ -1,24 +1,25 @@
 Panels:
-  - Class: rviz/Displays
+  - Class: rviz_common/Displays
     Help Height: 138
     Name: Displays
     Property Tree Widget:
       Expanded:
         - /Grid1/Offset1
+        - /Go2 1
+        - /Go2 1/Status1
         - /Desired Trajectory1/Feet Position Trajectories1
         - /Optimized Trajectory1/Feet Pose Trajectories1
       Splitter Ratio: 0.472075879573822
-    Tree Height: 1682
-  - Class: rviz/Selection
+    Tree Height: 727
+  - Class: rviz_common/Selection
     Name: Selection
-  - Class: rviz/Tool Properties
+  - Class: rviz_common/Tool Properties
     Expanded:
       - /2D Pose Estimate1
-      - /2D Nav Goal1
       - /Publish Point1
     Name: Tool Properties
     Splitter Ratio: 0.5886790156364441
-  - Class: rviz/Views
+  - Class: rviz_common/Views
     Expanded:
       - /Current View1
       - /CoGTrajectory1
@@ -26,21 +27,17 @@ Panels:
       - /video_side1
     Name: Views
     Splitter Ratio: 0.5
-  - Class: rviz/Time
+  - Class: rviz_common/Time
     Experimental: false
     Name: Time
     SyncMode: 0
     SyncSource: ""
-Preferences:
-  PromptSaveOnExit: true
-Toolbars:
-  toolButtonStyle: 2
 Visualization Manager:
   Class: ""
   Displays:
     - Alpha: 0.5
       Cell Size: 0.10000000149011612
-      Class: rviz/Grid
+      Class: rviz_default_plugins/Grid
       Color: 160; 160; 164
       Enabled: true
       Line Style:
@@ -57,199 +54,149 @@ Visualization Manager:
       Reference Frame: world
       Value: true
     - Alpha: 1
-      Class: rviz/RobotModel
+      Class: rviz_default_plugins/RobotModel
       Collision Enabled: false
+      Description File: ""
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot_description
       Enabled: true
       Links:
         All Links Enabled: true
         Expand Joint Details: false
         Expand Link Details: false
         Expand Tree: false
-        LF_FOOT:
+        FL_calf:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        LF_HAA:
+        FL_calflower:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        LF_HFE:
+        FL_calflower1:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        LF_HIP:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        LF_KFE:
+        FL_foot:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        LF_SHANK:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        LF_THIGH:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        LF_hip_fixed:
+        FL_hip:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        LF_shank_fixed:
+        FL_thigh:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        LF_thigh_fixed:
+        FR_calf:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        LH_FOOT:
+        FR_calflower:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        LH_HAA:
+        FR_calflower1:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        LH_HFE:
+        FR_foot:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        LH_HIP:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        LH_KFE:
+        FR_hip:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        LH_SHANK:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        LH_THIGH:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        LH_hip_fixed:
+        FR_thigh:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        LH_shank_fixed:
+        Head_lower:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        LH_thigh_fixed:
+        Head_upper:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
         Link Tree Style: Links in Alphabetic Order
-        RF_FOOT:
+        RL_calf:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        RF_HAA:
+        RL_calflower:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        RF_HFE:
+        RL_calflower1:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        RF_HIP:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        RF_KFE:
+        RL_foot:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        RF_SHANK:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        RF_THIGH:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        RF_hip_fixed:
+        RL_hip:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        RF_shank_fixed:
+        RL_thigh:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        RF_thigh_fixed:
+        RR_calf:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        RH_FOOT:
+        RR_calflower:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        RH_HAA:
+        RR_calflower1:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        RH_HFE:
+        RR_foot:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        RH_HIP:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        RH_KFE:
+        RR_hip:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        RH_SHANK:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        RH_THIGH:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        RH_hip_fixed:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        RH_shank_fixed:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        RH_thigh_fixed:
+        RR_thigh:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -259,560 +206,522 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
-        base_inertia:
+        imu:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        battery:
+        radar:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-          Value: true
-        bottom_shell:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        depth_camera_front_camera:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        depth_camera_front_camera_parent:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_front_color_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_front_color_optical_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_front_depth_optical_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_left_camera:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        depth_camera_left_camera_parent:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_left_color_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_left_color_optical_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_left_depth_optical_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_rear_camera:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        depth_camera_rear_camera_parent:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_rear_color_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_rear_color_optical_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_rear_depth_optical_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_right_camera:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        depth_camera_right_camera_parent:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_right_color_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_right_color_optical_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        depth_camera_right_depth_optical_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        docking_hatch_cover:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        face_front:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        face_rear:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        handle:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        hatch:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        imu_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        lidar:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        lidar_cage:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        remote:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        top_shell:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        wide_angle_camera_front_camera:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        wide_angle_camera_front_camera_parent:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        wide_angle_camera_rear_camera:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        wide_angle_camera_rear_camera_parent:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
+      Mass Properties:
+        Inertia: false
+        Mass: false
       Name: "Go2 "
-      Robot Description: /ocs2_go2_description
       TF Prefix: ""
       Update Interval: 0
       Value: true
       Visual Enabled: true
-    - Class: rviz/Group
+    - Class: rviz_common/Group
       Displays:
-        - Class: rviz/Marker
+        - Class: rviz_default_plugins/Marker
           Enabled: true
-          Marker Topic: /ocs2_go2/desiredBaseTrajectory
           Name: Base Position Trajectory
           Namespaces:
-            "": true
-          Queue Size: 1
+            {}
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: ""
           Value: true
-        - Class: rviz/MarkerArray
+        - Class: rviz_default_plugins/MarkerArray
           Enabled: false
-          Marker Topic: /ocs2_go2/desiredVelTrajectory
           Name: Base Velocity Trajectory
           Namespaces:
             {}
-          Queue Size: 100
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: visualization_marker_array
           Value: false
-        - Class: rviz/MarkerArray
+        - Class: rviz_default_plugins/MarkerArray
           Enabled: false
-          Marker Topic: /ocs2_go2/desiredAngVelTrajectory
           Name: Base Angular Velocity Trajectory
           Namespaces:
             {}
-          Queue Size: 100
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: visualization_marker_array
           Value: false
         - Alpha: 1
           Arrow Length: 0.30000001192092896
           Axes Length: 0.05000000074505806
           Axes Radius: 0.009999999776482582
-          Class: rviz/PoseArray
+          Class: rviz_default_plugins/PoseArray
           Color: 255; 25; 0
           Enabled: true
           Head Length: 0.07000000029802322
           Head Radius: 0.029999999329447746
           Name: CoM Pose Trajectory
-          Queue Size: 10
           Shaft Length: 0.23000000417232513
           Shaft Radius: 0.009999999776482582
           Shape: Axes
-          Topic: ocs2_go2/desiredPoseTrajectory
-          Unreliable: false
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: ocs2_go2/desiredPoseTrajectory
           Value: true
-        - Class: rviz/Group
+        - Class: rviz_common/Group
           Displays:
-            - Class: rviz/Marker
+            - Class: rviz_default_plugins/Marker
               Enabled: true
-              Marker Topic: /ocs2_go2/desiredFeetTrajectory/LF
               Name: LF
               Namespaces:
                 {}
-              Queue Size: 1
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                Filter size: 10
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: ""
               Value: true
-            - Class: rviz/Marker
+            - Class: rviz_default_plugins/Marker
               Enabled: true
-              Marker Topic: /ocs2_go2/desiredFeetTrajectory/RF
               Name: RF
               Namespaces:
                 {}
-              Queue Size: 1
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                Filter size: 10
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: ""
               Value: true
-            - Class: rviz/Marker
+            - Class: rviz_default_plugins/Marker
               Enabled: true
-              Marker Topic: /ocs2_go2/desiredFeetTrajectory/LH
               Name: LH
               Namespaces:
                 {}
-              Queue Size: 1
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                Filter size: 10
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: ""
               Value: true
-            - Class: rviz/Marker
+            - Class: rviz_default_plugins/Marker
               Enabled: true
-              Marker Topic: /ocs2_go2/desiredFeetTrajectory/RH
               Name: RH
               Namespaces:
                 {}
-              Queue Size: 1
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                Filter size: 10
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: ""
               Value: true
             - Alpha: 1
               Arrow Length: 0.30000001192092896
               Axes Length: 0.05000000074505806
               Axes Radius: 0.009999999776482582
-              Class: rviz/PoseArray
+              Class: rviz_default_plugins/PoseArray
               Color: 255; 25; 0
               Enabled: true
               Head Length: 0.07000000029802322
               Head Radius: 0.029999999329447746
               Name: ref footholds LF
-              Queue Size: 10
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_go2/swing_planner/nominalFootholds_LF
-              Unreliable: false
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                Filter size: 10
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: /ocs2_go2/swing_planner/nominalFootholds_LF
               Value: true
-            - Class: rviz/MarkerArray
+            - Class: rviz_default_plugins/MarkerArray
               Enabled: false
-              Marker Topic: /ocs2_go2/swing_planner/trajectory_LF
               Name: ref trajectory LF
               Namespaces:
                 {}
-              Queue Size: 100
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: visualization_marker_array
               Value: false
           Enabled: false
           Name: Feet Position Trajectories
-        - Class: rviz/Group
+        - Class: rviz_common/Group
           Displays:
-            - Class: rviz/MarkerArray
+            - Class: rviz_default_plugins/MarkerArray
               Enabled: false
-              Marker Topic: /ocs2_go2/desiredFeetVelTrajectory/LF
               Name: LF
               Namespaces:
                 {}
-              Queue Size: 100
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: visualization_marker_array
               Value: false
-            - Class: rviz/MarkerArray
+            - Class: rviz_default_plugins/MarkerArray
               Enabled: false
-              Marker Topic: /ocs2_go2/desiredFeetVelTrajectory/RF
               Name: RF
               Namespaces:
                 {}
-              Queue Size: 100
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: visualization_marker_array
               Value: false
-            - Class: rviz/MarkerArray
+            - Class: rviz_default_plugins/MarkerArray
               Enabled: false
-              Marker Topic: /ocs2_go2/desiredFeetVelTrajectory/LH
               Name: LH
               Namespaces:
                 {}
-              Queue Size: 100
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: visualization_marker_array
               Value: false
-            - Class: rviz/MarkerArray
+            - Class: rviz_default_plugins/MarkerArray
               Enabled: false
-              Marker Topic: /ocs2_go2/desiredFeetVelTrajectory/RH
               Name: RH
               Namespaces:
                 {}
-              Queue Size: 100
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: visualization_marker_array
               Value: false
           Enabled: false
           Name: Feet Velocity Trajectories
-        - Class: rviz/Group
+        - Class: rviz_common/Group
           Displays:
             - Alpha: 1
               Arrow Length: 0.30000001192092896
               Axes Length: 0.05000000074505806
               Axes Radius: 0.004999999888241291
-              Class: rviz/PoseArray
+              Class: rviz_default_plugins/PoseArray
               Color: 255; 25; 0
               Enabled: true
               Head Length: 0.07000000029802322
               Head Radius: 0.029999999329447746
               Name: LF
-              Queue Size: 10
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_go2/desiredFeetPoseTrajectory/LF
-              Unreliable: false
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                Filter size: 10
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: /ocs2_go2/desiredFeetPoseTrajectory/LF
               Value: true
             - Alpha: 1
               Arrow Length: 0.30000001192092896
               Axes Length: 0.05000000074505806
               Axes Radius: 0.004999999888241291
-              Class: rviz/PoseArray
+              Class: rviz_default_plugins/PoseArray
               Color: 255; 25; 0
               Enabled: true
               Head Length: 0.07000000029802322
               Head Radius: 0.029999999329447746
               Name: LH
-              Queue Size: 10
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_go2/desiredFeetPoseTrajectory/LH
-              Unreliable: false
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                Filter size: 10
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: /ocs2_go2/desiredFeetPoseTrajectory/LH
               Value: true
             - Alpha: 1
               Arrow Length: 0.30000001192092896
               Axes Length: 0.05000000074505806
               Axes Radius: 0.004999999888241291
-              Class: rviz/PoseArray
+              Class: rviz_default_plugins/PoseArray
               Color: 255; 25; 0
               Enabled: true
               Head Length: 0.07000000029802322
               Head Radius: 0.029999999329447746
               Name: RF
-              Queue Size: 10
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_go2/desiredFeetPoseTrajectory/RF
-              Unreliable: false
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                Filter size: 10
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: /ocs2_go2/desiredFeetPoseTrajectory/RF
               Value: true
             - Alpha: 1
               Arrow Length: 0.30000001192092896
               Axes Length: 0.05000000074505806
               Axes Radius: 0.004999999888241291
-              Class: rviz/PoseArray
+              Class: rviz_default_plugins/PoseArray
               Color: 255; 25; 0
               Enabled: true
               Head Length: 0.07000000029802322
               Head Radius: 0.029999999329447746
               Name: RH
-              Queue Size: 10
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_go2/desiredFeetPoseTrajectory/RH
-              Unreliable: false
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                Filter size: 10
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: /ocs2_go2/desiredFeetPoseTrajectory/RH
               Value: true
           Enabled: false
           Name: Feet Pose Trajectories
       Enabled: true
       Name: Desired Trajectory
-    - Class: rviz/Group
+    - Class: rviz_common/Group
       Displays:
         - Alpha: 1
           Arrow Length: 0.30000001192092896
           Axes Length: 0.05000000074505806
           Axes Radius: 0.009999999776482582
-          Class: rviz/PoseArray
+          Class: rviz_default_plugins/PoseArray
           Color: 255; 25; 0
           Enabled: false
           Head Length: 0.07000000029802322
           Head Radius: 0.029999999329447746
           Name: CoM Pose Trajectory
-          Queue Size: 10
           Shaft Length: 0.23000000417232513
           Shaft Radius: 0.009999999776482582
           Shape: Axes
-          Topic: ocs2_go2/optimizedPoseTrajectory
-          Unreliable: false
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: ocs2_go2/optimizedPoseTrajectory
           Value: false
-        - Class: rviz/MarkerArray
+        - Class: rviz_default_plugins/MarkerArray
           Enabled: true
-          Marker Topic: /ocs2_go2/optimizedStateTrajectory
           Name: State Trajectory
           Namespaces:
-            Base Trajectory: true
-            EE Trajectories: true
-            Future footholds: true
-          Queue Size: 1
+            {}
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: visualization_marker_array
           Value: true
-        - Class: rviz/Group
+        - Class: rviz_common/Group
           Displays:
             - Alpha: 1
               Arrow Length: 0.30000001192092896
               Axes Length: 0.05000000074505806
               Axes Radius: 0.004999999888241291
-              Class: rviz/PoseArray
+              Class: rviz_default_plugins/PoseArray
               Color: 255; 25; 0
               Enabled: true
               Head Length: 0.07000000029802322
               Head Radius: 0.029999999329447746
               Name: LF
-              Queue Size: 10
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_go2/optimizedFeetPoseTrajectory/LF
-              Unreliable: false
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                Filter size: 10
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: /ocs2_go2/optimizedFeetPoseTrajectory/LF
               Value: true
             - Alpha: 1
               Arrow Length: 0.30000001192092896
               Axes Length: 0.05000000074505806
               Axes Radius: 0.004999999888241291
-              Class: rviz/PoseArray
+              Class: rviz_default_plugins/PoseArray
               Color: 255; 25; 0
               Enabled: true
               Head Length: 0.07000000029802322
               Head Radius: 0.029999999329447746
               Name: LH
-              Queue Size: 10
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_go2/optimizedFeetPoseTrajectory/LH
-              Unreliable: false
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                Filter size: 10
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: /ocs2_go2/optimizedFeetPoseTrajectory/LH
               Value: true
             - Alpha: 1
               Arrow Length: 0.30000001192092896
               Axes Length: 0.05000000074505806
               Axes Radius: 0.004999999888241291
-              Class: rviz/PoseArray
+              Class: rviz_default_plugins/PoseArray
               Color: 255; 25; 0
               Enabled: true
               Head Length: 0.07000000029802322
               Head Radius: 0.029999999329447746
               Name: RF
-              Queue Size: 10
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_go2/optimizedFeetPoseTrajectory/RF
-              Unreliable: false
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                Filter size: 10
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: /ocs2_go2/optimizedFeetPoseTrajectory/RF
               Value: true
             - Alpha: 1
               Arrow Length: 0.30000001192092896
               Axes Length: 0.05000000074505806
               Axes Radius: 0.004999999888241291
-              Class: rviz/PoseArray
+              Class: rviz_default_plugins/PoseArray
               Color: 255; 25; 0
               Enabled: true
               Head Length: 0.07000000029802322
               Head Radius: 0.029999999329447746
               Name: RH
-              Queue Size: 10
               Shaft Length: 0.23000000417232513
               Shaft Radius: 0.009999999776482582
               Shape: Axes
-              Topic: /ocs2_go2/optimizedFeetPoseTrajectory/RH
-              Unreliable: false
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                Filter size: 10
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: /ocs2_go2/optimizedFeetPoseTrajectory/RH
               Value: true
           Enabled: false
           Name: Feet Pose Trajectories
       Enabled: true
       Name: Optimized Trajectory
-    - Class: rviz/Group
+    - Class: rviz_common/Group
       Displays:
         - Alpha: 1
           Arrow Length: 0.30000001192092896
           Axes Length: 0.10000000149011612
           Axes Radius: 0.009999999776482582
-          Class: rviz/PoseArray
+          Class: rviz_default_plugins/PoseArray
           Color: 255; 25; 0
           Enabled: true
           Head Length: 0.07000000029802322
           Head Radius: 0.029999999329447746
           Name: CoM Pose
-          Queue Size: 10
           Shaft Length: 0.23000000417232513
           Shaft Radius: 0.009999999776482582
           Shape: Axes
-          Topic: ocs2_go2/currentPose
-          Unreliable: false
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: ocs2_go2/currentPose
           Value: true
-        - Class: rviz/MarkerArray
+        - Class: rviz_default_plugins/MarkerArray
           Enabled: true
-          Marker Topic: /ocs2_go2/currentState
           Name: State
           Namespaces:
-            Center of Pressure: true
-            EE Forces: true
-            EE Positions: true
-            Support Polygon: true
-          Queue Size: 1
+            {}
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: visualization_marker_array
           Value: true
         - Alpha: 1
           Arrow Length: 0.30000001192092896
           Axes Length: 0.10000000149011612
           Axes Radius: 0.009999999776482582
-          Class: rviz/PoseArray
+          Class: rviz_default_plugins/PoseArray
           Color: 255; 25; 0
           Enabled: false
           Head Length: 0.07000000029802322
           Head Radius: 0.029999999329447746
           Name: Feet Poses
-          Queue Size: 10
           Shaft Length: 0.23000000417232513
           Shaft Radius: 0.009999999776482582
           Shape: Axes
-          Topic: /ocs2_go2/currentFeetPoses
-          Unreliable: false
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /ocs2_go2/currentFeetPoses
           Value: false
-        - Class: rviz/Marker
+        - Class: rviz_default_plugins/Marker
           Enabled: false
-          Marker Topic: /ocs2_go2/localTerrain
           Name: LocalTerrain
           Namespaces:
             {}
-          Queue Size: 100
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: ""
           Value: false
-        - Class: rviz/MarkerArray
+        - Class: rviz_default_plugins/MarkerArray
           Enabled: false
-          Marker Topic: /ocs2_go2/currentCollisionSpheres
           Name: Collisions
           Namespaces:
             {}
-          Queue Size: 100
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: visualization_marker_array
           Value: false
       Enabled: true
       Name: Current
-    - Class: rviz/Group
+    - Class: rviz_common/Group
       Displays:
         - Alpha: 1
           Autocompute Intensity Bounds: true
@@ -822,23 +731,29 @@ Visualization Manager:
             Value: true
           Axis: Z
           Channel Name: intensity
-          Class: rviz/PointCloud2
+          Class: rviz_default_plugins/PointCloud2
           Color: 255; 255; 255
           Color Transformer: Intensity
           Decay Time: 0
           Enabled: true
           Invert Rainbow: false
           Max Color: 255; 255; 255
+          Max Intensity: 4096
           Min Color: 0; 0; 0
+          Min Intensity: 0
           Name: Signed distance
           Position Transformer: XYZ
-          Queue Size: 10
           Selectable: true
           Size (Pixels): 3
           Size (m): 0.009999999776482582
           Style: Flat Squares
-          Topic: /convex_plane_decomposition_ros/signed_distance_field
-          Unreliable: false
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /convex_plane_decomposition_ros/signed_distance_field
           Use Fixed Frame: true
           Use rainbow: true
           Value: true
@@ -848,61 +763,142 @@ Visualization Manager:
           Color: 200; 200; 200
           Color Layer: elevation
           Color Transformer: GridMapLayer
-          ColorMap: default
           Enabled: true
-          Grid Cell Decimation: 1
-          Grid Line Thickness: 0.10000000149011612
           Height Layer: elevation
           Height Transformer: GridMapLayer
           History Length: 1
-          Invert ColorMap: false
+          Invert Rainbow: false
           Max Color: 255; 255; 255
           Max Intensity: 10
           Min Color: 0; 0; 0
           Min Intensity: 0
           Name: GridMap
           Show Grid Lines: true
-          Topic: /elevation_mapping/elevation_map_raw
-          Unreliable: false
-          Use ColorMap: true
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /elevation_mapping/elevation_map_raw
+          Use Rainbow: true
           Value: true
       Enabled: true
       Name: Terrain
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Frame Timeout: 15
+      Frames:
+        All Enabled: true
+        FL_calf:
+          Value: true
+        FL_calflower:
+          Value: true
+        FL_calflower1:
+          Value: true
+        FL_foot:
+          Value: true
+        FR_calf:
+          Value: true
+        FR_calflower:
+          Value: true
+        FR_calflower1:
+          Value: true
+        FR_foot:
+          Value: true
+        Head_lower:
+          Value: true
+        Head_upper:
+          Value: true
+        RL_calf:
+          Value: true
+        RL_calflower:
+          Value: true
+        RL_calflower1:
+          Value: true
+        RL_foot:
+          Value: true
+        RR_calf:
+          Value: true
+        RR_calflower:
+          Value: true
+        RR_calflower1:
+          Value: true
+        RR_foot:
+          Value: true
+        base:
+          Value: true
+        imu:
+          Value: true
+        odom:
+          Value: true
+        radar:
+          Value: true
+        world:
+          Value: true
+      Marker Scale: 1
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+      Tree:
+        world:
+          odom:
+            {}
+      Update Interval: 0
+      Value: true
   Enabled: true
   Global Options:
     Background Color: 255; 255; 255
-    Default Light: true
     Fixed Frame: world
     Frame Rate: 30
   Name: root
   Tools:
-    - Class: rviz/Interact
+    - Class: rviz_default_plugins/Interact
       Hide Inactive Objects: true
-    - Class: rviz/MoveCamera
-    - Class: rviz/Select
-    - Class: rviz/FocusCamera
-    - Class: rviz/Measure
-    - Class: rviz/SetInitialPose
-      Theta std deviation: 0.2617993950843811
-      Topic: /initialpose
-      X std deviation: 0.5
-      Y std deviation: 0.5
-    - Class: rviz/SetGoal
-      Topic: /move_base_simple/goal
-    - Class: rviz/PublishPoint
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+      Line color: 128; 128; 0
+    - Class: rviz_default_plugins/SetInitialPose
+      Covariance x: 0.25
+      Covariance y: 0.25
+      Covariance yaw: 0.06853891909122467
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /initialpose
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /move_base_simple/goal
+    - Class: rviz_default_plugins/PublishPoint
       Single click: true
-      Topic: /clicked_point
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /clicked_point
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
   Value: true
   Views:
     Current:
-      Class: rviz/ThirdPersonFollower
+      Class: rviz_default_plugins/ThirdPersonFollower
       Distance: 2.5349531173706055
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
-      Field of View: 0.7853981852531433
       Focal Point:
         X: 0.8147555589675903
         Y: 0.34456419944763184
@@ -914,10 +910,11 @@ Visualization Manager:
       Near Clip Distance: 0.009999999776482582
       Pitch: 0.3252030909061432
       Target Frame: <Fixed Frame>
+      Value: ThirdPersonFollower (rviz_default_plugins)
       Yaw: 0.857906699180603
     Saved:
       - Angle: 3.140000104904175
-        Class: rviz/TopDownOrtho
+        Class: rviz_default_plugins/TopDownOrtho
         Enable Stereo Rendering:
           Stereo Eye Separation: 0.05999999865889549
           Stereo Focal Distance: 1
@@ -928,10 +925,11 @@ Visualization Manager:
         Near Clip Distance: 0.009999999776482582
         Scale: 582.8400268554688
         Target Frame: <Fixed Frame>
+        Value: TopDownOrtho (rviz_default_plugins)
         X: 0.16045600175857544
         Y: 0.09311659634113312
       - Angle: 6.260000228881836
-        Class: rviz/TopDownOrtho
+        Class: rviz_default_plugins/TopDownOrtho
         Enable Stereo Rendering:
           Stereo Eye Separation: 0.05999999865889549
           Stereo Focal Distance: 1
@@ -942,16 +940,16 @@ Visualization Manager:
         Near Clip Distance: 0.009999999776482582
         Scale: 266.7760009765625
         Target Frame: <Fixed Frame>
+        Value: TopDownOrtho (rviz_default_plugins)
         X: 2.279409885406494
         Y: -0.7245129942893982
-      - Class: rviz/Orbit
+      - Class: rviz_default_plugins/Orbit
         Distance: 3.5650899410247803
         Enable Stereo Rendering:
           Stereo Eye Separation: 0.05999999865889549
           Stereo Focal Distance: 1
           Swap Stereo Eyes: false
           Value: false
-        Field of View: 0.7853981852531433
         Focal Point:
           X: 4.226150035858154
           Y: -1.1256200075149536
@@ -963,15 +961,15 @@ Visualization Manager:
         Near Clip Distance: 0.009999999776482582
         Pitch: 0.434798002243042
         Target Frame: <Fixed Frame>
+        Value: Orbit (rviz_default_plugins)
         Yaw: 5.150000095367432
-      - Class: rviz/Orbit
+      - Class: rviz_default_plugins/Orbit
         Distance: 1.7256799936294556
         Enable Stereo Rendering:
           Stereo Eye Separation: 0.05999999865889549
           Stereo Focal Distance: 1
           Swap Stereo Eyes: false
           Value: false
-        Field of View: 0.7853981852531433
         Focal Point:
           X: 0.09568200260400772
           Y: -0.16040100157260895
@@ -983,14 +981,15 @@ Visualization Manager:
         Near Clip Distance: 0.009999999776482582
         Pitch: 0.3497979938983917
         Target Frame: base_link
+        Value: Orbit (rviz_default_plugins)
         Yaw: 5.114999771118164
 Window Geometry:
   Displays:
     collapsed: false
-  Height: 2086
+  Height: 1016
   Hide Left Dock: false
   Hide Right Dock: false
-  QMainWindow State: 000000ff00000000fd0000000400000000000003b70000078afc0200000008fb0000001200530065006c0065006300740069006f006e00000001e10000009b000000b000fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007302000001ed000001df00000185000000b0fb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000006e0000078a0000018200fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261000000010000012f00000432fc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fb0000000a005600690065007700730000000043000004320000013200fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000003bf0000003efc0100000002fb0000000800540069006d00650000000000000003bf000008d800fffffffb0000000800540069006d0065010000000000000450000000000000000000000aad0000078a00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  QMainWindow State: 000000ff00000000fd0000000400000000000003b70000039efc0200000008fb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007302000001ed000001df00000185000000b0fb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003d0000039e000000c900fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261000000010000012f00000432fc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fb0000000a00560069006500770073000000004300000432000000a400fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000003bf0000003efc0100000002fb0000000800540069006d00650000000000000003bf000002fb00fffffffb0000000800540069006d006501000000000000045000000000000000000000037d0000039e00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Selection:
     collapsed: false
   Time:
@@ -999,6 +998,6 @@ Window Geometry:
     collapsed: false
   Views:
     collapsed: false
-  Width: 3696
-  X: 3984
-  Y: 0
+  Width: 1850
+  X: 70
+  Y: 27

@@ -9,54 +9,60 @@ from launch.substitutions import LaunchConfiguration
 def generate_launch_description():
     ld = launch.LaunchDescription([
         launch.actions.DeclareLaunchArgument(
-            name='robot_name',
-            default_value='go2',
+            name='robot_name'
         ),
         launch.actions.DeclareLaunchArgument(
             name='config_name',
-            default_value=''
-        ),        
+        ),
         launch.actions.DeclareLaunchArgument(
             name='rviz',
             default_value='true'
-        ),  
-        launch.actions.DeclareLaunchArgument(
-            name='performance_indices',
-            default_value='true'
-        ),            
-        launch.actions.DeclareLaunchArgument(
-            name='description_name',
-            default_value=os.path.join(get_package_share_directory('ocs2_go2_mpc'), 'config/go2/targetCommand.info')
-        ),                      
+        ),
         launch.actions.DeclareLaunchArgument(
             name='target_command',
             default_value=''
         ),
         launch.actions.DeclareLaunchArgument(
-            name="urdfFile",
-            default_value=os.path.join(get_package_share_directory("go2_description"),"urdf/go2_simplified.urdf"),
-            description="Absolute path to robot urdf file",
-        ),
-        launch.actions.DeclareLaunchArgument(
-            name="taskFile",
-            default_value=os.path.join(get_package_share_directory("go2_interface"),"config/task.info"),
-            description="Absolute path to task file",
-        ),
-        launch.actions.DeclareLaunchArgument(
-            name="frameFile",
-            default_value=os.path.join(get_package_share_directory("go2_interface"),"config/frame_declaration.info"),
-            description="Absolute path to frame file",
-        ),
-        launch.actions.DeclareLaunchArgument(
-            name="sqpFile",
-            default_value=os.path.join(get_package_share_directory("go2_interface"),"config/sqp.info"),
-            description="Absolute path to SQP file",
-        ),        
-        launch.actions.DeclareLaunchArgument(
             name='description_name',
             default_value='ocs2_go2_description'
         ),
-
+        launch.actions.DeclareLaunchArgument(
+            "taskFile",
+            default_value=os.path.join(
+                get_package_share_directory("go2_interface"),
+                "config/task.info"
+            ),
+            description="Absolute path to task file",
+        ),    
+        launch.actions.DeclareLaunchArgument(
+            "urdfFile",
+            default_value=LaunchConfiguration('description_name'),
+            description="Absolute path to robot urdf file",
+        ),           
+        launch.actions.DeclareLaunchArgument(
+            "frameFile",
+            default_value=os.path.join(
+                get_package_share_directory("go2_interface"),
+                "config/frame_declaration.info"
+            ),
+            description="Absolute path to frame file",
+        ),        
+        launch.actions.DeclareLaunchArgument(
+            "sqpFile",
+            default_value=os.path.join(
+                get_package_share_directory("go2_interface"),
+                "config/sqp.info"
+            ),
+            description="Absolute path to SQP file",
+        ),       
+        launch.actions.DeclareLaunchArgument(
+            "gaitCommandFile",
+            default_value=os.path.join(
+                get_package_share_directory("go2_interface"),
+                "config/gait_go2.info"
+            ),
+            description="Absolute path to OCS2 gait command file",
+        ),         
         launch.actions.IncludeLaunchDescription(
             launch.launch_description_sources.PythonLaunchDescriptionSource(
                 os.path.join(get_package_share_directory(
@@ -78,23 +84,44 @@ def generate_launch_description():
             executable='ocs2_go2_mpc_mpc_node',
             name='ocs2_go2_mpc_mpc_node',
             prefix="",
-            arguments=[LaunchConfiguration('description_name'), LaunchConfiguration('config_name')],
-            output='screen'
+            # arguments=[LaunchConfiguration('description_name'), LaunchConfiguration('config_name')],
+            output='screen',
+            parameters=[
+                {
+                    'taskFile': LaunchConfiguration('taskFile'),
+                    'urdfFile': LaunchConfiguration('urdfFile'),
+                    'frameFile': LaunchConfiguration('frameFile'),
+                    'sqpFile': LaunchConfiguration('sqpFile'),
+                }
+            ]
         ),
         launch_ros.actions.Node(
             package='ocs2_go2_mpc',
             executable='ocs2_go2_mpc_dummy_mrt_node',
             name='ocs2_go2_mpc_dummy_mrt_node',
             prefix="gnome-terminal --",
-            arguments=[LaunchConfiguration('description_name'), LaunchConfiguration('config_name')],
-            output='screen'
+            # arguments=[LaunchConfiguration('description_name'), LaunchConfiguration('config_name')],
+            output='screen',
+            parameters=[
+                {
+                    'taskFile': LaunchConfiguration('taskFile'),
+                    'urdfFile': LaunchConfiguration('urdfFile'),
+                    'frameFile': LaunchConfiguration('frameFile'),
+                    'sqpFile': LaunchConfiguration('sqpFile'),
+                }
+            ]
         ),
         launch_ros.actions.Node(
             package='ocs2_go2_commands',
             executable='gait_command_node',
             name='gait_command_node',
             prefix="gnome-terminal --",
-            output='screen'
+            output='screen',
+            parameters=[
+                {
+                    'gaitCommandFile': launch.substitutions.LaunchConfiguration('gaitCommandFile'),
+                }
+            ]
         ),
         launch_ros.actions.Node(
             package='ocs2_go2_commands',

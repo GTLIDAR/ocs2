@@ -10,17 +10,17 @@ def load_file_content(file_path):
         return file.read()  
 
 def generate_launch_description():
-    target_command = get_package_share_directory('ocs2_anymal_mpc') + "/config/c_series/targetCommand.info"
-    description_name = get_package_share_directory('ocs2_anymal_models') + "/urdf/anymal_camel_rsl.urdf"
+    target_command = get_package_share_directory('ocs2_go2_mpc') + "/config/go2_series/targetCommand.info"
+    description_name = get_package_share_directory("go2_description") + "/urdf/go2_simplified.urdf"
     ld = launch.LaunchDescription([
         launch.actions.IncludeLaunchDescription(
             launch.launch_description_sources.PythonLaunchDescriptionSource(
                 os.path.join(get_package_share_directory(
-                    'ocs2_anymal_mpc'), 'launch/mpc.launch.py')
+                    'ocs2_go2_mpc'), 'launch/mpc.launch.py')
             ),
             launch_arguments={
-                'robot_name': 'camel',
-                'config_name': 'c_series',
+                'robot_name': 'go2',
+                'config_name': 'go2_series',
                 'description_name': description_name,
                 'target_command': target_command
             }.items()
