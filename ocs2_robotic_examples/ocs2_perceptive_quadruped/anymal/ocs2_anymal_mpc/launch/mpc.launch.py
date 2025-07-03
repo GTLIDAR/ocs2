@@ -13,7 +13,6 @@ def generate_launch_description():
         ),
         launch.actions.DeclareLaunchArgument(
             name='config_name',
-            default_value=''
         ),
         launch.actions.DeclareLaunchArgument(
             name='rviz',
