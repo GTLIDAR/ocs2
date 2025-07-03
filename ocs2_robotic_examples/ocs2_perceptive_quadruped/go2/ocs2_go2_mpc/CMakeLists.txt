@@ -53,13 +53,13 @@ target_link_libraries(${PROJECT_NAME}_mpc_node
 )
 
 # MPC debugging executable
-add_executable(${PROJECT_NAME}_mpc_debugging_node
-  src/Go2MpcNode.cpp
+add_executable(${PROJECT_NAME}_debugging_node
+  src/MpcDebugging.cpp
 )
-ament_target_dependencies(${PROJECT_NAME}_mpc_debugging_node
+ament_target_dependencies(${PROJECT_NAME}_debugging_node
   ${dependencies}
 )
-target_link_libraries(${PROJECT_NAME}_mpc_debugging_node
+target_link_libraries(${PROJECT_NAME}_debugging_node
   ${PROJECT_NAME}
 )
 
@@ -106,6 +106,7 @@ install(DIRECTORY config launch
 )
 install(TARGETS 
   ${PROJECT_NAME}_mpc_node 
+  ${PROJECT_NAME}_debugging_node
   ${PROJECT_NAME}_dummy_mrt_node
   DESTINATION lib/${PROJECT_NAME}
 )

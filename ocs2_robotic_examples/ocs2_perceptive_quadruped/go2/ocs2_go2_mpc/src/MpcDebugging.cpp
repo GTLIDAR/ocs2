@@ -2,9 +2,10 @@
 // Created by rgrandia on 31.03.22.
 //
 
-#include <ros/init.h>
-#include <ros/node_handle.h>
-#include <ros/package.h>
+// #include <ros/init.h>
+// #include <ros/node_handle.h>
+// #include <ros/package.h>
+#include "rclcpp/rclcpp.hpp"
 
 #include <ocs2_mpc/MPC_MRT_Interface.h>
 
@@ -22,7 +23,7 @@ int main(int argc, char* argv[])
   rclcpp::init(argc, argv);
   rclcpp::Node::SharedPtr node = rclcpp::Node::make_shared("mpc_debugging_demo");
 
-  ROS_INFO_STREAM("Starting the MPC debugging demo");
+  RCLCPP_INFO_STREAM(node->get_logger(), "Starting the MPC debugging demo");
   
   /////////
   // NEW //
@@ -74,13 +75,13 @@ int main(int argc, char* argv[])
 
   // ======= Placeholder for synchronized modules, not using yet ======== //
 
-  ROS_INFO_STREAM("Creating gait");
+  RCLCPP_INFO_STREAM(node->get_logger(), "Creating gait");
 
   // Gait
   ocs2::scalar_t initTime = 0.0;
   ocs2::scalar_t stanceTime = 1.0;
 
-  ROS_INFO_STREAM("Creating MPC_MRT_Interface");
+  RCLCPP_INFO_STREAM(node->get_logger(), "Creating MPC_MRT_Interface");
 
   ocs2::MPC_MRT_Interface mpcInterface(*mpcPtr);
 
@@ -113,27 +114,27 @@ int main(int argc, char* argv[])
   {
     try 
     {
-      ROS_INFO_STREAM("observation (pre-mpc): \n");
-      ROS_INFO_STREAM("   time:                " << observation.time);
-      ROS_INFO_STREAM("   mode:                " << observation.mode);
-      ROS_INFO_STREAM("   state: ");
-      ROS_INFO_STREAM("     torso orientation: " << observation.state.segment(0,3).transpose());
-      ROS_INFO_STREAM("     torso position:    " << observation.state.segment(3,3).transpose());
-      ROS_INFO_STREAM("     torso angular vel: " << observation.state.segment(6,3).transpose());
-      ROS_INFO_STREAM("     torso linear vel:  " << observation.state.segment(9,3).transpose());
-      ROS_INFO_STREAM("     LF joint pos:      " << observation.state.segment(12,3).transpose());
-      ROS_INFO_STREAM("     RF joint pos:      " << observation.state.segment(15,3).transpose());
-      ROS_INFO_STREAM("     LH joint pos:      " << observation.state.segment(18,3).transpose());
-      ROS_INFO_STREAM("     RH joint pos:      " << observation.state.segment(21,3).transpose());
-      ROS_INFO_STREAM("   input: ");
-      ROS_INFO_STREAM("     LF contact force:  " << observation.input.segment(0,3).transpose());
-      ROS_INFO_STREAM("     RF contact force:  " << observation.input.segment(3,3).transpose());
-      ROS_INFO_STREAM("     LH contact force:  " << observation.input.segment(6,3).transpose());
-      ROS_INFO_STREAM("     RH contact force:  " << observation.input.segment(9,3).transpose());
-      ROS_INFO_STREAM("     LF joint vel:      " << observation.input.segment(12,3).transpose());
-      ROS_INFO_STREAM("     RF joint vel:      " << observation.input.segment(15,3).transpose());
-      ROS_INFO_STREAM("     LH joint vel:      " << observation.input.segment(18,3).transpose());
-      ROS_INFO_STREAM("     RH joint vel:      " << observation.input.segment(21,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "observation (pre-mpc): \n");
+      RCLCPP_INFO_STREAM(node->get_logger(), "   time:                " << observation.time);
+      RCLCPP_INFO_STREAM(node->get_logger(), "   mode:                " << observation.mode);
+      RCLCPP_INFO_STREAM(node->get_logger(), "   state: ");
+      RCLCPP_INFO_STREAM(node->get_logger(), "     torso orientation: " << observation.state.segment(0,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     torso position:    " << observation.state.segment(3,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     torso angular vel: " << observation.state.segment(6,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     torso linear vel:  " << observation.state.segment(9,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     LF joint pos:      " << observation.state.segment(12,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     RF joint pos:      " << observation.state.segment(15,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     LH joint pos:      " << observation.state.segment(18,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     RH joint pos:      " << observation.state.segment(21,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "   input: ");
+      RCLCPP_INFO_STREAM(node->get_logger(), "     LF contact force:  " << observation.input.segment(0,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     RF contact force:  " << observation.input.segment(3,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     LH contact force:  " << observation.input.segment(6,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     RH contact force:  " << observation.input.segment(9,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     LF joint vel:      " << observation.input.segment(12,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     RF joint vel:      " << observation.input.segment(15,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     LH joint vel:      " << observation.input.segment(18,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     RH joint vel:      " << observation.input.segment(21,3).transpose());
 
       // run MPC at current observation
       mpcInterface.setCurrentObservation(observation);
@@ -144,29 +145,29 @@ int main(int argc, char* argv[])
       ocs2::vector_t tmp;
       mpcInterface.evaluatePolicy(observation.time, observation.state, tmp, observation.input, observation.mode);
 
-      ROS_INFO_STREAM("observation (post-mpc): \n");
-      ROS_INFO_STREAM("   time:                " << observation.time);
-      ROS_INFO_STREAM("   mode:                " << observation.mode);
-      ROS_INFO_STREAM("   state: ");
-      ROS_INFO_STREAM("     torso orientation: " << observation.state.segment(0,3).transpose());
-      ROS_INFO_STREAM("     torso position:    " << observation.state.segment(3,3).transpose());
-      ROS_INFO_STREAM("     torso angular vel: " << observation.state.segment(6,3).transpose());
-      ROS_INFO_STREAM("     torso linear vel:  " << observation.state.segment(9,3).transpose());
-      ROS_INFO_STREAM("     LF joint pos:      " << observation.state.segment(12,3).transpose());
-      ROS_INFO_STREAM("     RF joint pos:      " << observation.state.segment(15,3).transpose());
-      ROS_INFO_STREAM("     LH joint pos:      " << observation.state.segment(18,3).transpose());
-      ROS_INFO_STREAM("     RH joint pos:      " << observation.state.segment(21,3).transpose());
-      ROS_INFO_STREAM("   input: ");
-      ROS_INFO_STREAM("     LF contact force:  " << observation.input.segment(0,3).transpose());
-      ROS_INFO_STREAM("     RF contact force:  " << observation.input.segment(3,3).transpose());
-      ROS_INFO_STREAM("     LH contact force:  " << observation.input.segment(6,3).transpose());
-      ROS_INFO_STREAM("     RH contact force:  " << observation.input.segment(9,3).transpose());
-      ROS_INFO_STREAM("     LF joint vel:      " << observation.input.segment(12,3).transpose());
-      ROS_INFO_STREAM("     RF joint vel:      " << observation.input.segment(15,3).transpose());
-      ROS_INFO_STREAM("     LH joint vel:      " << observation.input.segment(18,3).transpose());
-      ROS_INFO_STREAM("     RH joint vel:      " << observation.input.segment(21,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "observation (post-mpc): \n");
+      RCLCPP_INFO_STREAM(node->get_logger(), "   time:                " << observation.time);
+      RCLCPP_INFO_STREAM(node->get_logger(), "   mode:                " << observation.mode);
+      RCLCPP_INFO_STREAM(node->get_logger(), "   state: ");
+      RCLCPP_INFO_STREAM(node->get_logger(), "     torso orientation: " << observation.state.segment(0,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     torso position:    " << observation.state.segment(3,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     torso angular vel: " << observation.state.segment(6,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     torso linear vel:  " << observation.state.segment(9,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     LF joint pos:      " << observation.state.segment(12,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     RF joint pos:      " << observation.state.segment(15,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     LH joint pos:      " << observation.state.segment(18,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     RH joint pos:      " << observation.state.segment(21,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "   input: ");
+      RCLCPP_INFO_STREAM(node->get_logger(), "     LF contact force:  " << observation.input.segment(0,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     RF contact force:  " << observation.input.segment(3,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     LH contact force:  " << observation.input.segment(6,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     RH contact force:  " << observation.input.segment(9,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     LF joint vel:      " << observation.input.segment(12,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     RF joint vel:      " << observation.input.segment(15,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     LH joint vel:      " << observation.input.segment(18,3).transpose());
+      RCLCPP_INFO_STREAM(node->get_logger(), "     RH joint vel:      " << observation.input.segment(21,3).transpose());
 
-      break;
+      // break;
 
     } catch (std::exception& e) 
     {
