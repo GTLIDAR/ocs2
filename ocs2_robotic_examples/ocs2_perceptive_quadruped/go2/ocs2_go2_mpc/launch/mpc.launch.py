@@ -9,18 +9,12 @@ from launch.substitutions import LaunchConfiguration
 def generate_launch_description():
     ld = launch.LaunchDescription([
         launch.actions.DeclareLaunchArgument(
-            name='robot_name'
-        ),
-        launch.actions.DeclareLaunchArgument(
-            name='config_name',
-        ),
-        launch.actions.DeclareLaunchArgument(
-            name='rviz',
-            default_value='true'
-        ),
-        launch.actions.DeclareLaunchArgument(
             name='target_command',
-            default_value=''
+            default_value=os.path.join(
+                get_package_share_directory("go2_interface"),
+                "config/targetCommand.info"
+            ),
+            description="Absolute path to target command file",
         ),
         launch.actions.DeclareLaunchArgument(
             name='description_name',
@@ -84,7 +78,6 @@ def generate_launch_description():
             executable='ocs2_go2_mpc_mpc_node',
             name='ocs2_go2_mpc_mpc_node',
             prefix="",
-            # arguments=[LaunchConfiguration('description_name'), LaunchConfiguration('config_name')],
             output='screen',
             parameters=[
                 {
@@ -100,7 +93,6 @@ def generate_launch_description():
             executable='ocs2_go2_mpc_dummy_mrt_node',
             name='ocs2_go2_mpc_dummy_mrt_node',
             prefix="gnome-terminal --",
-            # arguments=[LaunchConfiguration('description_name'), LaunchConfiguration('config_name')],
             output='screen',
             parameters=[
                 {
@@ -131,14 +123,14 @@ def generate_launch_description():
             arguments=[LaunchConfiguration('target_command')],
             output='screen'
         ),
-        launch_ros.actions.Node(
-            package='ocs2_go2_commands',
-            executable='motion_command_node',
-            name='motion_command_node',
-            prefix="gnome-terminal --",
-            arguments=['dummy'],
-            output='screen'
-        ),
+        # launch_ros.actions.Node(
+        #     package='ocs2_go2_commands',
+        #     executable='motion_command_node',
+        #     name='motion_command_node',
+        #     prefix="gnome-terminal --",
+        #     arguments=['dummy'],
+        #     output='screen'
+        # ),
     ])
     return ld
 

@@ -32,7 +32,7 @@ void customQuadrupedDummyNode(const rclcpp::Node::SharedPtr &node, const CustomQ
       quadrupedInterface.getKinematicModel(), quadrupedInterface.getJointNames(), quadrupedInterface.getBaseName(), node);
 
   // Logging
-  std::string logFileName = "/tmp/ocs2/QuadrupedDummyNodeLog.txt";
+  std::string logFileName = "/tmp/ocs2/CustomQuadrupedDummyNodeLog.txt";
   auto logger = std::make_shared<switched_model::CustomQuadrupedLogger>(logFileName, quadrupedInterface.getKinematicModel(),
                                                                         quadrupedInterface.getComModel());
 

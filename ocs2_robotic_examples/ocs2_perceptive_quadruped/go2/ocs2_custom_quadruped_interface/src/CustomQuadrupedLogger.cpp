@@ -17,12 +17,16 @@ CustomQuadrupedLogger::CustomQuadrupedLogger(std::string logFileName, const kine
     : logFileName_(std::move(logFileName)),
       kinematicModel_(kinematicModel.clone()),
       comModel_(comModel.clone()),
-      additionalColumns_(std::move(additionalColumns)) {}
+      additionalColumns_(std::move(additionalColumns)) 
+{
+  std::cerr << "[CustomQuadrupedLogger] Logging to '" << logFileName_ << "'\n";
+}
 
 CustomQuadrupedLogger::~CustomQuadrupedLogger() {
   Eigen::IOFormat CommaFmt(Eigen::StreamPrecision, Eigen::DontAlignCols, ", ", ", ", "", "", "", "");
 
-  if (std::ofstream logfile{logFileName_}) {
+  if (std::ofstream logfile{logFileName_}) 
+  {
     logfile << getLogHeader() << std::endl;
     for (int i = 1; i < buffer_.size(); ++i) {
       logfile << buffer_[i].transpose().format(CommaFmt) << ", \n";
