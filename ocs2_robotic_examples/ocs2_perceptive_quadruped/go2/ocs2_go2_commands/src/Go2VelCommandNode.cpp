@@ -158,7 +158,7 @@ int main(int argc, char* argv[])
                                                   robot_name, 
                                                   &cmdVelToTargetTrajectories);
 
-  rclcpp::Rate rate(10.0);
+  rclcpp::Rate rate(2.0);
   while (rclcpp::ok())
   {
     target_pose_command.send_target_trajectories();

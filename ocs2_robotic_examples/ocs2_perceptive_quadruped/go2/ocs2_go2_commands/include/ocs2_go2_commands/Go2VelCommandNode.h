@@ -36,17 +36,17 @@ public:
     // Trajectories publisher
     target_trajectories_publisher_.reset(new TargetTrajectoriesRosPublisher(node, topic_prefix));
 
-    auto observation_callback = [this](const ocs2_msgs::msg::MpcObservation::ConstPtr& msg) 
+    auto observation_callback = [this](const ocs2_msgs::msg::MpcObservation& msg) 
     {
       std::lock_guard<std::mutex> lock(latest_observation_mutex_);
-      latest_observation_ = ros_msg_conversions::readObservationMsg(*msg);
+      latest_observation_ = ros_msg_conversions::readObservationMsg(msg);
     };
 
     observation_sub_ =
         node->create_subscription<ocs2_msgs::msg::MpcObservation>(topic_prefix + "_mpc_observation", 1, observation_callback);
 
     // cmd_vel subscriber
-    auto cmd_vel_callback = [this](const geometry_msgs::msg::Twist::ConstPtr& msg) 
+    auto cmd_vel_callback = [this](const geometry_msgs::msg::Twist& msg) 
     {
       // std::cout << "[cmd_vel_callback]" << std::endl;
       
@@ -70,7 +70,7 @@ public:
       // cmd_vel[2] = msg->linear.z;
       // cmd_vel[3] = msg->angular.z;
 
-      latest_cmd_vel_ = *msg;
+      latest_cmd_vel_ = msg;
       new_cmd_vel = true;
     };
 
@@ -86,9 +86,19 @@ public:
 
     // latest_cmd_vel_.linear.x = -0.05;
 
+    // std::cout << "[send_target_trajectories] latest_cmd_vel: " << std::endl;
+    // std::cout << "    linear: " << std::endl;
+    // std::cout << "        x: " << latest_cmd_vel_.linear.x << std::endl;
+    // std::cout << "        y: " << latest_cmd_vel_.linear.y << std::endl;
+    // std::cout << "        z: " << latest_cmd_vel_.linear.z << std::endl;
+    // std::cout << "    angular: " << std::endl;
+    // std::cout << "        x: " << latest_cmd_vel_.angular.x << std::endl;
+    // std::cout << "        y: " << latest_cmd_vel_.angular.y << std::endl;
+    // std::cout << "        z: " << latest_cmd_vel_.angular.z << std::endl;
+
     const auto trajectories = cmd_vel_to_target_trajectories_(latest_cmd_vel_, latest_observation_);
     target_trajectories_publisher_->publishTargetTrajectories(trajectories);
-    new_cmd_vel = false;
+    new_cmd_vel = true;
   }
 
 private:
