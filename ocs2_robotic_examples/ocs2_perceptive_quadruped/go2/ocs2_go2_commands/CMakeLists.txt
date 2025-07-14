@@ -130,9 +130,6 @@ install(TARGETS
   target_vel_command_node
   DESTINATION lib/${PROJECT_NAME}
 )
-install(DIRECTORY config
-  DESTINATION share/${PROJECT_NAME}/
-)
 
 #############
 ## Testing ##

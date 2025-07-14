@@ -18,7 +18,7 @@ def generate_launch_description():
         ),
         launch.actions.DeclareLaunchArgument(
             name='description_name',
-            default_value='ocs2_go2_description'
+            # default_value=''
         ),
         launch.actions.DeclareLaunchArgument(
             "taskFile",

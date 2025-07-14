@@ -78,8 +78,8 @@ CustomQuadrupedVisualizer::CustomQuadrupedVisualizer(
       node->create_publisher<visualization_msgs::msg::MarkerArray>(
           "/ocs2_go2/currentCollisionSpheres", 1);
 
-  quadrupedTfPublisher_.launchNode(node, "ocs2_go2_description",
-                                   std::move(jointNames), std::move(baseName));
+  // quadrupedTfPublisher_.launchNode(node, "ocs2_go2_description",
+  //                                  std::move(jointNames), std::move(baseName));
 }
 
 void CustomQuadrupedVisualizer::update(const ocs2::SystemObservation& observation,
@@ -124,7 +124,7 @@ void CustomQuadrupedVisualizer::publishObservation(
   }
 
   // Publish
-  quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
+  // quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
   publishCartesianMarkers(timeStamp, modeNumber2StanceLeg(observation.mode),
                           feetPosition, feetForce);
   publishEndEffectorPoses(timeStamp, feetPosition, feetOrientations);
