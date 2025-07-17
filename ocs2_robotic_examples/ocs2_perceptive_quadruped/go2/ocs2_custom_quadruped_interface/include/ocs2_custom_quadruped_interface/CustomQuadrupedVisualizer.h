@@ -48,9 +48,11 @@ class CustomQuadrupedVisualizer : public ocs2::DummyObserver {
    * @param maxUpdateFrequency : maximum publish frequency measured in MPC time.
    */
   CustomQuadrupedVisualizer(const kinematic_model_t& kinematicModel,
-                      std::vector<std::string> jointNames, std::string baseName,
-                      const rclcpp::Node::SharedPtr& node,
-                      scalar_t maxUpdateFrequency = 1000.0);
+                            std::vector<std::string> jointNames, 
+                            std::string baseName,
+                            const rclcpp::Node::SharedPtr& node,
+                            scalar_t maxUpdateFrequency = 1000.0,
+                            const bool & includeTFs = true);
 
   ~CustomQuadrupedVisualizer() override = default;
 
@@ -122,6 +124,7 @@ class CustomQuadrupedVisualizer : public ocs2::DummyObserver {
 
   scalar_t lastTime_;
   scalar_t minPublishTimeDifference_;
+  bool includeTFs_;
 };
 
 }  // namespace switched_model

@@ -8,8 +8,22 @@
 
 namespace switched_model {
 
-feet_array_t<std::vector<ContactTiming>> extractContactTimingsPerLeg(const ocs2::ModeSchedule& modeSchedule) {
+feet_array_t<std::vector<ContactTiming>> extractContactTimingsPerLeg(const ocs2::ModeSchedule& modeSchedule) 
+{
+  // std::cout << "[extractContactTimingsPerLeg()]" << std::endl;
+
   feet_array_t<std::vector<ContactTiming>> contactTimingsPerLeg;
+
+  // std::cout << "  modeSchedule.eventTimes: ";
+  // for (const auto& time : modeSchedule.eventTimes) {
+  //   std::cout << time << " ";
+  // }
+  // std::cout << std::endl; 
+  // std::cout << "  modeSchedule.modeSequence: ";
+  // for (const auto& mode : modeSchedule.modeSequence) {
+  //   std::cout << mode << " ";
+  // }
+  // std::cout << std::endl;
 
   // Convert mode sequence to a contact flag vector per leg
   const auto contactSequencePerLeg = extractContactFlags(modeSchedule.modeSequence);

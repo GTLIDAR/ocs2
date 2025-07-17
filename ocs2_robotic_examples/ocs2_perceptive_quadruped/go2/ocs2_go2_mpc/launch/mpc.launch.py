@@ -2,12 +2,23 @@ import os
 import sys
 
 import launch
+from launch.conditions import IfCondition
 import launch_ros.actions
 from ament_index_python.packages import get_package_share_directory
 from launch.substitutions import LaunchConfiguration
 
 def generate_launch_description():
     ld = launch.LaunchDescription([
+        launch.actions.DeclareLaunchArgument(
+            name='use_target_pose',
+            default_value='false',
+            description='Use target pose command',
+        ),
+        launch.actions.DeclareLaunchArgument(
+            name='use_target_velocity',
+            default_value='true',
+            description='Use target velocity command',
+        ),        
         launch.actions.DeclareLaunchArgument(
             name='target_command',
             default_value=os.path.join(
@@ -121,16 +132,28 @@ def generate_launch_description():
             name='target_command_node',
             prefix="gnome-terminal --",
             arguments=[LaunchConfiguration('target_command')],
+            condition=IfCondition(LaunchConfiguration('use_target_pose')),
             output='screen'
         ),
-        # launch_ros.actions.Node(
-        #     package='ocs2_go2_commands',
-        #     executable='motion_command_node',
-        #     name='motion_command_node',
-        #     prefix="gnome-terminal --",
-        #     arguments=['dummy'],
-        #     output='screen'
-        # ),
+        launch_ros.actions.Node(
+            package='ocs2_go2_commands',
+            executable='target_vel_command_node',
+            name='target_vel_command_node',
+            condition=IfCondition(LaunchConfiguration('use_target_velocity')),
+            output='log',
+            parameters=[
+                {
+                    'taskFile': LaunchConfiguration('taskFile'),
+                }
+            ]
+        ),    
+        launch_ros.actions.Node(
+            package='ocs2_go2_commands',
+            executable='cmd_vel_scorer_node',
+            name='cmd_vel_scorer_node',
+            output='screen',
+            prefix="gnome-terminal --",
+        ),            
     ])
     return ld
 

@@ -20,12 +20,17 @@ namespace switched_model {
 
 CustomQuadrupedVisualizer::CustomQuadrupedVisualizer(
                                                       const kinematic_model_t& kinematicModel,
-                                                      std::vector<std::string> jointNames, std::string baseName,
-                                                      const rclcpp::Node::SharedPtr& node, scalar_t maxUpdateFrequency)
+                                                      std::vector<std::string> jointNames, 
+                                                      std::string baseName,
+                                                      const rclcpp::Node::SharedPtr& node, 
+                                                      scalar_t maxUpdateFrequency,
+                                                      const bool & includeTFs)
     : node_(node),
       kinematicModelPtr_(kinematicModel.clone()),
       lastTime_(std::numeric_limits<scalar_t>::lowest()),
-      minPublishTimeDifference_(1.0 / maxUpdateFrequency) {
+      minPublishTimeDifference_(1.0 / maxUpdateFrequency),
+      includeTFs_(includeTFs)  
+{
   costDesiredBasePositionPublisher_ =
       node->create_publisher<visualization_msgs::msg::Marker>(
           "/ocs2_go2/desiredBaseTrajectory", 1);
@@ -78,8 +83,14 @@ CustomQuadrupedVisualizer::CustomQuadrupedVisualizer(
       node->create_publisher<visualization_msgs::msg::MarkerArray>(
           "/ocs2_go2/currentCollisionSpheres", 1);
 
-  // quadrupedTfPublisher_.launchNode(node, "ocs2_go2_description",
-  //                                  std::move(jointNames), std::move(baseName));
+  if (includeTFs_) 
+  {
+    quadrupedTfPublisher_.launchNode(node, "ocs2_go2_description",
+                                  std::move(jointNames), std::move(baseName));
+  } else
+  {
+    RCLCPP_DEBUG_STREAM(node_->get_logger(), "CustomQuadrupedVisualizer: TFs are not published.");
+  }
 }
 
 void CustomQuadrupedVisualizer::update(const ocs2::SystemObservation& observation,
@@ -124,7 +135,10 @@ void CustomQuadrupedVisualizer::publishObservation(
   }
 
   // Publish
-  // quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
+  if (includeTFs_)
+  {
+    quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
+  }
   publishCartesianMarkers(timeStamp, modeNumber2StanceLeg(observation.mode),
                           feetPosition, feetForce);
   publishEndEffectorPoses(timeStamp, feetPosition, feetOrientations);
