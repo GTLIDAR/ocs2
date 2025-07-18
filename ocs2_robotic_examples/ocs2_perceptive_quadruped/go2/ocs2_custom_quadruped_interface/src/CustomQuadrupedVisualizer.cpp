@@ -96,8 +96,12 @@ CustomQuadrupedVisualizer::CustomQuadrupedVisualizer(
 
 void CustomQuadrupedVisualizer::update(const ocs2::SystemObservation& observation,
                                  const ocs2::PrimalSolution& primalSolution,
-                                 const ocs2::CommandData& command) {
-  if (observation.time - lastTime_ > minPublishTimeDifference_) {
+                                 const ocs2::CommandData& command) 
+{
+  std::cout << "CustomQuadrupedVisualizer::update()" << std::endl;
+  if (observation.time - lastTime_ > minPublishTimeDifference_) 
+  {
+    std::cout << "publishing observation" << std::endl;
     const auto timeStamp = node_->get_clock()->now();
     publishObservation(timeStamp, observation);
     publishDesiredTrajectory(timeStamp, command.mpcTargetTrajectories_);

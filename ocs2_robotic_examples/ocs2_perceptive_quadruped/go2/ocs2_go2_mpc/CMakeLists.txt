@@ -78,6 +78,17 @@ target_link_libraries(${PROJECT_NAME}_dummy_mrt_node
   ${PROJECT_NAME}
 )
 
+# dummy executable
+add_executable(${PROJECT_NAME}_mpc_mrt_node
+  src/Go2MpcMrtNode.cpp
+)
+ament_target_dependencies(${PROJECT_NAME}_mpc_mrt_node
+  ${dependencies}
+)
+target_link_libraries(${PROJECT_NAME}_mpc_mrt_node
+  ${PROJECT_NAME}
+)
+
 #########################
 ###   CLANG TOOLING   ###
 #########################
@@ -112,6 +123,7 @@ install(TARGETS
   ${PROJECT_NAME}_mpc_node 
   ${PROJECT_NAME}_mpc_mrt_debugging_node
   ${PROJECT_NAME}_dummy_mrt_node
+  ${PROJECT_NAME}_mpc_mrt_node
   DESTINATION lib/${PROJECT_NAME}
 )
 
