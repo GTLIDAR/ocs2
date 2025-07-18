@@ -31,7 +31,7 @@ CustomQuadrupedVisualizer::CustomQuadrupedVisualizer(
       minPublishTimeDifference_(1.0 / maxUpdateFrequency),
       includeTFs_(includeTFs)  
 {
-  std::cout << "Launching CustomQuadrupedVisualizer" << std::endl;
+  // std::cout << "Launching CustomQuadrupedVisualizer" << std::endl;
 
   costDesiredBasePositionPublisher_ =
       node->create_publisher<visualization_msgs::msg::Marker>(
@@ -98,10 +98,10 @@ void CustomQuadrupedVisualizer::update(const ocs2::SystemObservation& observatio
                                  const ocs2::PrimalSolution& primalSolution,
                                  const ocs2::CommandData& command) 
 {
-  std::cout << "CustomQuadrupedVisualizer::update()" << std::endl;
+  // std::cout << "CustomQuadrupedVisualizer::update()" << std::endl;
   if (observation.time - lastTime_ > minPublishTimeDifference_) 
   {
-    std::cout << "publishing observation" << std::endl;
+    // std::cout << "publishing observation" << std::endl;
     const auto timeStamp = node_->get_clock()->now();
     publishObservation(timeStamp, observation);
     publishDesiredTrajectory(timeStamp, command.mpcTargetTrajectories_);
@@ -142,7 +142,7 @@ void CustomQuadrupedVisualizer::publishObservation(
   // Publish
   if (includeTFs_)
   {
-    std::cout << "Publishing TFs" << std::endl;
+    // std::cout << "Publishing TFs" << std::endl;
     quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
   }
   publishCartesianMarkers(timeStamp, modeNumber2StanceLeg(observation.mode),

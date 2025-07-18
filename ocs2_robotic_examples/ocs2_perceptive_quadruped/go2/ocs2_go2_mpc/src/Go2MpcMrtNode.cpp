@@ -11,6 +11,11 @@
 #include <ocs2_go2_mpc/Go2Interface.h>
 #include <ocs2_custom_quadruped_interface/CustomQuadrupedMpc.h>
 
+#include <ocs2_msgs/msg/mpc_observation.hpp>
+#include <ocs2_ros_interfaces/common/RosMsgConversions.h>
+
+#include <ocs2_sqp/SqpMpc.h>
+
 #include <ocs2_ros_interfaces/synchronized_module/RosReferenceManager.h>
 #include <ocs2_switched_model_interface/logic/GaitReceiver.h>
 #include <ocs2_custom_quadruped_interface/CustomSwingPlanningVisualizer.h>
@@ -47,11 +52,11 @@ class MpcMrtDebugger
 
             // ====== Create MPC solver ======== //
             ocs2::mpc::Settings mpcSettings = ocs2::mpc::loadSettings(taskFile);
-
             ocs2::sqp::Settings sqpSettings = ocs2::sqp::loadSettings(sqpFile);
-
-            mpcPtr_ = getSqpMpc(*legged_interface_, mpcSettings, sqpSettings);
-
+            mpcPtr_ = std::make_shared<ocs2::SqpMpc>(mpcSettings, 
+                                                        sqpSettings,
+                                                        legged_interface_->getOptimalControlProblem(),
+                                                        legged_interface_->getInitializer());
 
             // ======= Placeholder for synchronized modules, not using yet ======== //
 
@@ -80,8 +85,44 @@ class MpcMrtDebugger
             solverModules.push_back(swingPlanningVisualizer);
 
             // ROS ReferenceManager; The ReferenceManager will subscribe to "topicPrefix_mode_schedule" and "topicPrefix_mpc_target"
-            // auto rosReferenceManagerPtr = std::make_shared<ocs2::RosReferenceManager>(robotName, 
-            //                                                                             legged_interface_->getReferenceManagerPtr());
+            auto rosReferenceManagerPtr = std::make_shared<ocs2::RosReferenceManager>(robotName, 
+                                                                                        legged_interface_->getReferenceManagerPtr());
+            observation_publisher_ = node_->create_publisher<ocs2_msgs::msg::MpcObservation>(robotName + "_mpc_observation", 1);
+
+            rosReferenceManagerPtr->subscribe(node_);
+            mpcPtr_->getSolverPtr()->setReferenceManager(rosReferenceManagerPtr);
+
+            // MPC
+            mpcPtr_->getSolverPtr()->setSynchronizedModules(solverModules);
+
+            mpc_mrt_interface_ = std::make_shared<MPC_MRT_Interface>(*mpcPtr_);
+            mpc_mrt_interface_->initRollout(&legged_interface_->getRollout());
+
+            // ====== Set the scenario to the correct interfaces ========
+            auto referenceManager = legged_interface_->getSwitchedModelModeScheduleManagerPtr();
+
+            // Create observation
+            current_observation_.time = 0.0;
+            current_observation_.mode = MN::STANCE;
+            current_observation_.state = legged_interface_->getInitialState();
+            current_observation_.input.setZero(24);
+
+            ocs2::TargetTrajectories targetTrajectories({ current_observation_.time }, 
+                                                        { current_observation_.state },
+                                                        { current_observation_.input });
+
+            // Set the first observation and command and wait for optimization to finish
+            mpc_mrt_interface_->reset();
+            mpc_mrt_interface_->resetMpcNode(targetTrajectories);
+                
+            mpc_mrt_interface_->setCurrentObservation(current_observation_);
+
+            RCLCPP_INFO_STREAM(node_->get_logger(), "Waiting for initial policy...");
+            while (!mpc_mrt_interface_->initialPolicyReceived() && rclcpp::ok()) 
+            {
+                mpc_mrt_interface_->advanceMpc();
+            }
+            RCLCPP_INFO_STREAM(node_->get_logger(), "Initial policy received.");
 
             // Visualization
             visualizer_ = std::make_shared<CustomQuadrupedVisualizer>(legged_interface_->getKinematicModel(), 
@@ -89,43 +130,6 @@ class MpcMrtDebugger
                                                                       legged_interface_->getBaseName(),
                                                                       node_,
                                                                       1000);
-
-            // rosReferenceManagerPtr->subscribe(node_);
-            // mpcPtr->getSolverPtr()->setReferenceManager(rosReferenceManagerPtr);
-
-            // MPC
-            mpcPtr_->getSolverPtr()->setSynchronizedModules(solverModules);
-
-            mpc_mrt_interface_ = std::make_shared<MPC_MRT_Interface>(*mpcPtr_);
-
-            // ====== Set the scenario to the correct interfaces ========
-            auto referenceManager = legged_interface_->getSwitchedModelModeScheduleManagerPtr();
-
-            // Create observation
-            ocs2::SystemObservation observation;
-            observation.time = 0.0;
-            observation.mode = MN::STANCE;
-            observation.state = legged_interface_->getInitialState();
-            observation.input.setZero(24);
-
-            ocs2::TargetTrajectories targetTrajectories({ observation.time }, 
-                                                        { observation.state },
-                                                        { observation.input });
-
-            // Register the target trajectory
-            referenceManager->setTargetTrajectories(targetTrajectories);
-
-            // Wait for the first policy
-            mpc_mrt_interface_->setCurrentObservation(observation);
-
-            RCLCPP_INFO_STREAM(node_->get_logger(), "Waiting for initial policy...");
-            while (!mpc_mrt_interface_->initialPolicyReceived()) 
-            {
-                mpc_mrt_interface_->advanceMpc();
-            }
-            RCLCPP_INFO_STREAM(node_->get_logger(), "Initial policy received.");
-
-            current_observation_ = observation;
 
             // tf_broadcaster_ = std::make_unique<tf2_ros::TransformBroadcaster>(node);
             // tf_buffer_ = std::make_unique<tf2_ros::Buffer>(node_->get_clock());
@@ -170,9 +174,22 @@ class MpcMrtDebugger
                 mpc_mrt_interface_->updatePolicy();
 
                 // Evaluate the optimized solution - change to optimal controller
-                ocs2::vector_t tmp;
-                mpc_mrt_interface_->evaluatePolicy(current_observation_.time, current_observation_.state, tmp, current_observation_.input, current_observation_.mode);
+                vector_t desiredState;
+                vector_t desiredInput;
+                size_t desiredMode;
+                mpc_mrt_interface_->evaluatePolicy(current_observation_.time, 
+                                                    current_observation_.state, 
+                                                    desiredState,
+                                                    desiredInput, 
+                                                    desiredMode);
 
+                // Set the current observation to the desired state and input
+
+                // WHERE IS STATE SET
+                current_observation_.state = desiredState;
+                current_observation_.input = desiredInput;
+                current_observation_.mode = desiredMode;
+                
                 RCLCPP_INFO_STREAM(node_->get_logger(), "observation (post-mpc): \n");
                 RCLCPP_INFO_STREAM(node_->get_logger(), "   time:                " << current_observation_.time);
                 RCLCPP_INFO_STREAM(node_->get_logger(), "   mode:                " << current_observation_.mode);
@@ -196,6 +213,11 @@ class MpcMrtDebugger
                 RCLCPP_INFO_STREAM(node_->get_logger(), "     RH joint vel:      " << current_observation_.input.segment(21,3).transpose());
 
                 visualizer_->update(current_observation_, mpc_mrt_interface_->getPolicy(), mpc_mrt_interface_->getCommand());
+
+
+                // Publish the observation. Only needed for the command interface
+                observation_publisher_->publish(ros_msg_conversions::createObservationMsg(current_observation_));
+
 
                 // SystemObservation current_observation_;
                 // current_observation_ = observation;
@@ -231,6 +253,9 @@ class MpcMrtDebugger
         SystemObservation current_observation_;
         std::shared_ptr<CustomQuadrupedVisualizer> visualizer_;
         rclcpp::Node::SharedPtr node_;
+
+        rclcpp::Publisher<ocs2_msgs::msg::MpcObservation>::SharedPtr observation_publisher_;
+
         // std::unique_ptr<tf2_ros::TransformBroadcaster> tf_broadcaster_;
         // std::shared_ptr<tf2_ros::TransformListener> tf_listener_{nullptr};
         // std::unique_ptr<tf2_ros::Buffer> tf_buffer_;
