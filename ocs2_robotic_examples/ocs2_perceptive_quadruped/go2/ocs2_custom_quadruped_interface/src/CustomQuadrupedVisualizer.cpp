@@ -31,6 +31,8 @@ CustomQuadrupedVisualizer::CustomQuadrupedVisualizer(
       minPublishTimeDifference_(1.0 / maxUpdateFrequency),
       includeTFs_(includeTFs)  
 {
+  std::cout << "Launching CustomQuadrupedVisualizer" << std::endl;
+
   costDesiredBasePositionPublisher_ =
       node->create_publisher<visualization_msgs::msg::Marker>(
           "/ocs2_go2/desiredBaseTrajectory", 1);
@@ -85,8 +87,7 @@ CustomQuadrupedVisualizer::CustomQuadrupedVisualizer(
 
   if (includeTFs_) 
   {
-    quadrupedTfPublisher_.launchNode(node, "ocs2_go2_description",
-                                  std::move(jointNames), std::move(baseName));
+    quadrupedTfPublisher_.launchNode(node, std::move(jointNames), std::move(baseName));
   } else
   {
     RCLCPP_DEBUG_STREAM(node_->get_logger(), "CustomQuadrupedVisualizer: TFs are not published.");
@@ -137,6 +138,7 @@ void CustomQuadrupedVisualizer::publishObservation(
   // Publish
   if (includeTFs_)
   {
+    std::cout << "Publishing TFs" << std::endl;
     quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
   }
   publishCartesianMarkers(timeStamp, modeNumber2StanceLeg(observation.mode),

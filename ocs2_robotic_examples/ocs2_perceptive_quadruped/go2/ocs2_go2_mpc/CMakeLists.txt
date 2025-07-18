@@ -10,6 +10,9 @@ find_package(ocs2_custom_quadruped_interface REQUIRED)
 ## Eigen3
 find_package(Eigen3 3.3 REQUIRED NO_MODULE)
 
+find_package(PCL REQUIRED)
+
+
 find_package(Boost REQUIRED COMPONENTS
   system
   filesystem
@@ -30,6 +33,7 @@ set(dependencies
 include_directories(
   include
   ${EIGEN3_INCLUDE_DIRS}
+  ${PCL_INCLUDE_DIRS}
 )
 
 # Declare a C++ library
@@ -53,13 +57,13 @@ target_link_libraries(${PROJECT_NAME}_mpc_node
 )
 
 # MPC debugging executable
-add_executable(${PROJECT_NAME}_debugging_node
-  src/MpcDebugging.cpp
+add_executable(${PROJECT_NAME}_mpc_mrt_debugging_node
+  src/MpcMrtDebugging.cpp
 )
-ament_target_dependencies(${PROJECT_NAME}_debugging_node
+ament_target_dependencies(${PROJECT_NAME}_mpc_mrt_debugging_node
   ${dependencies}
 )
-target_link_libraries(${PROJECT_NAME}_debugging_node
+target_link_libraries(${PROJECT_NAME}_mpc_mrt_debugging_node
   ${PROJECT_NAME}
 )
 
@@ -106,7 +110,7 @@ install(DIRECTORY launch
 )
 install(TARGETS 
   ${PROJECT_NAME}_mpc_node 
-  ${PROJECT_NAME}_debugging_node
+  ${PROJECT_NAME}_mpc_mrt_debugging_node
   ${PROJECT_NAME}_dummy_mrt_node
   DESTINATION lib/${PROJECT_NAME}
 )

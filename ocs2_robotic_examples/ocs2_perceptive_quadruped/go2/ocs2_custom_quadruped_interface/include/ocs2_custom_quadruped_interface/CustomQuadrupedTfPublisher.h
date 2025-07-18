@@ -19,7 +19,6 @@ class CustomQuadrupedTfPublisher {
   CustomQuadrupedTfPublisher() = default;
 
   void launchNode(const rclcpp::Node::SharedPtr& node,
-                  const std::string& descriptionName,
                   std::vector<std::string> jointNames, std::string baseName,
                   const std::string& tfPrefix = "");
 

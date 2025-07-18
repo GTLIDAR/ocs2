@@ -418,7 +418,7 @@ Visualization Manager:
               Axes Radius: 0.009999999776482582
               Class: rviz_default_plugins/PoseArray
               Color: 255; 25; 0
-              Enabled: true
+              Enabled: false
               Head Length: 0.07000000029802322
               Head Radius: 0.029999999329447746
               Name: ref footholds LH
@@ -432,9 +432,9 @@ Visualization Manager:
                 History Policy: Keep Last
                 Reliability Policy: Reliable
                 Value: /ocs2_go2/swing_planner/nominalFootholds_LH
-              Value: true
+              Value: false
             - Class: rviz_default_plugins/MarkerArray
-              Enabled: true
+              Enabled: false
               Name: ref trajectory LH
               Namespaces:
                 {}
@@ -444,7 +444,7 @@ Visualization Manager:
                 History Policy: Keep Last
                 Reliability Policy: Reliable
                 Value: /ocs2_go2/swing_planner/trajectory_LH
-              Value: true
+              Value: false
             - Alpha: 1
               Arrow Length: 0.30000001192092896
               Axes Length: 0.05000000074505806
@@ -649,7 +649,9 @@ Visualization Manager:
           Enabled: true
           Name: State Trajectory
           Namespaces:
-            {}
+            Base Trajectory: true
+            EE Trajectories: true
+            Future footholds: true
           Topic:
             Depth: 5
             Durability Policy: Volatile
@@ -745,7 +747,7 @@ Visualization Manager:
               Value: true
           Enabled: true
           Name: Feet Pose Trajectories
-      Enabled: false
+      Enabled: true
       Name: Optimized Trajectory
     - Class: rviz_common/Group
       Displays:
@@ -1054,25 +1056,25 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 13.251481056213379
+      Distance: 9.271171569824219
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: -7.9074788093566895
-        Y: -0.3135278820991516
-        Z: -2.935340404510498
+        X: -6.41400146484375
+        Y: -2.7559497356414795
+        Z: -3.881629705429077
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.3152034878730774
+      Pitch: 0.47520339488983154
       Target Frame: base
       Value: Orbit (rviz_default_plugins)
-      Yaw: 0.0029091835021972656
+      Yaw: 0.42790907621383667
     Saved:
       - Angle: 3.140000104904175
         Class: rviz_default_plugins/TopDownOrtho

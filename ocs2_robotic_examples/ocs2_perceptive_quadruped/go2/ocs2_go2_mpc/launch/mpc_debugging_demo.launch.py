@@ -4,10 +4,17 @@ import sys
 import launch
 import launch_ros.actions
 from ament_index_python.packages import get_package_share_directory
+from launch.substitutions import LaunchConfiguration
 
 
 def generate_launch_description():
+    description_name = get_package_share_directory("go2_description") + "/urdf/go2_simplified.urdf"
+
     ld = launch.LaunchDescription([
+        launch.actions.DeclareLaunchArgument(
+            "description_name",
+            default_value=description_name
+        ),
         launch.actions.DeclareLaunchArgument(
             "urdfFile",
             default_value=os.path.join(
@@ -40,9 +47,25 @@ def generate_launch_description():
             ),
             description="Absolute path to SQP file",
         ),    
+        launch.actions.IncludeLaunchDescription(
+            launch.launch_description_sources.PythonLaunchDescriptionSource(
+                os.path.join(get_package_share_directory(
+                    'ocs2_custom_quadruped_interface'), 'launch/visualization.launch.py')
+            ),
+            launch_arguments={
+                'description_name': LaunchConfiguration('description_name'),
+            }.items()
+        ),        
+        launch_ros.actions.Node(
+            package="robot_state_publisher",
+            executable="robot_state_publisher",
+            name='robot_state_publisher',
+            output='screen',
+            arguments=[LaunchConfiguration("description_name")],
+        ),        
         launch_ros.actions.Node(
             package='ocs2_go2_mpc',
-            executable='ocs2_go2_mpc_debugging_node',
+            executable='ocs2_go2_mpc_mpc_mrt_debugging_node',
             output='screen',
             parameters=[
                 {
