@@ -17,7 +17,10 @@
 // #include <tf2_geometry_msgs/tf2_geometry_msgs.h>
 
 #include <ocs2_mpc/SystemObservation.h>
+#include <ocs2_switched_model_interface/core/MotionPhaseDefinition.h>
 #include <ocs2_ros_interfaces/command/TargetTrajectoriesRosPublisher.h>
+
+using namespace switched_model;
 
 namespace ocs2 {
 namespace quadruped {
@@ -83,6 +86,10 @@ public:
   {
     if (latest_observation_.time == 0.0 || !new_cmd_vel)
       return;
+
+    // only send new trajectory if the robot is in stance mode
+    // if (latest_observation_.mode != switched_model::ModeNumber::STANCE)
+    //   return;
 
     // latest_cmd_vel_.linear.x = -0.05;
 

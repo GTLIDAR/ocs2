@@ -13,6 +13,8 @@
 #include <geometry_msgs/msg/twist_stamped.hpp>
 #include <geometry_msgs/msg/wrench_stamped.hpp>
 
+#include <sensor_msgs/msg/joint_state.hpp>
+
 using namespace ocs2;
 using vector3_t = Eigen::Matrix<scalar_t, 3, 1>;
 using namespace std::chrono_literals;
@@ -32,6 +34,8 @@ class CmdVelScorer : public rclcpp::Node
             latest_cmd_vel_pub_ = this->create_publisher<geometry_msgs::msg::TwistStamped>("/latest_cmd_vel", 10);
             torso_pose_pub_ = this->create_publisher<geometry_msgs::msg::PoseStamped>("/go2_torso_pose", 10);
             torso_vel_pub_ = this->create_publisher<geometry_msgs::msg::TwistStamped>("/go2_torso_velocity", 10);
+            joint_pos_pub_ = this->create_publisher<sensor_msgs::msg::JointState>("/go2_joint_states", 10);
+
             FL_contact_force_pub_ = this->create_publisher<geometry_msgs::msg::WrenchStamped>("/go2_FL_contact_force", 10);
             FR_contact_force_pub_ = this->create_publisher<geometry_msgs::msg::WrenchStamped>("/go2_FR_contact_force", 10);
             RL_contact_force_pub_ = this->create_publisher<geometry_msgs::msg::WrenchStamped>("/go2_RL_contact_force", 10);
@@ -76,16 +80,18 @@ class CmdVelScorer : public rclcpp::Node
             // add new observation
             observations_.push_back(latest_observation_);
 
+            rclcpp::Time now = this->now();
+
             // publish latest cmd_vel
             geometry_msgs::msg::TwistStamped latest_cmd_vel_msg;
-            latest_cmd_vel_msg.header.stamp = this->now();
+            latest_cmd_vel_msg.header.stamp = now;
             latest_cmd_vel_msg.header.frame_id = "base";
             latest_cmd_vel_msg.twist = latest_cmd_vel_.twist;
             latest_cmd_vel_pub_->publish(latest_cmd_vel_msg);
 
             // publish torso pose
             geometry_msgs::msg::PoseStamped torso_pose;
-            torso_pose.header.stamp = this->now();
+            torso_pose.header.stamp = now;
             torso_pose.header.frame_id = "world";
             torso_pose.pose.position.x = latest_observation_.state(3);
             torso_pose.pose.position.y = latest_observation_.state(4);
@@ -97,9 +103,28 @@ class CmdVelScorer : public rclcpp::Node
             torso_pose.pose.orientation.w = orientation.w();
             torso_pose_pub_->publish(torso_pose);
 
+            // publish joint positions and velocities
+            sensor_msgs::msg::JointState joint_state;
+            joint_state.header.stamp = now;
+            joint_state.name = {"FL_hip_joint", "FL_thigh_joint", "FL_calf_joint",
+                                "FR_hip_joint", "FR_thigh_joint", "FR_calf_joint",
+                                "RL_hip_joint", "RL_thigh_joint", "RL_calf_joint",
+                                "RR_hip_joint", "RR_thigh_joint", "RR_calf_joint"};
+            joint_state.position = {
+                latest_observation_.state(12), latest_observation_.state(13), latest_observation_.state(14),
+                latest_observation_.state(15), latest_observation_.state(16), latest_observation_.state(17),
+                latest_observation_.state(18), latest_observation_.state(19), latest_observation_.state(20),
+                latest_observation_.state(21), latest_observation_.state(22), latest_observation_.state(23) };
+            joint_state.velocity = {
+                latest_observation_.input(12), latest_observation_.input(13), latest_observation_.input(14),
+                latest_observation_.input(15), latest_observation_.input(16), latest_observation_.input(17),
+                latest_observation_.input(18), latest_observation_.input(19), latest_observation_.input(20),
+                latest_observation_.input(21), latest_observation_.input(22), latest_observation_.input(23) };
+            joint_pos_pub_->publish(joint_state);
+
             // publish torso velocity
             geometry_msgs::msg::TwistStamped torso_velocity;
-            torso_velocity.header.stamp = this->now();
+            torso_velocity.header.stamp = now;
             torso_velocity.header.frame_id = "base";
             torso_velocity.twist.linear.x = latest_observation_.state(9);
             torso_velocity.twist.linear.y = latest_observation_.state(10);
@@ -111,25 +136,25 @@ class CmdVelScorer : public rclcpp::Node
 
             // publish contact forces
             geometry_msgs::msg::WrenchStamped FL_contact_force;
-            FL_contact_force.header.stamp = this->now();
+            FL_contact_force.header.stamp = now;
             FL_contact_force.header.frame_id = "world";
             FL_contact_force.wrench.force.x = latest_observation_.input(0);
             FL_contact_force.wrench.force.y = latest_observation_.input(1);
             FL_contact_force.wrench.force.z = latest_observation_.input(2);
             geometry_msgs::msg::WrenchStamped FR_contact_force;
-            FR_contact_force.header.stamp = this->now();
+            FR_contact_force.header.stamp = now;
             FR_contact_force.header.frame_id = "world";
             FR_contact_force.wrench.force.x = latest_observation_.input(3);
             FR_contact_force.wrench.force.y = latest_observation_.input(4);
             FR_contact_force.wrench.force.z = latest_observation_.input(5);
             geometry_msgs::msg::WrenchStamped RL_contact_force;
-            RL_contact_force.header.stamp = this->now();
+            RL_contact_force.header.stamp = now;
             RL_contact_force.header.frame_id = "world";
             RL_contact_force.wrench.force.x = latest_observation_.input(6);
             RL_contact_force.wrench.force.y = latest_observation_.input(7);
             RL_contact_force.wrench.force.z = latest_observation_.input(8);
             geometry_msgs::msg::WrenchStamped RR_contact_force;
-            RR_contact_force.header.stamp = this->now();
+            RR_contact_force.header.stamp = now;
             RR_contact_force.header.frame_id = "world";
             RR_contact_force.wrench.force.x = latest_observation_.input(9);
             RR_contact_force.wrench.force.y = latest_observation_.input(10);
@@ -224,6 +249,7 @@ class CmdVelScorer : public rclcpp::Node
 
         rclcpp::Publisher<geometry_msgs::msg::PoseStamped>::SharedPtr torso_pose_pub_;
         rclcpp::Publisher<geometry_msgs::msg::TwistStamped>::SharedPtr torso_vel_pub_;
+        rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr joint_pos_pub_;
 
         rclcpp::Publisher<geometry_msgs::msg::WrenchStamped>::SharedPtr FL_contact_force_pub_;
         rclcpp::Publisher<geometry_msgs::msg::WrenchStamped>::SharedPtr FR_contact_force_pub_;

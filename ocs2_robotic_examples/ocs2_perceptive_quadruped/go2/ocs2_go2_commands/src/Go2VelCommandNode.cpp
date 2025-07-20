@@ -14,23 +14,23 @@ using namespace quadruped;
 
 namespace
 {
-scalar_t TARGET_DISPLACEMENT_VELOCITY = 0.25;
-scalar_t TARGET_ROTATION_VELOCITY = 0.25;
-scalar_t COM_HEIGHT = 0.30;
+// scalar_t TARGET_DISPLACEMENT_VELOCITY = 0.25;
+// scalar_t TARGET_ROTATION_VELOCITY = 0.25;
+scalar_t COM_HEIGHT = 0.0; // Overridden by config file
 vector_t INITIAL_JOINT_STATE(12);
-scalar_t TIME_TO_TARGET = 1.0;
+scalar_t TIME_TO_TARGET = 0.0; // Overridden by config file
 }  // namespace
 
-scalar_t estimateTimeToTarget(const vector_t& desired_base_displacement)
-{
-  const scalar_t& dx = desired_base_displacement(0);
-  const scalar_t& dy = desired_base_displacement(1);
-  const scalar_t& dyaw = desired_base_displacement(3);
-  const scalar_t rotation_time = std::abs(dyaw) / TARGET_ROTATION_VELOCITY;
-  const scalar_t displacement = std::sqrt(dx * dx + dy * dy);
-  const scalar_t displacement_time = displacement / TARGET_DISPLACEMENT_VELOCITY;
-  return std::max(rotation_time, displacement_time);
-}
+// scalar_t estimateTimeToTarget(const vector_t& desired_base_displacement)
+// {
+//   const scalar_t& dx = desired_base_displacement(0);
+//   const scalar_t& dy = desired_base_displacement(1);
+//   const scalar_t& dyaw = desired_base_displacement(3);
+//   const scalar_t rotation_time = std::abs(dyaw) / TARGET_ROTATION_VELOCITY;
+//   const scalar_t displacement = std::sqrt(dx * dx + dy * dy);
+//   const scalar_t displacement_time = displacement / TARGET_DISPLACEMENT_VELOCITY;
+//   return std::max(rotation_time, displacement_time);
+// }
 
 TargetTrajectories targetPoseToTargetTrajectories(const vector_t& target_pose, const SystemObservation& observation,
                                                   const scalar_t& target_reaching_time)
@@ -43,8 +43,8 @@ TargetTrajectories targetPoseToTargetTrajectories(const vector_t& target_pose, c
   // desired state trajectory
   vector_t current_pose = observation.state.head(6);
 
-  current_pose(0) = 0.0; // roll
-  current_pose(1) = 0.0; // pitch
+  current_pose(0) = 0.0; // zeroing out roll
+  current_pose(1) = 0.0; // zeroing out pitch
   /////////// leaving yaw //////////////
   //////////// leaving x //////////////
   //////////// leaving y //////////////
