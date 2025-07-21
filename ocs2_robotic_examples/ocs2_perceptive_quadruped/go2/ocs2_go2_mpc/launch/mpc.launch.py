@@ -147,20 +147,20 @@ def generate_launch_description():
                 }
             ]
         ),    
-        launch_ros.actions.Node(
-            package='ocs2_go2_commands',
-            executable='cmd_vel_scorer_node',
-            name='cmd_vel_scorer_node',
-            output='screen',
-            prefix="gnome-terminal --",
-        ),     
-        launch_ros.actions.Node(
-            package='plotjuggler',
-            executable='plotjuggler',
-            name='plotjuggler',
-            output='screen',
-            prefix="gnome-terminal --",
-        ),                 
+        # launch_ros.actions.Node(
+        #     package='ocs2_go2_commands',
+        #     executable='cmd_vel_scorer_node',
+        #     name='cmd_vel_scorer_node',
+        #     output='screen',
+        #     prefix="gnome-terminal --",
+        # ),     
+        # launch_ros.actions.Node(
+        #     package='plotjuggler',
+        #     executable='plotjuggler',
+        #     name='plotjuggler',
+        #     output='screen',
+        #     prefix="gnome-terminal --",
+        # ),                 
     ])
     return ld
 

@@ -58,24 +58,24 @@ class CmdVelScorer : public rclcpp::Node
             std::lock_guard<std::mutex> lock(latest_observation_mutex_);
             latest_observation_ = ros_msg_conversions::readObservationMsg(*msg);
 
-            scalar_t time = latest_observation_.time;
+            // scalar_t time = latest_observation_.time;
 
             // remove old observations
-            scalar_t time_window = 3.0; // seconds, around three gait cycles
-            for (auto it = observations_.begin(); it != observations_.end();)
-            {
-                if (it->time < time - time_window)
-                {
-                    observations_.erase(it, observations_.end());
+            // scalar_t time_window = 3.0; // seconds, around three gait cycles
+            // for (auto it = observations_.begin(); it != observations_.end();)
+            // {
+            //     if (it->time < time - time_window)
+            //     {
+            //         observations_.erase(it, observations_.end());
                     
-                    // always pushing to back, so can erase once we find first old observation
-                    break;
-                }
-                else
-                {
-                    ++it;
-                }
-            }
+            //         // always pushing to back, so can erase once we find first old observation
+            //         break;
+            //     }
+            //     else
+            //     {
+            //         ++it;
+            //     }
+            // }
 
             // add new observation
             observations_.push_back(latest_observation_);
@@ -137,25 +137,25 @@ class CmdVelScorer : public rclcpp::Node
             // publish contact forces
             geometry_msgs::msg::WrenchStamped FL_contact_force;
             FL_contact_force.header.stamp = now;
-            FL_contact_force.header.frame_id = "world";
+            FL_contact_force.header.frame_id = "odom";
             FL_contact_force.wrench.force.x = latest_observation_.input(0);
             FL_contact_force.wrench.force.y = latest_observation_.input(1);
             FL_contact_force.wrench.force.z = latest_observation_.input(2);
             geometry_msgs::msg::WrenchStamped FR_contact_force;
             FR_contact_force.header.stamp = now;
-            FR_contact_force.header.frame_id = "world";
+            FR_contact_force.header.frame_id = "odom";
             FR_contact_force.wrench.force.x = latest_observation_.input(3);
             FR_contact_force.wrench.force.y = latest_observation_.input(4);
             FR_contact_force.wrench.force.z = latest_observation_.input(5);
             geometry_msgs::msg::WrenchStamped RL_contact_force;
             RL_contact_force.header.stamp = now;
-            RL_contact_force.header.frame_id = "world";
+            RL_contact_force.header.frame_id = "odom";
             RL_contact_force.wrench.force.x = latest_observation_.input(6);
             RL_contact_force.wrench.force.y = latest_observation_.input(7);
             RL_contact_force.wrench.force.z = latest_observation_.input(8);
             geometry_msgs::msg::WrenchStamped RR_contact_force;
             RR_contact_force.header.stamp = now;
-            RR_contact_force.header.frame_id = "world";
+            RR_contact_force.header.frame_id = "odom";
             RR_contact_force.wrench.force.x = latest_observation_.input(9);
             RR_contact_force.wrench.force.y = latest_observation_.input(10);
             RR_contact_force.wrench.force.z = latest_observation_.input(11);
@@ -193,8 +193,8 @@ class CmdVelScorer : public rclcpp::Node
             avg_lin_vel /= observations_.size();
             avg_ang_vel /= observations_.size();
 
-            RCLCPP_INFO(this->get_logger(), "Average Linear Velocity: [%f, %f, %f]", avg_lin_vel(0), avg_lin_vel(1), avg_lin_vel(2));
-            RCLCPP_INFO(this->get_logger(), "Average Angular Velocity: [%f, %f, %f]", avg_ang_vel(0), avg_ang_vel(1), avg_ang_vel(2));
+            // RCLCPP_INFO(this->get_logger(), "Average Linear Velocity: [%f, %f, %f]", avg_lin_vel(0), avg_lin_vel(1), avg_lin_vel(2));
+            // RCLCPP_INFO(this->get_logger(), "Average Angular Velocity: [%f, %f, %f]", avg_ang_vel(0), avg_ang_vel(1), avg_ang_vel(2));
 
             vector3_t cmd_vel_lin = { latest_cmd_vel_.twist.linear.x,
                                       latest_cmd_vel_.twist.linear.y,
@@ -203,8 +203,8 @@ class CmdVelScorer : public rclcpp::Node
                                       latest_cmd_vel_.twist.angular.y,
                                       latest_cmd_vel_.twist.angular.z };
 
-            RCLCPP_INFO(this->get_logger(), "Commanded Linear Velocity: [%f, %f, %f]", cmd_vel_lin(0), cmd_vel_lin(1), cmd_vel_lin(2));
-            RCLCPP_INFO(this->get_logger(), "Commanded Angular Velocity: [%f, %f, %f]", cmd_vel_ang(0), cmd_vel_ang(1), cmd_vel_ang(2));
+            // RCLCPP_INFO(this->get_logger(), "Commanded Linear Velocity: [%f, %f, %f]", cmd_vel_lin(0), cmd_vel_lin(1), cmd_vel_lin(2));
+            // RCLCPP_INFO(this->get_logger(), "Commanded Angular Velocity: [%f, %f, %f]", cmd_vel_ang(0), cmd_vel_ang(1), cmd_vel_ang(2));
             vector3_t lin_error = cmd_vel_lin - avg_lin_vel;
             vector3_t ang_error = cmd_vel_ang - avg_ang_vel;
 
@@ -227,12 +227,12 @@ class CmdVelScorer : public rclcpp::Node
             lin_error_percentage = (lin_error_percentage * 1000.0).array().round() / 1000.0;
             ang_error_percentage = (ang_error_percentage * 1000.0).array().round() / 1000.0;
 
-            RCLCPP_INFO(this->get_logger(), "Linear Velocity Error: [%f, %f, %f] (percentage: [%f%, %f%, %f%])",
-                        lin_error(0), lin_error(1), lin_error(2),
-                        lin_error_percentage(0) * 100.0, lin_error_percentage(1) * 100.0, lin_error_percentage(2) * 100.0);
-            RCLCPP_INFO(this->get_logger(), "Angular Velocity Error: [%f, %f, %f] (percentage: [%f%, %f%, %f%])",
-                        ang_error(0), ang_error(1), ang_error(2),
-                        ang_error_percentage(0) * 100.0, ang_error_percentage(1) * 100.0, ang_error_percentage(2) * 100.0);
+            // RCLCPP_INFO(this->get_logger(), "Linear Velocity Error: [%f, %f, %f] (percentage: [%f%, %f%, %f%])",
+            //             lin_error(0), lin_error(1), lin_error(2),
+            //             lin_error_percentage(0) * 100.0, lin_error_percentage(1) * 100.0, lin_error_percentage(2) * 100.0);
+            // RCLCPP_INFO(this->get_logger(), "Angular Velocity Error: [%f, %f, %f] (percentage: [%f%, %f%, %f%])",
+            //             ang_error(0), ang_error(1), ang_error(2),
+            //             ang_error_percentage(0) * 100.0, ang_error_percentage(1) * 100.0, ang_error_percentage(2) * 100.0);
 
         }
 

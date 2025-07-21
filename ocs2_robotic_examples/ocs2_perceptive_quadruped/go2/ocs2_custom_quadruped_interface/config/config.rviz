@@ -8,8 +8,6 @@ Panels:
         - /Go2 1
         - /Desired Trajectory1
         - /Desired Trajectory1/Feet Position Trajectories1
-        - /Desired Trajectory1/Feet Position Trajectories1/ref footholds LH1
-        - /Desired Trajectory1/Feet Position Trajectories1/ref trajectory LH1
         - /Desired Trajectory1/Feet Pose Trajectories1/LF1
         - /Optimized Trajectory1
         - /Optimized Trajectory1/Feet Pose Trajectories1
@@ -367,18 +365,6 @@ Visualization Manager:
                 Reliability Policy: Reliable
                 Value: /ocs2_go2/swing_planner/nominalFootholds_LF
               Value: false
-            - Class: rviz_default_plugins/MarkerArray
-              Enabled: false
-              Name: ref trajectory LF
-              Namespaces:
-                {}
-              Topic:
-                Depth: 5
-                Durability Policy: Volatile
-                History Policy: Keep Last
-                Reliability Policy: Reliable
-                Value: /ocs2_go2/swing_planner/trajectory_LF
-              Value: false
             - Alpha: 1
               Arrow Length: 0.30000001192092896
               Axes Length: 0.05000000074505806
@@ -400,18 +386,6 @@ Visualization Manager:
                 Reliability Policy: Reliable
                 Value: /ocs2_go2/swing_planner/nominalFootholds_RF
               Value: false
-            - Class: rviz_default_plugins/MarkerArray
-              Enabled: false
-              Name: ref trajectory RF
-              Namespaces:
-                {}
-              Topic:
-                Depth: 5
-                Durability Policy: Volatile
-                History Policy: Keep Last
-                Reliability Policy: Reliable
-                Value: /ocs2_go2/swing_planner/trajectory_RF
-              Value: false
             - Alpha: 1
               Arrow Length: 0.30000001192092896
               Axes Length: 0.05000000074505806
@@ -432,18 +406,6 @@ Visualization Manager:
                 History Policy: Keep Last
                 Reliability Policy: Reliable
                 Value: /ocs2_go2/swing_planner/nominalFootholds_LH
-              Value: false
-            - Class: rviz_default_plugins/MarkerArray
-              Enabled: false
-              Name: ref trajectory LH
-              Namespaces:
-                {}
-              Topic:
-                Depth: 5
-                Durability Policy: Volatile
-                History Policy: Keep Last
-                Reliability Policy: Reliable
-                Value: /ocs2_go2/swing_planner/trajectory_LH
               Value: false
             - Alpha: 1
               Arrow Length: 0.30000001192092896
@@ -468,6 +430,30 @@ Visualization Manager:
               Value: false
             - Class: rviz_default_plugins/MarkerArray
               Enabled: false
+              Name: ref trajectory LF
+              Namespaces:
+                {}
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: /ocs2_go2/swing_planner/trajectory_LF
+              Value: false
+            - Class: rviz_default_plugins/MarkerArray
+              Enabled: false
+              Name: ref trajectory RF
+              Namespaces:
+                {}
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: /ocs2_go2/swing_planner/trajectory_RF
+              Value: false
+            - Class: rviz_default_plugins/MarkerArray
+              Enabled: false
               Name: ref trajectory RH
               Namespaces:
                 {}
@@ -477,6 +463,18 @@ Visualization Manager:
                 History Policy: Keep Last
                 Reliability Policy: Reliable
                 Value: /ocs2_go2/swing_planner/trajectory_RH
+              Value: false
+            - Class: rviz_default_plugins/MarkerArray
+              Enabled: false
+              Name: ref trajectory LH
+              Namespaces:
+                {}
+              Topic:
+                Depth: 5
+                Durability Policy: Volatile
+                History Policy: Keep Last
+                Reliability Policy: Reliable
+                Value: /ocs2_go2/swing_planner/trajectory_LH
               Value: false
           Enabled: true
           Name: Feet Position Trajectories
@@ -1071,10 +1069,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.47520339488983154
+      Pitch: 0.4502035975456238
       Target Frame: base
       Value: Orbit (rviz_default_plugins)
-      Yaw: 0.42790907621383667
+      Yaw: 0.41790908575057983
     Saved:
       - Angle: 3.140000104904175
         Class: rviz_default_plugins/TopDownOrtho

@@ -32,28 +32,27 @@ scalar_t TIME_TO_TARGET = 0.0; // Overridden by config file
 //   return std::max(rotation_time, displacement_time);
 // }
 
-TargetTrajectories targetPoseToTargetTrajectories(const vector_t& target_pose, const SystemObservation& observation,
-                                                  const scalar_t& target_reaching_time)
+TargetTrajectories targetPoseToTargetTrajectories(const vector_t& target_pose, const SystemObservation& observation)
 {
   // ROS_INFO_STREAM("[targetPoseToTargetTrajectories]");
 
   // desired time trajectory
-  const scalar_array_t time_trajectory{ observation.time, target_reaching_time };
+  const scalar_array_t time_trajectory{ observation.time, observation.time + TIME_TO_TARGET };
 
   // desired state trajectory
-  vector_t current_pose = observation.state.head(6);
+  // vector_t current_pose = observation.state.head(6);
 
-  current_pose(0) = 0.0; // zeroing out roll
-  current_pose(1) = 0.0; // zeroing out pitch
-  /////////// leaving yaw //////////////
-  //////////// leaving x //////////////
-  //////////// leaving y //////////////
-  current_pose(5) = COM_HEIGHT;
+  // current_pose(0) = 0.0; // zeroing out roll
+  // current_pose(1) = 0.0; // zeroing out pitch
+  // /////////// leaving yaw //////////////
+  // //////////// leaving x //////////////
+  // //////////// leaving y //////////////
+  // current_pose(5) = COM_HEIGHT;
 
   // ROS_INFO_STREAM("   current_pose: " << current_pose.transpose());
 
   vector_array_t state_trajectory(2, vector_t::Zero(observation.state.size()));
-  state_trajectory[0] << current_pose, vector_t::Zero(6), INITIAL_JOINT_STATE;
+  state_trajectory[0] = observation.state; // observation.state.head(12), INITIAL_JOINT_STATE; // just the current state
   state_trajectory[1] << target_pose,  vector_t::Zero(6), INITIAL_JOINT_STATE;
 
   // ROS_INFO_STREAM("   current state: ");
@@ -105,17 +104,17 @@ TargetTrajectories cmdVelToTargetTrajectories(const geometry_msgs::msg::Twist& c
 
   vector_t cmd_vel_linear_rot = getRotationMatrixFromXyzEulerAngles(torso_orientation) * cmd_vel_linear;
 
-  const scalar_t time_to_target = TIME_TO_TARGET;
+  // const scalar_t time_to_target = TIME_TO_TARGET;
 
   const vector_t target_pose = [&]() 
   {
     vector_t target(6);
     target(0) = 0;                                                        // roll
     target(1) = 0;                                                        // pitch                
-    target(2) = current_pose(2) + cmd_vel.angular.z * time_to_target;     // yaw
+    target(2) = current_pose(2) + cmd_vel.angular.z * TIME_TO_TARGET;     // yaw
 
-    target(3) = current_pose(3) + cmd_vel_linear_rot(0) * time_to_target; // x
-    target(4) = current_pose(4) + cmd_vel_linear_rot(1) * time_to_target; // y
+    target(3) = current_pose(3) + cmd_vel_linear_rot(0) * TIME_TO_TARGET; // x
+    target(4) = current_pose(4) + cmd_vel_linear_rot(1) * TIME_TO_TARGET; // y
     target(5) = COM_HEIGHT;                                               // z
     return target;
   }();
@@ -125,8 +124,8 @@ TargetTrajectories cmdVelToTargetTrajectories(const geometry_msgs::msg::Twist& c
   // ROS_INFO_STREAM("           position:    " << target_pose.tail(3).transpose());
 
   // target reaching duration
-  const scalar_t target_reaching_time = observation.time + time_to_target;
-  return targetPoseToTargetTrajectories(target_pose, observation, target_reaching_time);
+  // const scalar_t target_reaching_time = observation.time + time_to_target;
+  return targetPoseToTargetTrajectories(target_pose, observation);
 }
 
 int main(int argc, char* argv[])

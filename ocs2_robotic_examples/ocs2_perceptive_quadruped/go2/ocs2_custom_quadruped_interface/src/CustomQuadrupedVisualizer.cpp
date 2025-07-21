@@ -349,7 +349,8 @@ void CustomQuadrupedVisualizer::publishOptimizedStateTrajectory(
   // Extract Base and Feet from state
   std::for_each(
       mpcStateTrajectory.begin(), mpcStateTrajectory.end(),
-      [&](const vector_t& state) {
+      [&](const vector_t& state) 
+  {
         const state_vector_t switchedState = state.head(STATE_DIM);
         const base_coordinate_t basePose = getBasePose(switchedState);
         const vector3_t o_basePosition = getPositionInOrigin(basePose);
@@ -366,7 +367,9 @@ void CustomQuadrupedVisualizer::publishOptimizedStateTrajectory(
         poseArray.poses.push_back(std::move(pose));
 
         // Fill feet msgs
-        for (size_t i = 0; i < NUM_CONTACT_POINTS; i++) {
+        for (size_t i = 0; i < NUM_CONTACT_POINTS; i++) 
+        {
+
           auto o_footPosition = o_basePosition;
           o_footPosition.noalias() +=
               o_R_b *
@@ -380,7 +383,8 @@ void CustomQuadrupedVisualizer::publishOptimizedStateTrajectory(
   markerArray.markers.reserve(NUM_CONTACT_POINTS +
                               2);  // 1 trajectory per foot + 1 for the future
                                    // footholds + 1 for the Base trajectory
-  for (int i = 0; i < NUM_CONTACT_POINTS; i++) {
+  for (int i = 0; i < NUM_CONTACT_POINTS; i++) 
+  {
     markerArray.markers.emplace_back(getLineMsg(
         std::move(feetMsgs[i]), feetColorMap_[i], trajectoryLineWidth_));
     markerArray.markers.back().ns = "EE Trajectories";
