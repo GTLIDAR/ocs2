@@ -40,7 +40,7 @@ QuadrupedInverseKinematics* QuadrupedInverseKinematics::clone() const {
 switched_model::vector3_t QuadrupedInverseKinematics::getLimbJointPositionsFromPositionBaseToFootInBaseFrame(
     size_t footIndex, const switched_model::vector3_t& positionBaseToFootInBaseFrame) const {
   switched_model::vector3_t jointAngles{switched_model::vector3_t::Zero()};
-  switched_model::analytical_inverse_kinematics::getLimbJointPositionsFromPositionBaseToFootInBaseFrame(
+  switched_model::analytical_inverse_kinematics::anymal::getLimbJointPositionsFromPositionBaseToFootInBaseFrame(
       jointAngles, positionBaseToFootInBaseFrame, parameters_[footIndex], footIndex);
   return jointAngles;
 }
