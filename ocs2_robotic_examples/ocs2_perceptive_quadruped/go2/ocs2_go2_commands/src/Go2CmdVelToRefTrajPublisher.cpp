@@ -21,7 +21,7 @@ int main(int argc, char* argv[])
   rclcpp::Rate rate(5.0);
   while (rclcpp::ok())
   {
-    ref_traj_gen.generateReferenceTrajectory();
+    ref_traj_gen.publishReferenceTrajectory();
 
     rclcpp::spin_some(node);
     rate.sleep();

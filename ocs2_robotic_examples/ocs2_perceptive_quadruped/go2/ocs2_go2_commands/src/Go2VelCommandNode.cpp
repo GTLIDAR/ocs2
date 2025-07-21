@@ -74,6 +74,33 @@ TargetTrajectories targetPoseToTargetTrajectories(const vector_t& target_pose, c
   // desired input trajectory (just right dimensions, they are not used)
   const vector_array_t input_trajectory(2, vector_t::Zero(observation.input.size()));
 
+  // ocs2::TargetTrajectories targetTrajectories = { time_trajectory, state_trajectory, input_trajectory };
+  // std::cout << "Generating reference trajectory with " << targetTrajectories.timeTrajectory.size() << " knots." << std::endl;
+  // for (size_t i = 0; i < targetTrajectories.timeTrajectory.size(); ++i) 
+  // {
+  //     const auto& time = targetTrajectories.timeTrajectory[i];
+  //     const auto& state = targetTrajectories.stateTrajectory[i];
+  //     const auto& input = targetTrajectories.inputTrajectory[i];
+
+  //     std::cout << "   time[" << i << "]: " << time << std::endl;
+  //     std::cout << "   state[" << i << "]" << std::endl;
+  //     std::cout << "         torso pose: " << state.head(6).transpose() << std::endl;
+  //     std::cout << "         torso momentum: " << state.segment(6, 6).transpose() << std::endl;
+  //     std::cout << "         leg 0: " << state.segment(12, 3).transpose() << std::endl;
+  //     std::cout << "         leg 1: " << state.segment(15, 3).transpose() << std::endl;
+  //     std::cout << "         leg 2: " << state.segment(18, 3).transpose() << std::endl;
+  //     std::cout << "         leg 3: " << state.segment(21, 3).transpose() << std::endl;
+  //     std::cout << "   input[" << i << "]: " << std::endl;
+  //     std::cout << "       leg 0 contact force: " << input.segment(0, 3).transpose() << std::endl;
+  //     std::cout << "       leg 1 contact force: " << input.segment(3, 3).transpose() << std::endl;
+  //     std::cout << "       leg 2 contact force: " << input.segment(6, 3).transpose() << std::endl;
+  //     std::cout << "       leg 3 contact force: " << input.segment(9, 3).transpose() << std::endl;
+  //     std::cout << "       leg 0 joint velocity: " << input.segment(12, 3).transpose() << std::endl;
+  //     std::cout << "       leg 1 joint velocity: " << input.segment(15, 3).transpose() << std::endl;
+  //     std::cout << "       leg 2 joint velocity: " << input.segment(18, 3).transpose() << std::endl;
+  //     std::cout << "       leg 3 joint velocity: " << input.segment(21, 3).transpose() << std::endl;
+  // }
+
   return { time_trajectory, state_trajectory, input_trajectory };
 }
 

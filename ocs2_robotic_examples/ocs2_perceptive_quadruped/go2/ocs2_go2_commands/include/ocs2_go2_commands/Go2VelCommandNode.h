@@ -124,8 +124,8 @@ private:
   mutable std::mutex latest_observation_mutex_;
   SystemObservation latest_observation_;
 
-  bool new_cmd_vel;
+  bool new_cmd_vel = false;
 };
 
-}  // namespace quaruped
+}  // namespace quadruped
 }  // namespace legged

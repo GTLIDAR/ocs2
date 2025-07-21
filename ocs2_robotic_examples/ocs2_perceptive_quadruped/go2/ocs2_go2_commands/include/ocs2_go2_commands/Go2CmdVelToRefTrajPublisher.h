@@ -74,7 +74,7 @@ class ReferenceTrajectoryGenerator {
             firstObservationReceived_ = true;
         }
 
-        void generateReferenceTrajectory()
+        void publishReferenceTrajectory()
         {
             // std::lock_guard<std::mutex> lock(latest_cmd_vel_mutex_);
             // std::lock_guard<std::mutex> obs_lock(latest_observation_mutex_);
@@ -165,12 +165,18 @@ class ReferenceTrajectoryGenerator {
                 desiredStateTrajectory[i] = std::move(state);
             }
 
+            ocs2::TargetTrajectories targetTrajectories = {std::move(desiredTimeTrajectory), 
+                                                            std::move(desiredStateTrajectory), 
+                                                            std::move(desiredInputTrajectory)};
+
             RCLCPP_INFO_STREAM(node_->get_logger(), "Generating reference trajectory with " << N << " knots.");
             for (size_t i = 0; i < N; ++i) 
             {
-                const ocs2::vector_t& state = desiredStateTrajectory[i];
+                const auto& time = targetTrajectories.timeTrajectory[i];
+                const auto& state = targetTrajectories.stateTrajectory[i];
+                const auto& input = targetTrajectories.inputTrajectory[i];
 
-                RCLCPP_INFO_STREAM(node_->get_logger(), "   time[" << i << "]: " << desiredTimeTrajectory[i]);
+                RCLCPP_INFO_STREAM(node_->get_logger(), "   time[" << i << "]: " << time);
                 RCLCPP_INFO_STREAM(node_->get_logger(), "   state[" << i << "]");
                 RCLCPP_INFO_STREAM(node_->get_logger(), "         torso pose: " << state.head(6).transpose());
                 RCLCPP_INFO_STREAM(node_->get_logger(), "         torso momentum: " << state.segment(6, 6).transpose());
@@ -179,18 +185,17 @@ class ReferenceTrajectoryGenerator {
                 RCLCPP_INFO_STREAM(node_->get_logger(), "         leg 2: " << state.segment(18, 3).transpose());
                 RCLCPP_INFO_STREAM(node_->get_logger(), "         leg 3: " << state.segment(21, 3).transpose());
                 RCLCPP_INFO_STREAM(node_->get_logger(), "   input[" << i << "]: ");
-                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 0 contact force: " << desiredInputTrajectory[i].segment(0, 3).transpose());
-                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 1 contact force: " << desiredInputTrajectory[i].segment(3, 3).transpose());
-                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 2 contact force: " << desiredInputTrajectory[i].segment(6, 3).transpose());
-                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 3 contact force: " << desiredInputTrajectory[i].segment(9, 3).transpose());
-                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 0 joint velocity: " << desiredInputTrajectory[i].segment(12, 3).transpose());
-                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 1 joint velocity: " << desiredInputTrajectory[i].segment(15, 3).transpose());
-                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 2 joint velocity: " << desiredInputTrajectory[i].segment(18, 3).transpose());
-                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 3 joint velocity: " << desiredInputTrajectory[i].segment(21, 3).transpose());
+                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 0 contact force: " << input.segment(0, 3).transpose());
+                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 1 contact force: " << input.segment(3, 3).transpose());
+                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 2 contact force: " << input.segment(6, 3).transpose());
+                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 3 contact force: " << input.segment(9, 3).transpose());
+                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 0 joint velocity: " << input.segment(12, 3).transpose());
+                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 1 joint velocity: " << input.segment(15, 3).transpose());
+                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 2 joint velocity: " << input.segment(18, 3).transpose());
+                RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 3 joint velocity: " << input.segment(21, 3).transpose());
             }
 
-            return ocs2::TargetTrajectories(std::move(desiredTimeTrajectory), std::move(desiredStateTrajectory),
-                                            std::move(desiredInputTrajectory));
+            return targetTrajectories;
         }        
 
     private:
@@ -201,8 +206,8 @@ class ReferenceTrajectoryGenerator {
         scalar_t trajdt_ = 0.1;
         size_t trajKnots_ = 10;
 
-        ocs2::vector_t defaultJointState_;
-        scalar_t comHeight_;
+        ocs2::vector_t defaultJointState_ = ocs2::vector_t::Zero(12); // Default joint angles, can be loaded from file
+        scalar_t comHeight_ = 0.3; // Default COM height, can be loaded from file
 
         std::mutex latest_observation_mutex_;
         std::mutex latest_cmd_vel_mutex_;
