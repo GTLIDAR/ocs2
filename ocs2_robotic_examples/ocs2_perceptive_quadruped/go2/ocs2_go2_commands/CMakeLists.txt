@@ -122,6 +122,21 @@ target_link_libraries(cmd_vel_scorer_node
                       )
 target_compile_options(cmd_vel_scorer_node PRIVATE ${OCS2_CXX_FLAGS})
 
+# Command Velocity to Reference Trajectory Publisher
+add_executable(cmd_vel_to_ref_traj_node
+              src/Go2CmdVelToRefTrajPublisher.cpp
+              )
+add_dependencies(cmd_vel_to_ref_traj_node
+                  ${PROJECT_NAME}
+                  ${catkin_EXPORTED_TARGETS}
+                  )
+target_link_libraries(cmd_vel_to_ref_traj_node
+                      ${PROJECT_NAME}
+                      ${catkin_LIBRARIES}
+                      )
+target_compile_options(cmd_vel_to_ref_traj_node PRIVATE ${OCS2_CXX_FLAGS})
+
+
 #############
 ## Install ##
 #############
@@ -142,6 +157,7 @@ install(TARGETS
   motion_command_node
   target_vel_command_node
   cmd_vel_scorer_node
+  cmd_vel_to_ref_traj_node
   DESTINATION lib/${PROJECT_NAME}
 )
 
