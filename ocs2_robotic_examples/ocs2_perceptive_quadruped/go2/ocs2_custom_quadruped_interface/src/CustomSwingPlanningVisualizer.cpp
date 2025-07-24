@@ -55,7 +55,7 @@ CustomSwingPlanningVisualizer::CustomSwingPlanningVisualizer(const SwingTrajecto
     // Feet trajectories
     visualization_msgs::msg::Marker deleteMarker;
     deleteMarker.action = visualization_msgs::msg::Marker::DELETEALL;
-    std::cout << "[CustomSwingPlanningVisualizer::preSolverRun] publishing swing trajectories" << std::endl;
+    // std::cout << "[CustomSwingPlanningVisualizer::preSolverRun] publishing swing trajectories" << std::endl;
     for (int leg = 0; leg < NUM_CONTACT_POINTS; leg++)
     {
       // Initialize and add marker that deletes old visualizations
@@ -63,7 +63,7 @@ CustomSwingPlanningVisualizer::CustomSwingPlanningVisualizer(const SwingTrajecto
       swingTrajectoriesMessage.markers.reserve(swingTrajectoryPlannerPtr_->getTargetTrajectories().timeTrajectory.size() + 1); // lower bound
       swingTrajectoriesMessage.markers.push_back(deleteMarker);
 
-      std::cout << "      leg: " << leg << std::endl;
+      // std::cout << "      leg: " << leg << std::endl;
 
       for (const auto &t : swingTrajectoryPlannerPtr_->getTargetTrajectories().timeTrajectory)
       {
@@ -74,9 +74,9 @@ CustomSwingPlanningVisualizer::CustomSwingPlanningVisualizer(const SwingTrajecto
 
         const auto &footPhase = swingTrajectoryPlannerPtr_->getFootPhase(leg, t);
         SwingNode3d node{t, footPhase.getPositionInWorld(t), footPhase.getVelocityInWorld(t)};
-        std::cout << "        t: " << t << std::endl;
-        std::cout << "            position: " << node.position.transpose() << std::endl;
-        std::cout << "            velocity: " << node.velocity.transpose() << std::endl;
+        // std::cout << "        t: " << t << std::endl;
+        // std::cout << "            position: " << node.position.transpose() << std::endl;
+        // std::cout << "            velocity: " << node.velocity.transpose() << std::endl;
 
         swingTrajectoriesMessage.markers.push_back(ocs2::getArrowAtPointMsg(arrowScale * node.velocity, node.position, feetColorMap_[leg]));
         swingTrajectoriesMessage.markers.back().scale.x = 0.005; // shaft diameter

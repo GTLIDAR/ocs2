@@ -77,6 +77,9 @@ class CustomQuadrupedVisualizer : public ocs2::DummyObserver {
       const ocs2::ModeSchedule& modeSchedule) const;
 
  private:
+
+  void publishBaseFrame(rclcpp::Time timeStamp, 
+        const vector3_t& o_basePosition, const vector3_t& o_baseOrientation) const;
   void publishCartesianMarkers(rclcpp::Time timeStamp,
                                const contact_flag_t& contactFlags,
                                const feet_array_t<vector3_t>& feetPosition,

@@ -85,13 +85,13 @@ CustomQuadrupedVisualizer::CustomQuadrupedVisualizer(
       node->create_publisher<visualization_msgs::msg::MarkerArray>(
           "/ocs2_go2/currentCollisionSpheres", 1);
 
-  if (includeTFs_) 
-  {
-    quadrupedTfPublisher_.launchNode(node, std::move(jointNames), std::move(baseName));
-  } else
-  {
-    RCLCPP_DEBUG_STREAM(node_->get_logger(), "CustomQuadrupedVisualizer: TFs are not published.");
-  }
+  // if (includeTFs_) 
+  // {
+  //   quadrupedTfPublisher_.launchNode(node, std::move(jointNames), std::move(baseName));
+  // } else
+  // {
+  //   RCLCPP_DEBUG_STREAM(node_->get_logger(), "CustomQuadrupedVisualizer: TFs are not published.");
+  // }
 }
 
 void CustomQuadrupedVisualizer::update(const ocs2::SystemObservation& observation,
@@ -112,39 +112,64 @@ void CustomQuadrupedVisualizer::update(const ocs2::SystemObservation& observatio
   }
 }
 void CustomQuadrupedVisualizer::publishObservation(
-    rclcpp::Time timeStamp, const ocs2::SystemObservation& observation) {
+    rclcpp::Time timeStamp, const ocs2::SystemObservation& observation) 
+{
+  std::cout << "[CustomQuadrupedVisualizer::publishObservation]" << std::endl;
+
   // Extract components from state
   const state_vector_t switchedState = observation.state.head(STATE_DIM);
   const base_coordinate_t basePose = getBasePose(switchedState);
+  
+  std::cout << "    basePose: " << basePose.transpose() << std::endl;
+  
   const auto o_basePosition = getPositionInOrigin(basePose);
+
+  std::cout << "    o_basePosition: " << o_basePosition.transpose() << std::endl;
+
+  const auto o_baseOrientation = getOrientation(basePose);
+
+  std::cout << "    o_baseOrientation: " << o_baseOrientation.transpose() << std::endl;
+
   const Eigen::Matrix3d o_R_b =
-      rotationMatrixBaseToOrigin<scalar_t>(getOrientation(basePose));
+      rotationMatrixBaseToOrigin<scalar_t>(o_baseOrientation);
+  
   const joint_coordinate_t qJoints =
       getJointPositions(state_vector_t(observation.state));
+
+  std::cout << "    qJoints: " << qJoints.transpose() << std::endl;
 
   // Compute cartesian state and inputs
   feet_array_t<vector3_t> feetPosition;
   feet_array_t<vector3_t> feetForce;
   feet_array_t<Eigen::Quaternion<scalar_t>> feetOrientations;
-  for (size_t i = 0; i < NUM_CONTACT_POINTS; i++) {
+  for (size_t i = 0; i < NUM_CONTACT_POINTS; i++) 
+  {
+    std::string footName = feetNames[i];
+    std::cout << "    foot " << i << " (" << footName << "):" << std::endl;
     feetPosition[i] = o_basePosition;
     feetPosition[i].noalias() +=
         o_R_b * kinematicModelPtr_->positionBaseToFootInBaseFrame(i, qJoints);
 
+    std::cout << "    feetPosition: " << feetPosition[i].transpose() << std::endl;
+
     feetForce[i] = o_R_b * observation.input.segment<3>(3 * i);
+
+    std::cout << "    feetForce: " << feetForce[i].transpose() << std::endl;
 
     const matrix3_t footOrientationInOriginFrame =
         o_R_b * kinematicModelPtr_->footOrientationInBaseFrame(i, qJoints);
+
     feetOrientations[i] =
         Eigen::Quaternion<scalar_t>(footOrientationInOriginFrame);
   }
 
   // Publish
-  if (includeTFs_)
-  {
-    // std::cout << "Publishing TFs" << std::endl;
-    quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
-  }
+  // if (includeTFs_)
+  // {
+  //   // std::cout << "Publishing TFs" << std::endl;
+  //   quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
+  // }
+
   publishCartesianMarkers(timeStamp, modeNumber2StanceLeg(observation.mode),
                           feetPosition, feetForce);
   publishEndEffectorPoses(timeStamp, feetPosition, feetOrientations);
@@ -172,7 +197,8 @@ void CustomQuadrupedVisualizer::publishTrajectory(
 void CustomQuadrupedVisualizer::publishCartesianMarkers(
     rclcpp::Time timeStamp, const contact_flag_t& contactFlags,
     const feet_array_t<vector3_t>& feetPosition,
-    const feet_array_t<vector3_t>& feetForce) const {
+    const feet_array_t<vector3_t>& feetForce) const 
+{
   // Reserve message
   const int numberOfCartesianMarkers = 10;
   visualization_msgs::msg::MarkerArray markerArray;

@@ -32,9 +32,13 @@ namespace switched_model
 
     // Command to desired Base
     // x, y are relative, z is relative to terrain + default offset;
-    vector3_t comPositionDesired{commadLineTarget(0) + observation.state[3], commadLineTarget(1) + observation.state[4], commadLineTarget(2) + comHeight};
+    vector3_t comPositionDesired{commadLineTarget(0) + observation.state[3], 
+                                 commadLineTarget(1) + observation.state[4], 
+                                 commadLineTarget(2) + comHeight};
     // Roll and pitch are absolute, yaw is relative
-    vector3_t comOrientationDesired{deg2rad(commadLineTarget(3)), deg2rad(commadLineTarget(4)), deg2rad(commadLineTarget(5)) + observation.state[2]};
+    vector3_t comOrientationDesired{deg2rad(commadLineTarget(3)), 
+                                    deg2rad(commadLineTarget(4)), 
+                                    deg2rad(commadLineTarget(5)) + observation.state[2]};
     const auto desiredTime =
         desiredTimeToTarget(comOrientationDesired.z() - observation.state[2], comPositionDesired.x() - observation.state[3],
                             comPositionDesired.y() - observation.state[4]);
