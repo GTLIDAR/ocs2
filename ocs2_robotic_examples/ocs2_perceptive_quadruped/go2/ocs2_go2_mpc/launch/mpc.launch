@@ -8,28 +8,27 @@
     <arg name="env_prefix"                          default="flat"/>
 
     <!-- The task file for the mpc. -->
-    <arg name="taskFile"                                              default="$(find mmp_quadruped)/config/mpc/task.info"/>
-    <!-- <arg name="taskFile"                                              default="$(find ocs2_quadruped_ros)/config/mpc/task_go2.info"/> -->
+    <arg name="taskFile"                                              default="$(find go2_interface)/config/task.info"/>
 
     <!-- The URDF model of the robot -->
     <arg name="urdfFile"                                              default="$(find go2_description)/urdf/go2_simplified.urdf"/>
 
     <!-- The frame file for the robot. -->
-    <arg name="frameFile"                                             default="$(find mmp_quadruped)/config/frame_declaration.info"/>
+    <arg name="frameFile"                                             default="$(find go2_interface)/config/frame_declaration.info"/>
 
     <!-- The environment layout file -->
-    <arg name="envFile"                                               default="$(find mmp_quadruped)/config/environment/$(arg env_prefix).json" />
+    <!-- <arg name="envFile"                                               default="$(find mmp_quadruped)/config/environment/$(arg env_prefix).json" /> -->
 
     <!-- The SQP configuration file. -->
-    <arg name="sqpFile"                                               default="$(find mmp_quadruped)/config/mpc/sqp.info"/>
+    <arg name="sqpFile"                                               default="$(find go2_interface)/config/sqp.info"/>
 
       <!-- The file defining gait definition -->
-      <arg name="gaitCommandFile"                                       default="$(find mmp_quadruped)/config/gait_go2.info"/>
+      <arg name="gaitCommandFile"                                       default="$(find go2_interface)/config/gait_go2.info"/>
 
     <param name="taskFile"                                            value="$(arg taskFile)"/>
     <param name="urdfFile"                                            value="$(arg urdfFile)"/>
     <param name="frameFile"                                           value="$(arg frameFile)" />
-    <param name="envFile"                                             value="$(arg envFile)" />
+    <!-- <param name="envFile"                                             value="$(arg envFile)" /> -->
     <param name="sqpFile"                                             value="$(arg sqpFile)"/>
     <param name="gaitCommandFile"                                     value="$(arg gaitCommandFile)"/>
 
@@ -55,9 +54,6 @@
 
     <node pkg="ocs2_go2_commands" type="target_command_node" name="target_command_node"
           output="screen" args="$(arg target_command)" launch-prefix="gnome-terminal --"/>
-
-    <node pkg="ocs2_go2_commands" type="motion_command_node" name="motion_command_node"
-          output="screen" args="dummy" launch-prefix="gnome-terminal --"/>
 
     <!-- Launch Performance Indices Multi-plot -->
     <include if="$(arg performance_indices)" file="$(find ocs2_ros_interfaces)/launch/performance_indices.launch">

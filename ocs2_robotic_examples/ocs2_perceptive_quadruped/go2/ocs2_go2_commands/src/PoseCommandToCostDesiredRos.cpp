@@ -18,6 +18,16 @@ PoseCommandToCostDesiredRos::PoseCommandToCostDesiredRos(::ros::NodeHandle& node
   comHeight = pt.get<scalar_t>("comHeight");
   ocs2::loadData::loadEigenMatrix(configFile, "defaultJointState", defaultJointState);
 
+  // // manually set terrain
+  // localTerrain_.positionInWorld = {0.0, 0.0, 0.10};
+  // float roll = 0.0;
+  // float pitch = 0.20;
+  // float yaw = 1.5707;
+
+  // Eigen::Vector3d eulerAngles(roll, pitch, yaw);
+  // Eigen::Matrix3d rotationMatrix = ocs2::getRotationMatrixFromXyzEulerAngles<scalar_t>(eulerAngles);
+  // localTerrain_.orientationWorldToTerrain = rotationMatrix; 
+
   // Setup ROS communication
   terrainSubscriber_ = nodeHandle.subscribe("/ocs2_go2/localTerrain", 1, &PoseCommandToCostDesiredRos::terrainCallback, this);
 }
@@ -28,18 +38,26 @@ ocs2::TargetTrajectories PoseCommandToCostDesiredRos::commandLineToTargetTraject
 
   // Command to desired Base
   // x, y are relative, z is relative to terrain + default offset;
-  vector3_t comPositionDesired{commadLineTarget(0) + observation.state[3], commadLineTarget(1) + observation.state[4], commadLineTarget(2) + comHeight};
-  // Roll and pitch are absolute, yaw is relative
-  vector3_t comOrientationDesired{deg2rad(commadLineTarget(3)), deg2rad(commadLineTarget(4)), deg2rad(commadLineTarget(5)) + observation.state[2]};
+  vector3_t comPositionDesired{commadLineTarget(0) + observation.state[3], 
+                                commadLineTarget(1) + observation.state[4], 
+                                commadLineTarget(2) + comHeight};
+  
+                                // Roll and pitch are absolute, yaw is relative
+  vector3_t comOrientationDesired{deg2rad(commadLineTarget(3)), 
+                                  deg2rad(commadLineTarget(4)), 
+                                  deg2rad(commadLineTarget(5)) + observation.state[2]};
+  
+  
   const auto desiredTime =
-      desiredTimeToTarget(comOrientationDesired.z() - observation.state[2], comPositionDesired.x() - observation.state[3],
+      desiredTimeToTarget(comOrientationDesired.z() - observation.state[2], 
+                          comPositionDesired.x() - observation.state[3],
                           comPositionDesired.y() - observation.state[4]);
 
-  {  // Terrain adaptation
-    std::lock_guard<std::mutex> lock(terrainMutex_);
-    comPositionDesired = adaptDesiredPositionHeightToTerrain(comPositionDesired, localTerrain_, comPositionDesired.z());
-    comOrientationDesired = alignDesiredOrientationToTerrain(comOrientationDesired, localTerrain_);
-  }
+  // {  // Terrain adaptation
+  //   std::lock_guard<std::mutex> lock(terrainMutex_);
+  //   comPositionDesired = adaptDesiredPositionHeightToTerrain(comPositionDesired, localTerrain_, comPositionDesired.z());
+  //   comOrientationDesired = alignDesiredOrientationToTerrain(comOrientationDesired, localTerrain_);
+  // }
 
   // Desired time trajectory
   const ocs2::scalar_array_t tDesiredTrajectory{observation.time, observation.time + desiredTime};

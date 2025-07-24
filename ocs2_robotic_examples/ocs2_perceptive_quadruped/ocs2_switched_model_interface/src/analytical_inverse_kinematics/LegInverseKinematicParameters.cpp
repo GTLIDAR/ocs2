@@ -10,11 +10,13 @@ LegInverseKinematicParameters::LegInverseKinematicParameters(const Eigen::Vector
     : positionBaseToHipInBaseFrame_(positionBaseToHipInBaseFrame),
       positionHipToThighInBaseFrame_(positionHipToThighInBaseFrame),
       positionThighToShankInBaseFrame_(positionThighToShankInBaseFrame),
-      positionShankToFootInBaseFrame_(positionShankToFootInBaseFrame) {
+      positionShankToFootInBaseFrame_(positionShankToFootInBaseFrame) 
+{
   initialize();
 }
 
-void LegInverseKinematicParameters::initialize() {
+void LegInverseKinematicParameters::initialize() 
+{
   // Store HAA center
   positionBaseToHaaCenterInBaseFrame_ = positionBaseToHipInBaseFrame_;
   positionBaseToHaaCenterInBaseFrame_[0] += positionHipToThighInBaseFrame_[0];
@@ -27,7 +29,9 @@ void LegInverseKinematicParameters::initialize() {
   // Compute max / min extension limits
   const double thighToShankXZLength{
       Eigen::Vector3d(positionThighToShankInBaseFrame_.x(), 0.0, positionThighToShankInBaseFrame_.z()).norm()};
+
   const double shankToFootXZLength{Eigen::Vector3d(positionShankToFootInBaseFrame_.x(), 0.0, positionShankToFootInBaseFrame_.z()).norm()};
+  
   minReach_SP_ = std::abs(shankToFootXZLength - thighToShankXZLength);
   maxReach_SP_ = std::abs(thighToShankXZLength + shankToFootXZLength);
   minReachSquared_ = positionHipToFootYoffsetSquared_ + minReach_SP_ * minReach_SP_;

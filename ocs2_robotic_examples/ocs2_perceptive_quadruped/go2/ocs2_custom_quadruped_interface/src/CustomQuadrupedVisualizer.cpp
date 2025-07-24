@@ -46,7 +46,7 @@ void CustomQuadrupedVisualizer::launchVisualizerNode(ros::NodeHandle& nodeHandle
   currentFeetPosesPublisher_ = nodeHandle.advertise<geometry_msgs::PoseArray>("/ocs2_go2/currentFeetPoses", 1);
   currentCollisionSpheresPublisher_ = nodeHandle.advertise<visualization_msgs::MarkerArray>("/ocs2_go2/currentCollisionSpheres", 1);
 
-  // quadrupedTfPublisher_.launchNode(nodeHandle, "robot_description", std::move(jointNames), std::move(baseName));
+  quadrupedTfPublisher_.launchNode(nodeHandle, "ocs2_go2_description", std::move(jointNames), std::move(baseName));
 }
 
 void CustomQuadrupedVisualizer::update(const ocs2::SystemObservation& observation, const ocs2::PrimalSolution& primalSolution,
@@ -61,19 +61,33 @@ void CustomQuadrupedVisualizer::update(const ocs2::SystemObservation& observatio
   }
 }
 
-void CustomQuadrupedVisualizer::publishObservation(ros::Time timeStamp, const ocs2::SystemObservation& observation) {
+void CustomQuadrupedVisualizer::publishObservation(ros::Time timeStamp, const ocs2::SystemObservation& observation) 
+{
+  std::cout << "[CustomQuadrupedVisualizer::publishObservation]" << std::endl;
+
   // Extract components from state
   const state_vector_t switchedState = observation.state.head(STATE_DIM);
   const base_coordinate_t basePose = getBasePose(switchedState);
   const auto o_basePosition = getPositionInOrigin(basePose);
-  const Eigen::Matrix3d o_R_b = rotationMatrixBaseToOrigin<scalar_t>(getOrientation(basePose));
+  const auto o_baseOrientation = getOrientation(basePose);
+  const auto o_baseQuaternion = quaternionBaseToOrigin<double>(o_baseOrientation);
+  const Eigen::Matrix3d o_R_b = rotationMatrixBaseToOrigin<scalar_t>(o_baseOrientation);
   const joint_coordinate_t qJoints = getJointPositions(state_vector_t(observation.state));
+
+  std::cout << "    base position: " << o_basePosition.transpose() << std::endl;
+  std::cout << "    base orientation: " << o_baseOrientation.transpose() << std::endl;
+  std::cout << "    base quaternion: (w) " << o_baseQuaternion.w() << ", (x) " << o_baseQuaternion.x() << ", (y) " << o_baseQuaternion.y() << ", (z) " << o_baseQuaternion.z() << std::endl;
+  std::cout << "    base orientation (rotation matrix): " << std::endl;
+  std::cout << "          " << o_R_b(0, 0) << ", " << o_R_b(0, 1) << ", " << o_R_b(0, 2) << std::endl;
+  std::cout << "          " << o_R_b(1, 0) << ", " << o_R_b(1, 1) << ", " << o_R_b(1, 2) << std::endl;
+  std::cout << "          " << o_R_b(2, 0) << ", " << o_R_b(2, 1) << ", " << o_R_b(2, 2) << std::endl;
 
   // Compute cartesian state and inputs
   feet_array_t<vector3_t> feetPosition;
   feet_array_t<vector3_t> feetForce;
   feet_array_t<Eigen::Quaternion<scalar_t>> feetOrientations;
-  for (size_t i = 0; i < NUM_CONTACT_POINTS; i++) {
+  for (size_t i = 0; i < NUM_CONTACT_POINTS; i++) 
+  {
     feetPosition[i] = o_basePosition;
     feetPosition[i].noalias() += o_R_b * kinematicModelPtr_->positionBaseToFootInBaseFrame(i, qJoints);
 
@@ -84,7 +98,7 @@ void CustomQuadrupedVisualizer::publishObservation(ros::Time timeStamp, const oc
   }
 
   // Publish
-  // quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
+  quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
   publishCartesianMarkers(timeStamp, modeNumber2StanceLeg(observation.mode), feetPosition, feetForce);
   publishEndEffectorPoses(timeStamp, feetPosition, feetOrientations);
   publishCollisionSpheres(timeStamp, basePose, qJoints);
