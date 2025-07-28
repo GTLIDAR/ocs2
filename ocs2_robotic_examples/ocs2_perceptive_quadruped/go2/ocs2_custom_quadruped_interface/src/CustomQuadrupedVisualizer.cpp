@@ -18,8 +18,7 @@
 
 namespace switched_model {
 
-CustomQuadrupedVisualizer::CustomQuadrupedVisualizer(
-                                                      const kinematic_model_t& kinematicModel,
+CustomQuadrupedVisualizer::CustomQuadrupedVisualizer(const kinematic_model_t& kinematicModel,
                                                       std::vector<std::string> jointNames, 
                                                       std::string baseName,
                                                       const rclcpp::Node::SharedPtr& node, 
@@ -114,21 +113,11 @@ void CustomQuadrupedVisualizer::update(const ocs2::SystemObservation& observatio
 void CustomQuadrupedVisualizer::publishObservation(
     rclcpp::Time timeStamp, const ocs2::SystemObservation& observation) 
 {
-  std::cout << "[CustomQuadrupedVisualizer::publishObservation]" << std::endl;
-
   // Extract components from state
   const state_vector_t switchedState = observation.state.head(STATE_DIM);
-  const base_coordinate_t basePose = getBasePose(switchedState);
-  
-  std::cout << "    basePose: " << basePose.transpose() << std::endl;
-  
+  const base_coordinate_t basePose = getBasePose(switchedState);  
   const auto o_basePosition = getPositionInOrigin(basePose);
-
-  std::cout << "    o_basePosition: " << o_basePosition.transpose() << std::endl;
-
   const auto o_baseOrientation = getOrientation(basePose);
-
-  std::cout << "    o_baseOrientation: " << o_baseOrientation.transpose() << std::endl;
 
   const Eigen::Matrix3d o_R_b =
       rotationMatrixBaseToOrigin<scalar_t>(o_baseOrientation);
@@ -136,7 +125,6 @@ void CustomQuadrupedVisualizer::publishObservation(
   const joint_coordinate_t qJoints =
       getJointPositions(state_vector_t(observation.state));
 
-  std::cout << "    qJoints: " << qJoints.transpose() << std::endl;
 
   // Compute cartesian state and inputs
   feet_array_t<vector3_t> feetPosition;
@@ -145,16 +133,11 @@ void CustomQuadrupedVisualizer::publishObservation(
   for (size_t i = 0; i < NUM_CONTACT_POINTS; i++) 
   {
     std::string footName = feetNames[i];
-    std::cout << "    foot " << i << " (" << footName << "):" << std::endl;
     feetPosition[i] = o_basePosition;
     feetPosition[i].noalias() +=
         o_R_b * kinematicModelPtr_->positionBaseToFootInBaseFrame(i, qJoints);
 
-    std::cout << "    feetPosition: " << feetPosition[i].transpose() << std::endl;
-
     feetForce[i] = o_R_b * observation.input.segment<3>(3 * i);
-
-    std::cout << "    feetForce: " << feetForce[i].transpose() << std::endl;
 
     const matrix3_t footOrientationInOriginFrame =
         o_R_b * kinematicModelPtr_->footOrientationInBaseFrame(i, qJoints);

@@ -81,7 +81,7 @@ class ReferenceTrajectoryGenerator {
 
             if (!firstObservationReceived_) 
             {
-                RCLCPP_WARN_STREAM(node_->get_logger(), "No observation received yet. Cannot publish reference trajectory.");
+                // RCLCPP_WARN_STREAM(node_->get_logger(), "No observation received yet. Cannot publish reference trajectory.");
                 return;
             }
 
