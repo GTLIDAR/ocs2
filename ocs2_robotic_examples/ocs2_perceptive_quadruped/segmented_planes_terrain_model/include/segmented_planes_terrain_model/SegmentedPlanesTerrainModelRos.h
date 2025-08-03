@@ -35,34 +35,38 @@ class SegmentedPlanesTerrainModelRos {
       const std::function<bool(float)>& condition);
 
  private:
-  void callback(
-      const convex_plane_decomposition_msgs::msg::PlanarTerrain::ConstSharedPtr&
-          msg);
+    void callback(
+        const convex_plane_decomposition_msgs::msg::PlanarTerrain::ConstSharedPtr&
+            msg);
 
-  std::pair<Eigen::Vector3d, Eigen::Vector3d> getSignedDistanceRange(
-      const grid_map::GridMap& gridMap, const std::string& elevationLayer);
+    void publishRegionIDs();
 
-  rclcpp::Node::SharedPtr node_;
-  rclcpp::Subscription<convex_plane_decomposition_msgs::msg::PlanarTerrain>::
-      SharedPtr terrainSubscriber_;
-  rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr
-      distanceFieldPublisher_;
-  rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr
-      planarRegionsPublisher_;
+    std::pair<Eigen::Vector3d, Eigen::Vector3d> getSignedDistanceRange(
+        const grid_map::GridMap& gridMap, const std::string& elevationLayer);
 
-  std::mutex updateMutex_;
-  std::atomic_bool terrainUpdated_;
-  std::unique_ptr<SegmentedPlanesTerrainModel> terrainPtr_;
+    rclcpp::Node::SharedPtr node_;
+    rclcpp::Subscription<convex_plane_decomposition_msgs::msg::PlanarTerrain>::SharedPtr 
+        terrainSubscriber_;
+    rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr
+        distanceFieldPublisher_;
+    rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr
+        planarRegionsPublisher_;
+    rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr 
+        localRegionIDPublisher_; /**< Publisher for local region IDs */
 
-  std::mutex updateCoordinatesMutex_;
-  Eigen::Vector3d minCoordinates_;
-  Eigen::Vector3d maxCoordinates_;
-  bool externalCoordinatesGiven_;
+    std::mutex updateMutex_;
+    std::atomic_bool terrainUpdated_;
+    std::unique_ptr<SegmentedPlanesTerrainModel> terrainPtr_;
 
-  std::mutex pointCloudMutex_;
-  std::unique_ptr<sensor_msgs::msg::PointCloud2> pointCloud2MsgPtr_;
+    std::mutex updateCoordinatesMutex_;
+    Eigen::Vector3d minCoordinates_;
+    Eigen::Vector3d maxCoordinates_;
+    bool externalCoordinatesGiven_;
 
-  ocs2::benchmark::RepeatedTimer callbackTimer_;
+    std::mutex pointCloudMutex_;
+    std::unique_ptr<sensor_msgs::msg::PointCloud2> pointCloud2MsgPtr_;
+
+    ocs2::benchmark::RepeatedTimer callbackTimer_;
 };
 
 }  // namespace switched_model

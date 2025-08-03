@@ -18,18 +18,25 @@ SegmentedPlanesTerrainModelRos::SegmentedPlanesTerrainModelRos(
       terrainUpdated_(false),
       minCoordinates_(Eigen::Vector3d::Zero()),
       maxCoordinates_(Eigen::Vector3d::Zero()),
-      externalCoordinatesGiven_(false) {
+      externalCoordinatesGiven_(false) 
+{
   terrainSubscriber_ = node->create_subscription<
       convex_plane_decomposition_msgs::msg::PlanarTerrain>(
       "/convex_plane_decomposition_ros/planar_terrain", 1,
       std::bind(&SegmentedPlanesTerrainModelRos::callback, this,
                 std::placeholders::_1));
+
   distanceFieldPublisher_ =
       node->create_publisher<sensor_msgs::msg::PointCloud2>(
           "/convex_plane_decomposition_ros/signed_distance_field", 1);
+
   planarRegionsPublisher_ =
       node->create_publisher<visualization_msgs::msg::MarkerArray>(
           "/convex_plane_decomposition_ros/planar_regions", 1);
+
+  localRegionIDPublisher_ = 
+      node_->create_publisher<visualization_msgs::msg::MarkerArray>(
+          "/convex_plane_decomposition_ros/planar_region_ids", 1);
 }
 
 
@@ -111,11 +118,15 @@ void SegmentedPlanesTerrainModelRos::callback(
   visualization_msgs::msg::Marker clearMarker;
   clearMarker.action = visualization_msgs::msg::Marker::DELETEALL;
   clearMarkerArray.markers.emplace_back(clearMarker);
+
   planarRegionsPublisher_->publish(clearMarkerArray);
+  localRegionIDPublisher_->publish(clearMarkerArray);
 
   // Visualize regions
   const auto& planarRegions = terrainPtr->planarTerrain().planarRegions;
-  visualization_msgs::msg::MarkerArray markerArray;
+  visualization_msgs::msg::MarkerArray planarRegionMarkerArray;
+
+  visualization_msgs::msg::MarkerArray planarRegionIDMarkerArray;
 
   int counter = 0;
   for (const auto & region : planarRegions)
@@ -136,15 +147,44 @@ void SegmentedPlanesTerrainModelRos::callback(
 
     rclcpp::Time timeStamp = node_->get_clock()->now();
 
-    addConvexTerrainMarkerToMarkerArray(markerArray, 
+    addConvexTerrainMarkerToMarkerArray(planarRegionMarkerArray, 
                                           convexTerrain, 
                                           color, 
                                           timeStamp,
                                           linewidth,
                                           normalLength);
+
+    // Add region ID marker
+    visualization_msgs::msg::Marker regionIDMarker;
+    regionIDMarker.header.frame_id = "odom";
+    regionIDMarker.header.stamp = timeStamp;
+    regionIDMarker.ns = "local_region_ids";
+    regionIDMarker.id = counter;
+    regionIDMarker.type = visualization_msgs::msg::Marker::TEXT_VIEW_FACING;
+    regionIDMarker.action = visualization_msgs::msg::Marker::ADD;
+    regionIDMarker.pose.position.x = convexTerrain.plane.positionInWorld.x();
+    regionIDMarker.pose.position.y = convexTerrain.plane.positionInWorld.y();
+    regionIDMarker.pose.position.z = convexTerrain.plane.positionInWorld.z();
+    regionIDMarker.pose.orientation.w = 1.0; // No rotation
+    regionIDMarker.text = std::to_string(counter); // Region ID as text
+    // regionIDMarker.scale.x = 1.0; // radius
+    // regionIDMarker.scale.y = 1.0; // radius
+    regionIDMarker.scale.z = 0.05; // radius
+    regionIDMarker.color.a = 1.0; // transparency
+    regionIDMarker.color.r = 0.0; // red
+    regionIDMarker.color.g = 0.0; // green
+    regionIDMarker.color.b = 0.0; // blue
+    planarRegionIDMarkerArray.markers.push_back(regionIDMarker);
+
     counter++;
   }
-  planarRegionsPublisher_->publish(markerArray);
+
+  // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region markers");
+
+  planarRegionsPublisher_->publish(planarRegionMarkerArray);
+
+  // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region ID markers");
+  localRegionIDPublisher_->publish(planarRegionIDMarkerArray);
 
   {  // Move to storage under the lock
     std::lock_guard<std::mutex> lock(updateMutex_);
@@ -153,7 +193,6 @@ void SegmentedPlanesTerrainModelRos::callback(
 
   callbackTimer_.endTimer();
 }
-
 std::pair<Eigen::Vector3d, Eigen::Vector3d>
 SegmentedPlanesTerrainModelRos::getSignedDistanceRange(
     const grid_map::GridMap& gridMap, const std::string& elevationLayer) {
