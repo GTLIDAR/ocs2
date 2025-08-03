@@ -89,8 +89,8 @@ void GaitReceiver::mpcGaitSequenceCallback(
         msg) {
   const auto scheduledGaitSequence = ros_msg_conversions::fromMessage(*msg);
 
-  std::cout << "ScheduledGaitCallback:\n";
-  // std::cout << *msg << std::endl;
+  // std::cout << "ScheduledGaitCallback:\n";
+  // std::cout << scheduledGaitSequence << std::endl;
 
   {
     std::lock_guard<std::mutex> lock(receivedGaitMutex_);
