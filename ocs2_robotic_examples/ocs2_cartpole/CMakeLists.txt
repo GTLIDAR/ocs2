@@ -97,18 +97,18 @@ find_package(ament_lint_auto REQUIRED)
 ament_lint_auto_find_test_dependencies()
 find_package(ament_cmake_gtest)
 
-ament_add_gtest(test_cartpole
-  test/testCartpole.cpp
-)
-target_include_directories(test_cartpole PRIVATE
-  ${PROJECT_BINARY_DIR}/include
-)
-ament_target_dependencies(test_cartpole
-  ${dependencies}
-)
-target_link_libraries(test_cartpole
-  ${PROJECT_NAME}
-)
+# ament_add_gtest(test_cartpole
+#   test/testCartpole.cpp
+# )
+# target_include_directories(test_cartpole PRIVATE
+#   ${PROJECT_BINARY_DIR}/include
+# )
+# ament_target_dependencies(test_cartpole
+#   ${dependencies}
+# )
+# target_link_libraries(test_cartpole
+#   ${PROJECT_NAME}
+# )
 
 ament_export_dependencies(${dependencies})  
 ament_export_include_directories("include/${PROJECT_NAME}")

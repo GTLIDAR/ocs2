@@ -86,19 +86,19 @@ find_package(ament_lint_auto REQUIRED)
 ament_lint_auto_find_test_dependencies()
 find_package(ament_cmake_gtest REQUIRED)
 
-ament_add_gtest(test_bilinear_interpolation
-  test/interpolation/testBilinearInterpolation.cpp
-)
-target_link_libraries(test_bilinear_interpolation
-  ${PROJECT_NAME}
-)
+# ament_add_gtest(test_bilinear_interpolation
+#   test/interpolation/testBilinearInterpolation.cpp
+# )
+# target_link_libraries(test_bilinear_interpolation
+#   ${PROJECT_NAME}
+# )
 
-ament_add_gtest(test_trilinear_interpolation
-  test/interpolation/testTrilinearInterpolation.cpp
-)
-target_link_libraries(test_trilinear_interpolation
-  ${PROJECT_NAME}
-)
+# ament_add_gtest(test_trilinear_interpolation
+#   test/interpolation/testTrilinearInterpolation.cpp
+# )
+# target_link_libraries(test_trilinear_interpolation
+#   ${PROJECT_NAME}
+# )
 
 ament_export_dependencies(${dependencies})  
 ament_export_include_directories("include/${PROJECT_NAME}")

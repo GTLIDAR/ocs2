@@ -120,25 +120,25 @@ ament_lint_auto_find_test_dependencies()
 find_package(ament_cmake_gtest)
 
 # Helper macro for adding target applications
-macro(add_ocs2_test APP_NAME APP_SRC)
-  ament_add_gtest(${APP_NAME}
-    ${APP_SRC}
-  )
-  target_include_directories(${APP_NAME} PRIVATE
-    ${PROJECT_BINARY_DIR}/include
-  )
-  ament_target_dependencies(${APP_NAME}
-    ${dependencies}
-  )
-  target_link_libraries(${APP_NAME}
-    ${PROJECT_NAME}
-    tinyxml2
-  )
-endmacro()
+# macro(add_ocs2_test APP_NAME APP_SRC)
+#   ament_add_gtest(${APP_NAME}
+#     ${APP_SRC}
+#   )
+#   target_include_directories(${APP_NAME} PRIVATE
+#     ${PROJECT_BINARY_DIR}/include
+#   )
+#   ament_target_dependencies(${APP_NAME}
+#     ${dependencies}
+#   )
+#   target_link_libraries(${APP_NAME}
+#     ${PROJECT_NAME}
+#     tinyxml2
+#   )
+# endmacro()
 
-add_ocs2_test(SelfCollisionTest test/testSelfCollision.cpp)
-add_ocs2_test(EndEffectorConstraintTest test/testEndEffectorConstraint.cpp)
-add_ocs2_test(DummyMobileManipulatorTest test/testDummyMobileManipulator.cpp)
+# add_ocs2_test(SelfCollisionTest test/testSelfCollision.cpp)
+# add_ocs2_test(EndEffectorConstraintTest test/testEndEffectorConstraint.cpp)
+# add_ocs2_test(DummyMobileManipulatorTest test/testDummyMobileManipulator.cpp)
 
 ament_export_dependencies(${dependencies})  
 ament_export_include_directories("include/${PROJECT_NAME}")

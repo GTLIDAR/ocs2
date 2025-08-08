@@ -52,8 +52,11 @@ void QuadrupedTfPublisher::publish(rclcpp::Time timeStamp,
       joint_state.name.emplace_back(name);
     }
     joint_state.position.reserve(joint_size);
-    for (const auto& jointPosition : jointPositions)
-      joint_state.position.emplace_back(jointPosition);
+    
+    for (int i = 0; i < jointPositions.size(); i++)
+    {
+      joint_state.position.emplace_back(jointPositions[i]);
+    }
     jointPublisher_->publish(joint_state);
 
     // Base positions
