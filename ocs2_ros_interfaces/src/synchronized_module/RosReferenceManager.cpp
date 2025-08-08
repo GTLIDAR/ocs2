@@ -53,8 +53,8 @@ RosReferenceManager::RosReferenceManager(
 void RosReferenceManager::subscribe(const rclcpp::Node::SharedPtr& node) {
   node_ = node;
   // ModeSchedule
-  auto modeScheduleCallback = [this](const ocs2_msgs::msg::ModeSchedule& msg) {
-    auto modeSchedule = ros_msg_conversions::readModeScheduleMsg(msg);
+  auto modeScheduleCallback = [this](const ocs2_msgs::msg::ModeSchedule::SharedPtr msg) {
+    auto modeSchedule = ros_msg_conversions::readModeScheduleMsg(*msg);
     referenceManagerPtr_->setModeSchedule(std::move(modeSchedule));
   };
   modeScheduleSubscriber_ =
@@ -63,9 +63,9 @@ void RosReferenceManager::subscribe(const rclcpp::Node::SharedPtr& node) {
 
   // TargetTrajectories
   auto targetTrajectoriesCallback =
-      [this](const ocs2_msgs::msg::MpcTargetTrajectories& msg) {
+      [this](const ocs2_msgs::msg::MpcTargetTrajectories::SharedPtr msg) {
         auto targetTrajectories =
-            ros_msg_conversions::readTargetTrajectoriesMsg(msg);
+            ros_msg_conversions::readTargetTrajectoriesMsg(*msg);
         referenceManagerPtr_->setTargetTrajectories(
             std::move(targetTrajectories));
       };

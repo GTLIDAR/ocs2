@@ -46,7 +46,7 @@ TargetTrajectoriesInteractiveMarker::TargetTrajectoriesInteractiveMarker(
       gaolPoseToTargetTrajectories_(std::move(gaolPoseToTargetTrajectories)) {
   // observation subscriber
   auto observationCallback =
-      [this](const ocs2_msgs::msg::MpcObservation::ConstSharedPtr& msg) {
+      [this](const ocs2_msgs::msg::MpcObservation::ConstSharedPtr msg) {
         std::lock_guard<std::mutex> lock(latestObservationMutex_);
         latestObservation_ = ros_msg_conversions::readObservationMsg(*msg);
       };
@@ -61,7 +61,7 @@ TargetTrajectoriesInteractiveMarker::TargetTrajectoriesInteractiveMarker(
   // create an interactive marker for our server
   auto feedback_cb =
       [&](const visualization_msgs::msg::InteractiveMarkerFeedback::
-              ConstSharedPtr& feedback) { processFeedback(feedback); };
+              ConstSharedPtr feedback) { processFeedback(feedback); };
   menuHandler_.insert("Send target pose", feedback_cb);
 
   // create an interactive marker for our server
@@ -167,7 +167,7 @@ TargetTrajectoriesInteractiveMarker::createInteractiveMarker() const {
 /******************************************************************************************************/
 /******************************************************************************************************/
 void TargetTrajectoriesInteractiveMarker::processFeedback(
-    const visualization_msgs::msg::InteractiveMarkerFeedback::ConstSharedPtr&
+    const visualization_msgs::msg::InteractiveMarkerFeedback::ConstSharedPtr
         feedback) {
   // Desired state trajectory
   const Eigen::Vector3d position(feedback->pose.position.x,

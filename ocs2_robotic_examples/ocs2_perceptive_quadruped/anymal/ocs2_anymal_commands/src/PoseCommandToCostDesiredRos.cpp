@@ -67,7 +67,7 @@ namespace switched_model
     return {tDesiredTrajectory, xDesiredTrajectory, uDesiredTrajectory};
   }
 
-  void PoseCommandToCostDesiredRos::terrainCallback(const visualization_msgs::msg::Marker::ConstSharedPtr &msg)
+  void PoseCommandToCostDesiredRos::terrainCallback(const visualization_msgs::msg::Marker::ConstSharedPtr msg)
   {
     Eigen::Quaterniond orientationTerrainToWorld{msg->pose.orientation.w, msg->pose.orientation.x, msg->pose.orientation.y,
                                                  msg->pose.orientation.z};

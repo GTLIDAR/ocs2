@@ -107,7 +107,7 @@ class MRT_ROS_Interface : public MRT_BASE {
    * @param [in] msg: A constant pointer to the message
    */
   void mpcPolicyCallback(
-      const ocs2_msgs::msg::MpcFlattenedController::ConstSharedPtr& msg);
+      const ocs2_msgs::msg::MpcFlattenedController::ConstSharedPtr msg);
 
   /**
    * Helper function to read a MPC policy message.

@@ -51,13 +51,13 @@ TargetTrajectoriesKeyboardPublisher::TargetTrajectoriesKeyboardPublisher(
           std::move(commandLineToTargetTrajectoriesFun)) {
   // observation subscriber
   auto observationCallback =
-      [this](const ocs2_msgs::msg::MpcObservation::ConstSharedPtr& msg) {
+      [this](const ocs2_msgs::msg::MpcObservation::SharedPtr msg) {
         std::lock_guard<std::mutex> lock(latestObservationMutex_);
         latestObservation_ = ros_msg_conversions::readObservationMsg(*msg);
       };
   observationSubscriber_ =
       node->create_subscription<ocs2_msgs::msg::MpcObservation>(
-          topicPrefix + "_mpc_observation", 1, observationCallback);
+          topicPrefix + "_mpc_observation", rclcpp::SystemDefaultsQoS(), observationCallback);
 
   // Trajectories publisher
   targetTrajectoriesPublisherPtr_.reset(

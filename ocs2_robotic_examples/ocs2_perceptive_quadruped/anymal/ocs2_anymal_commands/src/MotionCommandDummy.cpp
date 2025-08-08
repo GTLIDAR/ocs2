@@ -28,13 +28,13 @@ namespace switched_model
                                                                                     std::bind(&MotionCommandDummy::terrainCallback, this, std::placeholders::_1));
   }
 
-  void MotionCommandDummy::observationCallback(const ocs2_msgs::msg::MpcObservation::ConstSharedPtr &msg)
+  void MotionCommandDummy::observationCallback(const ocs2_msgs::msg::MpcObservation::ConstSharedPtr msg)
   {
     std::lock_guard<std::mutex> lock(observationMutex_);
     observationPtr_.reset(new ocs2::SystemObservation(ocs2::ros_msg_conversions::readObservationMsg(*msg)));
   }
 
-  void MotionCommandDummy::terrainCallback(const visualization_msgs::msg::Marker::ConstSharedPtr &msg)
+  void MotionCommandDummy::terrainCallback(const visualization_msgs::msg::Marker::ConstSharedPtr msg)
   {
     Eigen::Quaterniond orientationTerrainToWorld{msg->pose.orientation.w, msg->pose.orientation.x, msg->pose.orientation.y,
                                                  msg->pose.orientation.z};

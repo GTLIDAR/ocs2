@@ -46,7 +46,7 @@ void GaitReceiver::preSolverRun(
 }
 
 void GaitReceiver::mpcModeSequenceCallback(
-    const ocs2_msgs::msg::ModeSchedule::ConstSharedPtr& msg) {
+    const ocs2_msgs::msg::ModeSchedule::ConstSharedPtr msg) {
   const auto ModeSequenceTemplate = readModeSequenceTemplateMsg(*msg);
   const auto gait = toGait(ModeSequenceTemplate);
 
@@ -64,7 +64,7 @@ void GaitReceiver::mpcModeSequenceCallback(
 }
 
 void GaitReceiver::mpcModeScheduledGaitCallback(
-    const ocs2_msgs::msg::ModeSchedule::ConstSharedPtr& msg) {
+    const ocs2_msgs::msg::ModeSchedule::ConstSharedPtr msg) {
   const auto ModeSequenceTemplate = readModeSequenceTemplateMsg(*msg);
   const auto gait = toGait(ModeSequenceTemplate);
   const auto scheduledGaitTime = ModeSequenceTemplate.switchingTimes.front();
@@ -85,7 +85,7 @@ void GaitReceiver::mpcModeScheduledGaitCallback(
 }
 
 void GaitReceiver::mpcGaitSequenceCallback(
-    const ocs2_switched_model_msgs::msg::ScheduledGaitSequence::ConstSharedPtr&
+    const ocs2_switched_model_msgs::msg::ScheduledGaitSequence::ConstSharedPtr
         msg) {
   const auto scheduledGaitSequence = ros_msg_conversions::fromMessage(*msg);
 

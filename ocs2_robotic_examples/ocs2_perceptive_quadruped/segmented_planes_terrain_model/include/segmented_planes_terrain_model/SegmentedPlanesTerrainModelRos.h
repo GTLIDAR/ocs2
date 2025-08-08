@@ -36,7 +36,7 @@ class SegmentedPlanesTerrainModelRos {
 
  private:
     void callback(
-        const convex_plane_decomposition_msgs::msg::PlanarTerrain::ConstSharedPtr&
+        const convex_plane_decomposition_msgs::msg::PlanarTerrain::ConstSharedPtr
             msg);
 
     void publishRegionIDs();

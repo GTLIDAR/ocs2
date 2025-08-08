@@ -39,17 +39,17 @@ public:
     // Trajectories publisher
     target_trajectories_publisher_.reset(new TargetTrajectoriesRosPublisher(node, topic_prefix));
 
-    auto observation_callback = [this](const ocs2_msgs::msg::MpcObservation& msg) 
+    auto observation_callback = [this](const ocs2_msgs::msg::MpcObservation::SharedPtr msg) 
     {
       std::lock_guard<std::mutex> lock(latest_observation_mutex_);
-      latest_observation_ = ros_msg_conversions::readObservationMsg(msg);
+      latest_observation_ = ros_msg_conversions::readObservationMsg(*msg);
     };
 
     observation_sub_ =
         node->create_subscription<ocs2_msgs::msg::MpcObservation>(topic_prefix + "_mpc_observation", 1, observation_callback);
 
     // cmd_vel subscriber
-    auto cmd_vel_callback = [this](const geometry_msgs::msg::Twist& msg) 
+    auto cmd_vel_callback = [this](const geometry_msgs::msg::Twist::SharedPtr msg) 
     {
       // std::cout << "[cmd_vel_callback]" << std::endl;
       
@@ -73,7 +73,7 @@ public:
       // cmd_vel[2] = msg->linear.z;
       // cmd_vel[3] = msg->angular.z;
 
-      latest_cmd_vel_ = msg;
+      latest_cmd_vel_ = *msg;
       new_cmd_vel = true;
     };
 

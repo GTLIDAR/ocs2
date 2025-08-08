@@ -13,8 +13,6 @@ find_package(Boost REQUIRED COMPONENTS
 find_package(Eigen3 3.3 REQUIRED NO_MODULE)
 
 
-
-
 # pthread and OpenMp
 set(CMAKE_THREAD_PREFER_PTHREAD TRUE)
 set(THREADS_PREFER_PTHREAD_FLAG TRUE)
@@ -224,7 +222,10 @@ ament_add_gtest(${PROJECT_NAME}_cppadcg
   test/cppad_cg/testSparsityHelpers.cpp
   test/cppad_cg/testCppAdInterface.cpp
 )
-target_link_libraries(${PROJECT_NAME}_cppadcg ${PROJECT_NAME})
+target_link_libraries(${PROJECT_NAME}_cppadcg 
+  ${PROJECT_NAME}
+  ${CMAKE_DL_LIBS}
+)
 ament_target_dependencies(${PROJECT_NAME}_cppadcg ${dependencies})
 
 ament_add_gtest(test_transferfunctionbase
@@ -275,6 +276,7 @@ ament_add_gtest(test_cost
 )
 target_link_libraries(test_cost
   ${PROJECT_NAME}
+  ${CMAKE_DL_LIBS}
 )
 ament_target_dependencies(test_cost ${dependencies})
 
@@ -285,6 +287,7 @@ ament_add_gtest(test_constraint
 )
 target_link_libraries(test_constraint
   ${PROJECT_NAME}
+  ${CMAKE_DL_LIBS}
 )
 ament_target_dependencies(test_constraint ${dependencies})
 

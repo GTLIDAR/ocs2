@@ -71,7 +71,7 @@ class TargetTrajectoriesInteractiveMarker final {
  private:
   visualization_msgs::msg::InteractiveMarker createInteractiveMarker() const;
   void processFeedback(
-      const visualization_msgs::msg::InteractiveMarkerFeedback::ConstSharedPtr&
+      const visualization_msgs::msg::InteractiveMarkerFeedback::ConstSharedPtr
           feedback);
 
   rclcpp::Node::SharedPtr node_;

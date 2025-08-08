@@ -57,7 +57,7 @@ class MultiplotRemap : public rclcpp::Node {
 
  private:
   void mpcPoicyCallback(
-      const ocs2_msgs::msg::MpcFlattenedController::ConstSharedPtr& policyMsg) {
+      const ocs2_msgs::msg::MpcFlattenedController::ConstSharedPtr policyMsg) {
     mpcPerformanceIndicesPublisher_->publish(policyMsg->performance_indices);
   }
 

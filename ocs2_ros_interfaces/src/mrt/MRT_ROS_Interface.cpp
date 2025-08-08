@@ -217,7 +217,7 @@ void MRT_ROS_Interface::readPolicyMsg(
 /******************************************************************************************************/
 /******************************************************************************************************/
 void MRT_ROS_Interface::mpcPolicyCallback(
-    const ocs2_msgs::msg::MpcFlattenedController::ConstSharedPtr& msg) {
+    const ocs2_msgs::msg::MpcFlattenedController::ConstSharedPtr msg) {
   // read new policy and command from msg
   auto commandPtr = std::make_unique<CommandData>();
   auto primalSolutionPtr = std::make_unique<PrimalSolution>();

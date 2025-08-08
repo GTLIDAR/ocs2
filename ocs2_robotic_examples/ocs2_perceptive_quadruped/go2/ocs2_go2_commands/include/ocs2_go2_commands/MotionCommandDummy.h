@@ -30,10 +30,10 @@ class MotionCommandDummy : public MotionCommandInterface {
 
  private:
   void observationCallback(
-      const ocs2_msgs::msg::MpcObservation::ConstSharedPtr& msg);
+      const ocs2_msgs::msg::MpcObservation::ConstSharedPtr msg);
 
   void terrainCallback(
-      const visualization_msgs::msg::Marker::ConstSharedPtr& msg);
+      const visualization_msgs::msg::Marker::ConstSharedPtr msg);
 
   rclcpp::Node::SharedPtr node_;
   rclcpp::Publisher<ocs2_msgs::msg::MpcTargetTrajectories>::SharedPtr

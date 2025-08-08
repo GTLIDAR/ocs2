@@ -31,11 +31,11 @@ class GaitReceiver : public ocs2::SolverSynchronizedModule {
 
  private:
   void mpcModeSequenceCallback(
-      const ocs2_msgs::msg::ModeSchedule::ConstSharedPtr& msg);
+      const ocs2_msgs::msg::ModeSchedule::ConstSharedPtr msg);
   void mpcModeScheduledGaitCallback(
-      const ocs2_msgs::msg::ModeSchedule::ConstSharedPtr& msg);
+      const ocs2_msgs::msg::ModeSchedule::ConstSharedPtr msg);
   void mpcGaitSequenceCallback(
-      const ocs2_switched_model_msgs::msg::ScheduledGaitSequence::ConstSharedPtr&
+      const ocs2_switched_model_msgs::msg::ScheduledGaitSequence::ConstSharedPtr
           msg);
 
   rclcpp::Subscription<ocs2_msgs::msg::ModeSchedule>::SharedPtr

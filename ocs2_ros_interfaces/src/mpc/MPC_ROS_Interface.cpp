@@ -252,7 +252,7 @@ void MPC_ROS_Interface::copyToBuffer(
 /******************************************************************************************************/
 /******************************************************************************************************/
 void MPC_ROS_Interface::mpcObservationCallback(
-    const ocs2_msgs::msg::MpcObservation::ConstSharedPtr& msg) {
+    const ocs2_msgs::msg::MpcObservation::ConstSharedPtr msg) {
   std::lock_guard<std::mutex> resetLock(resetMutex_);
 
   if (!resetRequestedEver_.load()) {
@@ -370,8 +370,8 @@ void MPC_ROS_Interface::launchNodes(const rclcpp::Node::SharedPtr& node) {
   // MPC reset service server
   mpcResetServiceServer_ = node_->create_service<ocs2_msgs::srv::Reset>(
       topicPrefix_ + "_mpc_reset",
-      [this](const std::shared_ptr<ocs2_msgs::srv::Reset::Request>& request,
-             const std::shared_ptr<ocs2_msgs::srv::Reset::Response>& response) {
+      [this](const std::shared_ptr<ocs2_msgs::srv::Reset::Request> request,
+             const std::shared_ptr<ocs2_msgs::srv::Reset::Response> response) {
         return resetMpcCallback(request, response);
       });
 

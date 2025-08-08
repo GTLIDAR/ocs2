@@ -10,6 +10,9 @@
 
 #include <grid_map_filters_rsl/lookup.hpp>
 
+#include <pcl/features/normal_3d.h>
+#include <pcl/surface/gp3.h>
+
 namespace switched_model {
 
 SegmentedPlanesTerrainModelRos::SegmentedPlanesTerrainModelRos(
@@ -83,7 +86,7 @@ void SegmentedPlanesTerrainModelRos::publish() {
 }
 
 void SegmentedPlanesTerrainModelRos::callback(
-    const convex_plane_decomposition_msgs::msg::PlanarTerrain::ConstSharedPtr&
+    const convex_plane_decomposition_msgs::msg::PlanarTerrain::ConstSharedPtr
         msg) {
   callbackTimer_.startTimer();
 

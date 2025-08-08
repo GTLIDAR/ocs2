@@ -135,6 +135,7 @@ ament_target_dependencies(test_${PROJECT_NAME}_multiple_shooting
 )
 target_link_libraries(test_${PROJECT_NAME}_multiple_shooting
   ${PROJECT_NAME}
+  ${CMAKE_DL_LIBS}
 )
 
 ament_add_gtest(test_${PROJECT_NAME}_data

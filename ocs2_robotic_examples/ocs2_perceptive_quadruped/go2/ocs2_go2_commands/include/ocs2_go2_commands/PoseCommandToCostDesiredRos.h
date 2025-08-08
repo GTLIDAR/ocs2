@@ -33,7 +33,7 @@ namespace switched_model
   private:
     scalar_t desiredTimeToTarget(scalar_t dyaw, scalar_t dx, scalar_t dy) const;
 
-    void terrainCallback(const visualization_msgs::msg::Marker::ConstSharedPtr &msg);
+    void terrainCallback(const visualization_msgs::msg::Marker::ConstSharedPtr msg);
 
     TerrainPlane localTerrain_;
     mutable std::mutex terrainMutex_;

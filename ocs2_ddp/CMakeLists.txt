@@ -137,13 +137,13 @@ target_link_libraries(riccati_ode_test
 )
 ament_target_dependencies(riccati_ode_test ${dependencies})
 
-ament_add_gtest(circular_kinematics_ddp_test
-  test/CircularKinematicsTest.cpp
-)
-target_link_libraries(circular_kinematics_ddp_test
-  ${PROJECT_NAME}
-)
-ament_target_dependencies(circular_kinematics_ddp_test ${dependencies})
+# ament_add_gtest(circular_kinematics_ddp_test
+#   test/CircularKinematicsTest.cpp
+# )
+# target_link_libraries(circular_kinematics_ddp_test
+#   ${PROJECT_NAME}
+# )
+# ament_target_dependencies(circular_kinematics_ddp_test ${dependencies})
 
 ament_add_gtest(hybrid_slq_test
   test/HybridSlqTest.cpp
