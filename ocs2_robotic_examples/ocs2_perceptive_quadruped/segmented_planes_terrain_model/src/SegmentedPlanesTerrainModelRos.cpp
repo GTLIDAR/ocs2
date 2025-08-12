@@ -113,15 +113,6 @@ void SegmentedPlanesTerrainModelRos::callback(
 
   // std::cout << "        terrainPtr_->planarTerrain().planarRegions.size(): " << terrainPtr_->planarTerrain().planarRegions.size() << std::endl;
 
-  // publish clear markers
-  visualization_msgs::msg::MarkerArray clearMarkerArray;
-  visualization_msgs::msg::Marker clearMarker;
-  clearMarker.action = visualization_msgs::msg::Marker::DELETEALL;
-  clearMarkerArray.markers.emplace_back(clearMarker);
-
-  planarRegionsPublisher_->publish(clearMarkerArray);
-  localRegionIDPublisher_->publish(clearMarkerArray);
-
   // Visualize regions
   const auto& planarRegions = terrainPtr->planarTerrain().planarRegions;
   visualization_msgs::msg::MarkerArray planarRegionMarkerArray;
@@ -129,18 +120,20 @@ void SegmentedPlanesTerrainModelRos::callback(
   visualization_msgs::msg::MarkerArray planarRegionIDMarkerArray;
 
   int counter = 0;
+  const double normalLength = 0.1;
+  const double linewidth = 0.02;
+  std_msgs::msg::ColorRGBA color;
+  ConvexTerrain convexTerrain;
   for (const auto & region : planarRegions)
   {
-    const auto& normalLength = 0.1;
-    const std_msgs::msg::ColorRGBA color = msg->planar_regions[counter].color;
+    color = msg->planar_regions[counter].color;
     // const auto& color = ocs2::Color::black;
-    const auto& linewidth = 0.02;
 
     // std::cout << "region " << counter << std::endl;
     
     // std::cout << "    region.transformPlaneToWorld.translation() = " << region.transformPlaneToWorld.translation().transpose() << std::endl;
 
-    const auto& convexTerrain = terrainPtr->getConvexTerrainAtPositionInWorld(region.transformPlaneToWorld.translation(), 
+    convexTerrain = terrainPtr->getConvexTerrainAtPositionInWorld(region.transformPlaneToWorld.translation(), 
                                                                               [](const vector3_t&){return 0.0;});
 
     // std::cout << "    convexTerrain.plane.positionInWorld = " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
@@ -178,6 +171,15 @@ void SegmentedPlanesTerrainModelRos::callback(
 
     counter++;
   }
+
+  // publish clear markers
+  visualization_msgs::msg::MarkerArray clearMarkerArray;
+  visualization_msgs::msg::Marker clearMarker;
+  clearMarker.action = visualization_msgs::msg::Marker::DELETEALL;
+  clearMarkerArray.markers.emplace_back(clearMarker);
+
+  planarRegionsPublisher_->publish(clearMarkerArray);
+  localRegionIDPublisher_->publish(clearMarkerArray);
 
   // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region markers");
 

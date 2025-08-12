@@ -44,11 +44,11 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::msg::MarkerArray & 
   // std::uniform_real_distribution<double> distribution(0.0,1.0);
 
   // Define new color for region to keep constant color for each region
-  std_msgs::msg::ColorRGBA regionColor;
-  regionColor.r = color.r;
-  regionColor.g = color.g; // distribution(generator);
-  regionColor.b = color.b; // distribution(generator);
-  regionColor.a = 1.0;
+  // std_msgs::msg::ColorRGBA regionColor;
+  // regionColor.r = color.r;
+  // regionColor.g = color.g; // distribution(generator);
+  // regionColor.b = color.b; // distribution(generator);
+  // regionColor.a = 1.0;
 
   // Mark the surface normal
   const vector3_t surfaceNormal = normalLength * surfaceNormalInWorld(convexTerrain.plane);
@@ -57,7 +57,7 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::msg::MarkerArray & 
 
   auto normalMsg = ocs2::getArrowAtPointMsg(surfaceNormal, convexTerrain.plane.positionInWorld, colorBlack);
   // normalMsg.lifetime = rclcpp::Duration::from_seconds(0.0);
-  normalMsg.color = regionColor;
+  normalMsg.color = getColor(colorBlack);  // regionColor;
   normalMsg.header = ocs2::getHeaderMsg(frameId, timeStamp);
   normalMsg.id = markerArray.markers.size();
 
@@ -87,7 +87,7 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::msg::MarkerArray & 
     auto lineMsg = ocs2::getLineMsg(std::move(boundary), colorBlack, linewidth);
     lineMsg.header = ocs2::getHeaderMsg(frameId, timeStamp);
     lineMsg.id = markerArray.markers.size();
-    lineMsg.color = regionColor;
+    // lineMsg.color = regionColor;
     // lineMsg.lifetime = rclcpp::Duration::from_seconds(0.0);
 
     markerArray.markers.emplace_back(lineMsg);
