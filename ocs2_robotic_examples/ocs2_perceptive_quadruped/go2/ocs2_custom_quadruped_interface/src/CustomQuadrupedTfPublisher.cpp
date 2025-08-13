@@ -30,15 +30,21 @@ void CustomQuadrupedTfPublisher::launchNode(const rclcpp::Node::SharedPtr& node,
 
 void CustomQuadrupedTfPublisher::publish(rclcpp::Time timeStamp,
                                    const vector_t& state,
-                                   const std::string& worldFrame) {
+                                   const std::string& worldFrame) 
+{
   publish(timeStamp, getBasePose(state), getJointPositions(state), worldFrame);
 }
 
 void CustomQuadrupedTfPublisher::publish(rclcpp::Time timeStamp,
                                           const base_coordinate_t& basePose,
                                           const joint_coordinate_t& jointPositions,
-                                          const std::string& worldFrame) {
-  if (jointPublisher_ != nullptr && lastTimeStamp_ != timeStamp) {
+                                          const std::string& worldFrame) 
+{
+  // RCLCPP_INFO_STREAM(node_->get_logger(), "[CustomQuadrupedTfPublisher::publish()]");
+
+  if (jointPublisher_ != nullptr && lastTimeStamp_ != timeStamp) 
+  {
+    // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing TF and Joint states");
     // Joint positions
     updateJointPositions(jointPositions);
 
@@ -60,7 +66,18 @@ void CustomQuadrupedTfPublisher::publish(rclcpp::Time timeStamp,
     tfBroadcaster_->sendTransform(baseToWorldTransform_);
 
     lastTimeStamp_ = timeStamp;
-  }
+  } 
+  // else
+  // {
+  //   RCLCPP_INFO_STREAM(node_->get_logger(), "Skipping TF and Joint states publishing");
+  //   if (jointPublisher_ != nullptr) 
+  //   {
+  //     RCLCPP_INFO_STREAM(node_->get_logger(), "Time stamp is the same: " << lastTimeStamp_.seconds() << " == " << timeStamp.seconds());
+  //   } else 
+  //   {
+  //     RCLCPP_INFO_STREAM(node_->get_logger(), "Joint publisher is null.");
+  //   }
+  // }
 }
 
 void CustomQuadrupedTfPublisher::updateJointPositions(const joint_coordinate_t& jointPositions) {

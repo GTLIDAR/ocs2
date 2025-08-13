@@ -59,11 +59,32 @@ def generate_launch_description():
             launch.launch_description_sources.PythonLaunchDescriptionSource(
                 os.path.join(get_package_share_directory(
                     'ocs2_custom_quadruped_interface'), 'launch/visualization.launch.py')
-            ),
-            launch_arguments={
-                'description_name': LaunchConfiguration('description_name'),
-            }.items()
+            )
+            # launch_arguments={
+            #     'description_name': LaunchConfiguration('description_name'),
+            # }.items()
         ),        
+        launch_ros.actions.Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="world_to_odom_tf2",
+            output="screen",
+            arguments=[
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "world",
+                "odom"
+            ],
+            parameters=[
+                {
+                    "use_sim_time": True,
+                }
+            ]
+        ),   
         launch_ros.actions.Node(
             package="robot_state_publisher",
             executable="robot_state_publisher",

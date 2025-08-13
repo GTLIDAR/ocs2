@@ -84,23 +84,23 @@ CustomQuadrupedVisualizer::CustomQuadrupedVisualizer(const kinematic_model_t& ki
       node->create_publisher<visualization_msgs::msg::MarkerArray>(
           "/ocs2_go2/currentCollisionSpheres", 1);
 
-  // if (includeTFs_) 
-  // {
-  //   quadrupedTfPublisher_.launchNode(node, std::move(jointNames), std::move(baseName));
-  // } else
-  // {
-  //   RCLCPP_DEBUG_STREAM(node_->get_logger(), "CustomQuadrupedVisualizer: TFs are not published.");
-  // }
+  if (includeTFs_) 
+  {
+    quadrupedTfPublisher_.launchNode(node, std::move(jointNames), std::move(baseName));
+  } else
+  {
+    RCLCPP_DEBUG_STREAM(node_->get_logger(), "CustomQuadrupedVisualizer: TFs are not published.");
+  }
 }
 
 void CustomQuadrupedVisualizer::update(const ocs2::SystemObservation& observation,
-                                 const ocs2::PrimalSolution& primalSolution,
-                                 const ocs2::CommandData& command) 
+                                        const ocs2::PrimalSolution& primalSolution,
+                                        const ocs2::CommandData& command) 
 {
-  // std::cout << "CustomQuadrupedVisualizer::update()" << std::endl;
+  // RCLCPP_INFO_STREAM(node_->get_logger(), "CustomQuadrupedVisualizer::update()");
   if (observation.time - lastTime_ > minPublishTimeDifference_) 
   {
-    // std::cout << "publishing observation" << std::endl;
+    // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing observation");
     const auto timeStamp = node_->get_clock()->now();
     publishObservation(timeStamp, observation);
     publishDesiredTrajectory(timeStamp, command.mpcTargetTrajectories_);
@@ -108,7 +108,11 @@ void CustomQuadrupedVisualizer::update(const ocs2::SystemObservation& observatio
                                     primalSolution.stateTrajectory_,
                                     primalSolution.modeSchedule_);
     lastTime_ = observation.time;
-  }
+  } 
+  // else
+  // {
+    // RCLCPP_DEBUG_STREAM(node_->get_logger(), "Skipping observation publishing");
+  // }
 }
 void CustomQuadrupedVisualizer::publishObservation(
     rclcpp::Time timeStamp, const ocs2::SystemObservation& observation) 
@@ -147,11 +151,11 @@ void CustomQuadrupedVisualizer::publishObservation(
   }
 
   // Publish
-  // if (includeTFs_)
-  // {
-  //   // std::cout << "Publishing TFs" << std::endl;
-  //   quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
-  // }
+  if (includeTFs_)
+  {
+    // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing TFs");
+    quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
+  }
 
   publishCartesianMarkers(timeStamp, modeNumber2StanceLeg(observation.mode),
                           feetPosition, feetForce);

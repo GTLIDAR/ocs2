@@ -13,12 +13,14 @@
 namespace switched_model {
 
 SegmentedPlanesTerrainModelRos::SegmentedPlanesTerrainModelRos(
-    const rclcpp::Node::SharedPtr& node)
+    const rclcpp::Node::SharedPtr& node,
+    const bool & vis)
     : node_(node),
       terrainUpdated_(false),
       minCoordinates_(Eigen::Vector3d::Zero()),
       maxCoordinates_(Eigen::Vector3d::Zero()),
-      externalCoordinatesGiven_(false) 
+      externalCoordinatesGiven_(false),
+      vis_(vis)
 {
   terrainSubscriber_ = node->create_subscription<
       convex_plane_decomposition_msgs::msg::PlanarTerrain>(
@@ -88,6 +90,7 @@ void SegmentedPlanesTerrainModelRos::callback(
   callbackTimer_.startTimer();
 
   // std::cout << "[SegmentedPlanesTerrainModelRos::callback]" << std::endl;
+  // RCLCPP_INFO_STREAM(node_->get_logger(), "Received terrain with " << msg->planar_regions.size() << " planar regions");
   
   // Read terrain
   auto terrainPtr = std::make_unique<SegmentedPlanesTerrainModel>(convex_plane_decomposition::fromMessage(*msg));
@@ -113,80 +116,84 @@ void SegmentedPlanesTerrainModelRos::callback(
 
   // std::cout << "        terrainPtr_->planarTerrain().planarRegions.size(): " << terrainPtr_->planarTerrain().planarRegions.size() << std::endl;
 
-  // Visualize regions
-  const auto& planarRegions = terrainPtr->planarTerrain().planarRegions;
-  visualization_msgs::msg::MarkerArray planarRegionMarkerArray;
-
-  visualization_msgs::msg::MarkerArray planarRegionIDMarkerArray;
-
-  int counter = 0;
-  const double normalLength = 0.1;
-  const double linewidth = 0.02;
-  std_msgs::msg::ColorRGBA color;
-  ConvexTerrain convexTerrain;
-  for (const auto & region : planarRegions)
+  if (vis_)
   {
-    color = msg->planar_regions[counter].color;
-    // const auto& color = ocs2::Color::black;
 
-    // std::cout << "region " << counter << std::endl;
-    
-    // std::cout << "    region.transformPlaneToWorld.translation() = " << region.transformPlaneToWorld.translation().transpose() << std::endl;
+    // Visualize regions
+    const auto& planarRegions = terrainPtr->planarTerrain().planarRegions;
+    visualization_msgs::msg::MarkerArray planarRegionMarkerArray;
 
-    convexTerrain = terrainPtr->getConvexTerrainAtPositionInWorld(region.transformPlaneToWorld.translation(), 
-                                                                              [](const vector3_t&){return 0.0;});
+    visualization_msgs::msg::MarkerArray planarRegionIDMarkerArray;
 
-    // std::cout << "    convexTerrain.plane.positionInWorld = " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
+    int counter = 0;
+    const double normalLength = 0.1;
+    const double linewidth = 0.02;
+    // std_msgs::msg::ColorRGBA color;
+    ConvexTerrain convexTerrain;
+    for (const auto & region : planarRegions)
+    {
+      // color = msg->planar_regions[counter].color;
+      // const auto& color = ocs2::Color::black;
 
-    rclcpp::Time timeStamp = node_->get_clock()->now();
+      // std::cout << "region " << counter << std::endl;
+      
+      // std::cout << "    region.transformPlaneToWorld.translation() = " << region.transformPlaneToWorld.translation().transpose() << std::endl;
 
-    addConvexTerrainMarkerToMarkerArray(planarRegionMarkerArray, 
-                                          convexTerrain, 
-                                          color, 
-                                          timeStamp,
-                                          linewidth,
-                                          normalLength);
+      convexTerrain = terrainPtr->getConvexTerrainAtPositionInWorld(region.transformPlaneToWorld.translation(), 
+                                                                                [](const vector3_t&){return 0.0;});
 
-    // Add region ID marker
-    visualization_msgs::msg::Marker regionIDMarker;
-    regionIDMarker.header.frame_id = "odom";
-    regionIDMarker.header.stamp = timeStamp;
-    regionIDMarker.ns = "local_region_ids";
-    regionIDMarker.id = counter;
-    regionIDMarker.type = visualization_msgs::msg::Marker::TEXT_VIEW_FACING;
-    regionIDMarker.action = visualization_msgs::msg::Marker::ADD;
-    regionIDMarker.pose.position.x = convexTerrain.plane.positionInWorld.x();
-    regionIDMarker.pose.position.y = convexTerrain.plane.positionInWorld.y();
-    regionIDMarker.pose.position.z = convexTerrain.plane.positionInWorld.z();
-    regionIDMarker.pose.orientation.w = 1.0; // No rotation
-    regionIDMarker.text = std::to_string(counter); // Region ID as text
-    // regionIDMarker.scale.x = 1.0; // radius
-    // regionIDMarker.scale.y = 1.0; // radius
-    regionIDMarker.scale.z = 0.05; // radius
-    regionIDMarker.color.a = 1.0; // transparency
-    regionIDMarker.color.r = 0.0; // red
-    regionIDMarker.color.g = 0.0; // green
-    regionIDMarker.color.b = 0.0; // blue
-    planarRegionIDMarkerArray.markers.push_back(regionIDMarker);
+      // std::cout << "    convexTerrain.plane.positionInWorld = " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
 
-    counter++;
+      rclcpp::Time timeStamp = node_->get_clock()->now();
+
+      addConvexTerrainMarkerToMarkerArray(planarRegionMarkerArray, 
+                                            convexTerrain, 
+                                            // color, 
+                                            timeStamp,
+                                            linewidth,
+                                            normalLength);
+
+      // Add region ID marker
+      visualization_msgs::msg::Marker regionIDMarker;
+      regionIDMarker.header.frame_id = "odom";
+      regionIDMarker.header.stamp = timeStamp;
+      regionIDMarker.ns = "local_region_ids";
+      regionIDMarker.id = counter;
+      regionIDMarker.type = visualization_msgs::msg::Marker::TEXT_VIEW_FACING;
+      regionIDMarker.action = visualization_msgs::msg::Marker::ADD;
+      regionIDMarker.pose.position.x = convexTerrain.plane.positionInWorld.x();
+      regionIDMarker.pose.position.y = convexTerrain.plane.positionInWorld.y();
+      regionIDMarker.pose.position.z = convexTerrain.plane.positionInWorld.z();
+      regionIDMarker.pose.orientation.w = 1.0; // No rotation
+      regionIDMarker.text = std::to_string(counter); // Region ID as text
+      // regionIDMarker.scale.x = 1.0; // radius
+      // regionIDMarker.scale.y = 1.0; // radius
+      regionIDMarker.scale.z = 0.05; // radius
+      regionIDMarker.color.a = 1.0; // transparency
+      regionIDMarker.color.r = 0.0; // red
+      regionIDMarker.color.g = 0.0; // green
+      regionIDMarker.color.b = 0.0; // blue
+      planarRegionIDMarkerArray.markers.push_back(regionIDMarker);
+
+      counter++;
+    }
+
+    // publish clear markers
+    visualization_msgs::msg::MarkerArray clearMarkerArray;
+    visualization_msgs::msg::Marker clearMarker;
+    clearMarker.action = visualization_msgs::msg::Marker::DELETEALL;
+    clearMarkerArray.markers.emplace_back(clearMarker);
+
+    planarRegionsPublisher_->publish(clearMarkerArray);
+    localRegionIDPublisher_->publish(clearMarkerArray);
+
+    // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region markers");
+
+    planarRegionsPublisher_->publish(planarRegionMarkerArray);
+
+    // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region ID markers");
+    localRegionIDPublisher_->publish(planarRegionIDMarkerArray);
   }
-
-  // publish clear markers
-  visualization_msgs::msg::MarkerArray clearMarkerArray;
-  visualization_msgs::msg::Marker clearMarker;
-  clearMarker.action = visualization_msgs::msg::Marker::DELETEALL;
-  clearMarkerArray.markers.emplace_back(clearMarker);
-
-  planarRegionsPublisher_->publish(clearMarkerArray);
-  localRegionIDPublisher_->publish(clearMarkerArray);
-
-  // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region markers");
-
-  planarRegionsPublisher_->publish(planarRegionMarkerArray);
-
-  // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region ID markers");
-  localRegionIDPublisher_->publish(planarRegionIDMarkerArray);
 
   {  // Move to storage under the lock
     std::lock_guard<std::mutex> lock(updateMutex_);
@@ -195,6 +202,7 @@ void SegmentedPlanesTerrainModelRos::callback(
 
   callbackTimer_.endTimer();
 }
+
 std::pair<Eigen::Vector3d, Eigen::Vector3d>
 SegmentedPlanesTerrainModelRos::getSignedDistanceRange(
     const grid_map::GridMap& gridMap, const std::string& elevationLayer) {

@@ -57,6 +57,27 @@ def generate_launch_description():
             }.items()
         ),        
         launch_ros.actions.Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="world_to_odom_tf2",
+            output="screen",
+            arguments=[
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "world",
+                "odom"
+            ],
+            parameters=[
+                {
+                    "use_sim_time": True,
+                }
+            ]
+        ),   
+        launch_ros.actions.Node(
             package="robot_state_publisher",
             executable="robot_state_publisher",
             name='robot_state_publisher',

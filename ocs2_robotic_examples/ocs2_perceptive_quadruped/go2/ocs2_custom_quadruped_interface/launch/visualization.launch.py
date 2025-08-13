@@ -10,10 +10,10 @@ from ament_index_python.packages import get_package_share_directory
 def generate_launch_description():
     rviz_config_file = get_package_share_directory('ocs2_custom_quadruped_interface') + "/config/config.rviz"
     ld = launch.LaunchDescription([
-        launch.actions.DeclareLaunchArgument(
-            name='description_name',
-            default_value=''
-        ),
+        # launch.actions.DeclareLaunchArgument(
+        #     name='description_name',
+        #     default_value=''
+        # ),
         launch_ros.actions.Node(
             package='rviz2',
             executable='rviz2',

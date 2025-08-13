@@ -14,15 +14,15 @@
 
 namespace switched_model {
 
-visualization_msgs::msg::MarkerArray getConvexTerrainMarkers(const ConvexTerrain& convexTerrain, 
-                                                                const std_msgs::msg::ColorRGBA & color, 
-                                                                const rclcpp::Time & timeStamp,                                        
-                                                                double linewidth,
-                                                                double normalLength);
+// visualization_msgs::msg::MarkerArray getConvexTerrainMarkers(const ConvexTerrain& convexTerrain, 
+//                                                                 const std_msgs::msg::ColorRGBA & color, 
+//                                                                 const rclcpp::Time & timeStamp,                                        
+//                                                                 double linewidth,
+//                                                                 double normalLength);
 
 void addConvexTerrainMarkerToMarkerArray(visualization_msgs::msg::MarkerArray & markerArray, 
                                           const ConvexTerrain& convexTerrain, 
-                                          const std_msgs::msg::ColorRGBA & color, 
+                                        //   const std_msgs::msg::ColorRGBA & color, 
                                           const rclcpp::Time & timeStamp,
                                           double linewidth,
                                           double normalLength);
