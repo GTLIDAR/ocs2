@@ -18,7 +18,8 @@ namespace switched_model {
 
 class SegmentedPlanesTerrainModelRos {
  public:
-  SegmentedPlanesTerrainModelRos(const rclcpp::Node::SharedPtr& node);
+  SegmentedPlanesTerrainModelRos(const rclcpp::Node::SharedPtr& node,
+                                 const bool & vis);
 
   ~SegmentedPlanesTerrainModelRos();
 
@@ -62,6 +63,8 @@ class SegmentedPlanesTerrainModelRos {
     Eigen::Vector3d minCoordinates_;
     Eigen::Vector3d maxCoordinates_;
     bool externalCoordinatesGiven_;
+
+    bool vis_ = true;  // Flag to control visualization, can be set externally
 
     std::mutex pointCloudMutex_;
     std::unique_ptr<sensor_msgs::msg::PointCloud2> pointCloud2MsgPtr_;

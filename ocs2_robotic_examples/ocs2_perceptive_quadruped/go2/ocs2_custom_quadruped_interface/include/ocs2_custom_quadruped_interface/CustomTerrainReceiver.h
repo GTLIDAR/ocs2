@@ -18,7 +18,9 @@ namespace switched_model {
 
 class CustomTerrainReceiverSynchronizedModule : public ocs2::SolverSynchronizedModule {
  public:
-  CustomTerrainReceiverSynchronizedModule(ocs2::Synchronized<TerrainModel>& terrainModel, const rclcpp::Node::SharedPtr &node);
+  CustomTerrainReceiverSynchronizedModule(ocs2::Synchronized<TerrainModel>& terrainModel, 
+                                          const rclcpp::Node::SharedPtr &node,
+                                          const bool & vis = true);
   ~CustomTerrainReceiverSynchronizedModule() override = default;
 
   void preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t& currentState,

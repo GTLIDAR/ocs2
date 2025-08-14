@@ -10,27 +10,27 @@
 
 namespace switched_model {
 
-visualization_msgs::msg::MarkerArray getConvexTerrainMarkers(const ConvexTerrain& convexTerrain, 
-                                                              const std_msgs::msg::ColorRGBA & color, 
-                                                              const rclcpp::Time & timeStamp,                                                              
-                                                              double linewidth,
-                                                              double normalLength) {
-  visualization_msgs::msg::MarkerArray markerArray;
-  markerArray.markers.reserve(2);
+// visualization_msgs::msg::MarkerArray getConvexTerrainMarkers(const ConvexTerrain& convexTerrain, 
+//                                                               const std_msgs::msg::ColorRGBA & color, 
+//                                                               const rclcpp::Time & timeStamp,                                                              
+//                                                               double linewidth,
+//                                                               double normalLength) {
+//   visualization_msgs::msg::MarkerArray markerArray;
+//   markerArray.markers.reserve(2);
 
-  addConvexTerrainMarkerToMarkerArray(markerArray, convexTerrain, color, timeStamp, linewidth, normalLength);
+//   addConvexTerrainMarkerToMarkerArray(markerArray, convexTerrain, color, timeStamp, linewidth, normalLength);
 
-  return markerArray;
-}
+//   return markerArray;
+// }
 
 void addConvexTerrainMarkerToMarkerArray(visualization_msgs::msg::MarkerArray & markerArray, 
                                           const ConvexTerrain& convexTerrain, 
-                                          const std_msgs::msg::ColorRGBA & color, 
+                                          // const std_msgs::msg::ColorRGBA & color, 
                                           const rclcpp::Time & timeStamp,
                                           double linewidth,
                                           double normalLength)
 {
-  ocs2::Color colorBlack = ocs2::Color::black;
+  ocs2::Color ocs2Color = ocs2::Color::blue;
 
   std::string frameId = "odom";
 
@@ -44,20 +44,20 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::msg::MarkerArray & 
   // std::uniform_real_distribution<double> distribution(0.0,1.0);
 
   // Define new color for region to keep constant color for each region
-  std_msgs::msg::ColorRGBA regionColor;
-  regionColor.r = color.r;
-  regionColor.g = color.g; // distribution(generator);
-  regionColor.b = color.b; // distribution(generator);
-  regionColor.a = 1.0;
+  // std_msgs::msg::ColorRGBA regionColor;
+  // regionColor.r = color.r;
+  // regionColor.g = color.g; // distribution(generator);
+  // regionColor.b = color.b; // distribution(generator);
+  // regionColor.a = 1.0;
 
   // Mark the surface normal
   const vector3_t surfaceNormal = normalLength * surfaceNormalInWorld(convexTerrain.plane);
 
   // std::cout << "    surfaceNormal = " << surfaceNormal.transpose() << std::endl;
 
-  auto normalMsg = ocs2::getArrowAtPointMsg(surfaceNormal, convexTerrain.plane.positionInWorld, colorBlack);
+  auto normalMsg = ocs2::getArrowAtPointMsg(surfaceNormal, convexTerrain.plane.positionInWorld, ocs2Color);
   // normalMsg.lifetime = rclcpp::Duration::from_seconds(0.0);
-  normalMsg.color = regionColor;
+  normalMsg.color = getColor(ocs2Color);  // regionColor;
   normalMsg.header = ocs2::getHeaderMsg(frameId, timeStamp);
   normalMsg.id = markerArray.markers.size();
 
@@ -84,10 +84,10 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::msg::MarkerArray & 
 
     // Headers
 
-    auto lineMsg = ocs2::getLineMsg(std::move(boundary), colorBlack, linewidth);
+    auto lineMsg = ocs2::getLineMsg(std::move(boundary), ocs2Color, linewidth);
     lineMsg.header = ocs2::getHeaderMsg(frameId, timeStamp);
     lineMsg.id = markerArray.markers.size();
-    lineMsg.color = regionColor;
+    // lineMsg.color = regionColor;
     // lineMsg.lifetime = rclcpp::Duration::from_seconds(0.0);
 
     markerArray.markers.emplace_back(lineMsg);

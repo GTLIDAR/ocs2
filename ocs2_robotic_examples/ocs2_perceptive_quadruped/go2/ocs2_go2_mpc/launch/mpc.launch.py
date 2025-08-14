@@ -85,6 +85,27 @@ def generate_launch_description():
             arguments=[LaunchConfiguration("description_name")],
         ),
         launch_ros.actions.Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="world_to_odom_tf2",
+            output="screen",
+            arguments=[
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "world",
+                "odom"
+            ],
+            parameters=[
+                {
+                    "use_sim_time": True,
+                }
+            ]
+        ),      
+        launch_ros.actions.Node(
             package='ocs2_go2_mpc',
             executable='ocs2_go2_mpc_mpc_node',
             name='ocs2_go2_mpc_mpc_node',
