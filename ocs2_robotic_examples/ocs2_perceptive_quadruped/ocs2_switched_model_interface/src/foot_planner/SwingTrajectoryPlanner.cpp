@@ -168,8 +168,8 @@ const FootPhase& SwingTrajectoryPlanner::getFootPhase(size_t leg, scalar_t time)
 auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vector<ContactTiming>& contactTimings, scalar_t finalTime) const
     -> std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> 
 {
-  // std::cout << "      [SwingTrajectoryPlanner::generateSwingTrajectories]" << std::endl;
-  // std::cout << "          leg: " << leg << std::endl;
+  std::cout << "      [SwingTrajectoryPlanner::generateSwingTrajectories]" << std::endl;
+  std::cout << "          leg: " << leg << std::endl;
 
   std::vector<scalar_t> eventTimes;
   std::vector<std::unique_ptr<FootPhase>> footPhases;
@@ -193,19 +193,19 @@ auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vecto
     applySwingMotionScaling(liftOff, touchDown, swingProfile);
 
     SwingPhase * swingPhase = new SwingPhase(liftOff, touchDown, swingProfile, terrainModel_.get());
-    // std::cout << "          adding swing phase (1):" << std::endl;
-    // std::cout << "              liftOff time:   " << liftOff.time << std::endl;
-    // std::cout << "              liftOff pos:    " << swingPhase->getPositionInWorld(liftOff.time).transpose() << std::endl;
-    // std::cout << "              liftOff vel:    " << swingPhase->getVelocityInWorld(liftOff.time).transpose() << std::endl;
-    // std::cout << "              liftOff norm:   " << swingPhase->normalDirectionInWorldFrame(liftOff.time).transpose() << std::endl;
-    // std::cout << "              apex time:      " << (liftOff.time + touchDown.time) / 2.0 << std::endl;
-    // std::cout << "              apex pos:       " << swingPhase->getPositionInWorld((liftOff.time + touchDown.time) / 2.0).transpose() << std::endl;
-    // std::cout << "              apex vel:       " << swingPhase->getVelocityInWorld((liftOff.time + touchDown.time) / 2.0).transpose() << std::endl;
-    // std::cout << "              apex norm:      " << swingPhase->normalDirectionInWorldFrame((liftOff.time + touchDown.time) / 2.0).transpose() << std::endl;
-    // std::cout << "              touchDown time: " << touchDown.time << std::endl;
-    // std::cout << "              touchDown pos:  " << swingPhase->getPositionInWorld(touchDown.time).transpose() << std::endl;
-    // std::cout << "              touchDown vel:  " << swingPhase->getVelocityInWorld(touchDown.time).transpose() << std::endl;
-    // std::cout << "              touchDown norm: " << swingPhase->normalDirectionInWorldFrame(touchDown.time).transpose() << std::endl;
+    std::cout << "          adding swing phase (1):" << std::endl;
+    std::cout << "              liftOff time:   " << liftOff.time << std::endl;
+    std::cout << "              liftOff pos:    " << swingPhase->getPositionInWorld(liftOff.time).transpose() << std::endl;
+    std::cout << "              liftOff vel:    " << swingPhase->getVelocityInWorld(liftOff.time).transpose() << std::endl;
+    std::cout << "              liftOff norm:   " << swingPhase->normalDirectionInWorldFrame(liftOff.time).transpose() << std::endl;
+    std::cout << "              apex time:      " << (liftOff.time + touchDown.time) / 2.0 << std::endl;
+    std::cout << "              apex pos:       " << swingPhase->getPositionInWorld((liftOff.time + touchDown.time) / 2.0).transpose() << std::endl;
+    std::cout << "              apex vel:       " << swingPhase->getVelocityInWorld((liftOff.time + touchDown.time) / 2.0).transpose() << std::endl;
+    std::cout << "              apex norm:      " << swingPhase->normalDirectionInWorldFrame((liftOff.time + touchDown.time) / 2.0).transpose() << std::endl;
+    std::cout << "              touchDown time: " << touchDown.time << std::endl;
+    std::cout << "              touchDown pos:  " << swingPhase->getPositionInWorld(touchDown.time).transpose() << std::endl;
+    std::cout << "              touchDown vel:  " << swingPhase->getVelocityInWorld(touchDown.time).transpose() << std::endl;
+    std::cout << "              touchDown norm: " << swingPhase->normalDirectionInWorldFrame(touchDown.time).transpose() << std::endl;
     footPhases.emplace_back(swingPhase);
   }
 
@@ -258,19 +258,19 @@ auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vecto
     eventTimes.push_back(currentContactTiming.end);
 
     SwingPhase * swingPhase = new SwingPhase(liftOff, touchDown, swingProfile, terrainModel_.get());
-    // std::cout << "          adding swing phase (2):" << std::endl;
-    // std::cout << "              liftOff time:   " << liftOff.time << std::endl;
-    // std::cout << "              liftOff pos:    " << swingPhase->getPositionInWorld(liftOff.time).transpose() << std::endl;
-    // std::cout << "              liftOff vel:    " << swingPhase->getVelocityInWorld(liftOff.time).transpose() << std::endl;
-    // std::cout << "              liftOff norm:   " << swingPhase->normalDirectionInWorldFrame(liftOff.time).transpose() << std::endl;
-    // std::cout << "              apex time:      " << (liftOff.time + touchDown.time) / 2.0 << std::endl;
-    // std::cout << "              apex pos:       " << swingPhase->getPositionInWorld((liftOff.time + touchDown.time) / 2.0).transpose() << std::endl;
-    // std::cout << "              apex vel:       " << swingPhase->getVelocityInWorld((liftOff.time + touchDown.time) / 2.0).transpose() << std::endl;
-    // std::cout << "              apex norm:      " << swingPhase->normalDirectionInWorldFrame((liftOff.time + touchDown.time) / 2.0).transpose() << std::endl;
-    // std::cout << "              touchDown time: " << touchDown.time << std::endl;
-    // std::cout << "              touchDown pos:  " << swingPhase->getPositionInWorld(touchDown.time).transpose() << std::endl;
-    // std::cout << "              touchDown vel:  " << swingPhase->getVelocityInWorld(touchDown.time).transpose() << std::endl;
-    // std::cout << "              touchDown norm: " << swingPhase->normalDirectionInWorldFrame(touchDown.time).transpose() << std::endl;
+    std::cout << "          adding swing phase (2):" << std::endl;
+    std::cout << "              liftOff time:   " << liftOff.time << std::endl;
+    std::cout << "              liftOff pos:    " << swingPhase->getPositionInWorld(liftOff.time).transpose() << std::endl;
+    std::cout << "              liftOff vel:    " << swingPhase->getVelocityInWorld(liftOff.time).transpose() << std::endl;
+    std::cout << "              liftOff norm:   " << swingPhase->normalDirectionInWorldFrame(liftOff.time).transpose() << std::endl;
+    std::cout << "              apex time:      " << (liftOff.time + touchDown.time) / 2.0 << std::endl;
+    std::cout << "              apex pos:       " << swingPhase->getPositionInWorld((liftOff.time + touchDown.time) / 2.0).transpose() << std::endl;
+    std::cout << "              apex vel:       " << swingPhase->getVelocityInWorld((liftOff.time + touchDown.time) / 2.0).transpose() << std::endl;
+    std::cout << "              apex norm:      " << swingPhase->normalDirectionInWorldFrame((liftOff.time + touchDown.time) / 2.0).transpose() << std::endl;
+    std::cout << "              touchDown time: " << touchDown.time << std::endl;
+    std::cout << "              touchDown pos:  " << swingPhase->getPositionInWorld(touchDown.time).transpose() << std::endl;
+    std::cout << "              touchDown vel:  " << swingPhase->getVelocityInWorld(touchDown.time).transpose() << std::endl;
+    std::cout << "              touchDown norm: " << swingPhase->normalDirectionInWorldFrame(touchDown.time).transpose() << std::endl;
     footPhases.emplace_back(swingPhase);
   }
 
@@ -444,15 +444,20 @@ std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> SwingT
 void SwingTrajectoryPlanner::applySwingMotionScaling(SwingPhase::SwingEvent& liftOff, SwingPhase::SwingEvent& touchDown,
                                                      SwingPhase::SwingProfile& swingProfile) const 
 {
-  const scalar_t scaling = [&]() {
-    if (std::isnan(liftOff.time) || std::isnan(touchDown.time)) {
+  std::cout << "[SwingTrajectoryPlanner::applySwingMotionScaling]" << std::endl;
+
+  const scalar_t scaling = [&]() 
+  {
+    if (std::isnan(liftOff.time) || std::isnan(touchDown.time)) 
+    {
       return 1.0;
-    } else {
+    } else 
+    {
       return std::min(1.0, (touchDown.time - liftOff.time) / settings_.swingTimeScale);
     }
   }();
 
-  // std::cout << "scaling: " << scaling << std::endl;
+  std::cout << "scaling: " << scaling << std::endl;
 
   if (scaling < 1.0) 
   {
@@ -464,6 +469,11 @@ void SwingTrajectoryPlanner::applySwingMotionScaling(SwingPhase::SwingEvent& lif
       node.swingHeight *= scaling;
       node.normalVelocity *= scaling;
     }
+  }
+
+  for (auto& node : swingProfile.nodes) 
+  {
+    std::cout << "swing height: " << node.swingHeight << std::endl;
   }
 }
 
@@ -798,6 +808,8 @@ void SwingTrajectoryPlanner::updateLastContact(int leg, scalar_t expectedLiftOff
 
 SwingPhase::SwingProfile SwingTrajectoryPlanner::getDefaultSwingProfile() const 
 {
+  std::cout << "[SwingTrajectoryPlanner::getDefaultSwingProfile]" << std::endl;
+
   SwingPhase::SwingProfile defaultSwingProfile;
   defaultSwingProfile.sdfMidswingMargin = settings_.sdfMidswingMargin;
   defaultSwingProfile.maxSwingHeightAdaptation = 2.0 * settings_.swingHeight;
@@ -809,7 +821,7 @@ SwingPhase::SwingProfile SwingTrajectoryPlanner::getDefaultSwingProfile() const
   midPoint.tangentialProgress = 0.6;
   midPoint.tangentialVelocityFactor = 2.0;
   
-  // std::cout << "midPoint.swingHeight: " << midPoint.swingHeight << std::endl;  
+  std::cout << "midPoint.swingHeight: " << midPoint.swingHeight << std::endl;  
   
   defaultSwingProfile.nodes.push_back(midPoint);
   return defaultSwingProfile;
