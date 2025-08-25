@@ -181,8 +181,12 @@ void SegmentedPlanesTerrainModelRos::callback(
     // publish clear markers
     visualization_msgs::msg::MarkerArray clearMarkerArray;
     visualization_msgs::msg::Marker clearMarker;
+    clearMarker.header.frame_id = "odom";
+    clearMarker.header.stamp = node_->get_clock()->now();
+    clearMarker.ns = "clear_markers";
+    clearMarker.id = 0;
     clearMarker.action = visualization_msgs::msg::Marker::DELETEALL;
-    clearMarkerArray.markers.emplace_back(clearMarker);
+    clearMarkerArray.markers.push_back(clearMarker);
 
     planarRegionsPublisher_->publish(clearMarkerArray);
     localRegionIDPublisher_->publish(clearMarkerArray);
