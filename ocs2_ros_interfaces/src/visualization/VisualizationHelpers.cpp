@@ -31,7 +31,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 namespace ocs2 {
 
-std_msgs::msg::ColorRGBA getColor(Color color, double alpha) {
+std_msgs::msg::ColorRGBA getColor(const Color & color, const double & alpha) {
   const auto rgb = getRGB(color);
   std_msgs::msg::ColorRGBA colorMsg;
   colorMsg.r = rgb[0];
@@ -56,7 +56,7 @@ std_msgs::msg::Header getHeaderMsg(const std::string& frame_id,  const rclcpp::T
   return header;
 }
 
-visualization_msgs::msg::Marker getLineMsg(std::vector<geometry_msgs::msg::Point>&& points, Color color, double lineWidth) {
+visualization_msgs::msg::Marker getLineMsg(const std::vector<geometry_msgs::msg::Point>&& points, const Color & color, const double & lineWidth) {
   visualization_msgs::msg::Marker line;
   line.type = visualization_msgs::msg::Marker::LINE_STRIP;
   line.scale.x = lineWidth;
@@ -116,11 +116,11 @@ visualization_msgs::msg::Marker getPlaneMsg(const Eigen::Vector3d& point, const 
   return plane;
 }
 
-visualization_msgs::msg::Marker getArrowToPointMsg(const Eigen::Vector3d& vec, const Eigen::Vector3d& point, Color color) {
+visualization_msgs::msg::Marker getArrowToPointMsg(const Eigen::Vector3d& vec, const Eigen::Vector3d& point, const Color & color) {
   return getArrowBetweenPointsMsg(point - vec, point, color);
 }
 
-visualization_msgs::msg::Marker getArrowAtPointMsg(const Eigen::Vector3d& vec, const Eigen::Vector3d& point, Color color) {
+visualization_msgs::msg::Marker getArrowAtPointMsg(const Eigen::Vector3d& vec, const Eigen::Vector3d& point, const Color & color) {
   return getArrowBetweenPointsMsg(point, point + vec, color);
 }
 

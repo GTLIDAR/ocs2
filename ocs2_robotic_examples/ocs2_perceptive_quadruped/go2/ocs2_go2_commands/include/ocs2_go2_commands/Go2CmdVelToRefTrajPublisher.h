@@ -207,7 +207,7 @@ class ReferenceTrajectoryGenerator {
         size_t trajKnots_ = 10;
 
         ocs2::vector_t defaultJointState_ = ocs2::vector_t::Zero(12); // Default joint angles, can be loaded from file
-        scalar_t comHeight_ = 0.3; // Default COM height, can be loaded from file
+        scalar_t comHeight_ = 0.325; // Default COM height, can be loaded from file
 
         std::mutex latest_observation_mutex_;
         std::mutex latest_cmd_vel_mutex_;

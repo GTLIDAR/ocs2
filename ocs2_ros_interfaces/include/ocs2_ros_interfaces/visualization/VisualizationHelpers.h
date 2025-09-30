@@ -45,7 +45,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 namespace ocs2 {
 
-std_msgs::msg::ColorRGBA getColor(Color color, double alpha = 1.0);
+std_msgs::msg::ColorRGBA getColor(const Color & color, const double & alpha = 1.0);
 
 void setVisible(visualization_msgs::msg::Marker& marker);
 
@@ -69,8 +69,8 @@ void assignIncreasingId(It firstIt, It lastIt, int startId = 0) {
 }
 
 visualization_msgs::msg::Marker getLineMsg(
-    std::vector<geometry_msgs::msg::Point>&& points, Color color,
-    double lineWidth);
+    const std::vector<geometry_msgs::msg::Point>&& points, const Color & color,
+    const double & lineWidth);
 
 geometry_msgs::msg::Point getPointMsg(const Eigen::Vector3d& point);
 
@@ -88,11 +88,11 @@ visualization_msgs::msg::Marker getPlaneMsg(
 
 visualization_msgs::msg::Marker getArrowToPointMsg(const Eigen::Vector3d& vec,
                                                    const Eigen::Vector3d& point,
-                                                   Color color);
+                                                   const Color & color);
 
 visualization_msgs::msg::Marker getArrowAtPointMsg(const Eigen::Vector3d& vec,
                                                    const Eigen::Vector3d& point,
-                                                   Color color);
+                                                   const Color & color);
 
 visualization_msgs::msg::Marker getArrowBetweenPointsMsg(
     const Eigen::Vector3d& start, const Eigen::Vector3d& end, Color color);

@@ -93,37 +93,40 @@ void SegmentedPlanesTerrainModelRos::callback(
   callbackTimer_.startTimer();
 
   // std::cout << "[SegmentedPlanesTerrainModelRos::callback]" << std::endl;
-  // RCLCPP_INFO_STREAM(node_->get_logger(), "Received terrain with " << msg->planar_regions.size() << " planar regions");
+  RCLCPP_INFO_STREAM(node_->get_logger(), "Received terrain with " << msg->planar_regions.size() << " planar regions");
   
   // Read terrain
-  auto terrainPtr = std::make_unique<SegmentedPlanesTerrainModel>(convex_plane_decomposition::fromMessage(*msg));
+  std::unique_ptr<SegmentedPlanesTerrainModel> terrainPtr = std::make_unique<SegmentedPlanesTerrainModel>(convex_plane_decomposition::fromMessage(*msg));
 
-  // Create SDF
-  const std::string elevationLayer = "elevation";
-  if (terrainPtr->planarTerrain().gridMap.exists(elevationLayer)) {
-    const auto sdfRange = getSignedDistanceRange(
-        terrainPtr->planarTerrain().gridMap, elevationLayer);
-    terrainPtr->createSignedDistanceBetween(sdfRange.first, sdfRange.second);
-  }
+  // // Create SDF
+  // const std::string elevationLayer = "elevation";
+  // if (terrainPtr->planarTerrain().gridMap.exists(elevationLayer)) 
+  // {
+  //   const auto sdfRange = getSignedDistanceRange(
+  //       terrainPtr->planarTerrain().gridMap, elevationLayer);
+  //   terrainPtr->createSignedDistanceBetween(sdfRange.first, sdfRange.second);
+  // }
 
-  // Create pointcloud for visualization
-  const auto* sdfPtr = terrainPtr->getSignedDistanceField();
-  if (sdfPtr != nullptr) {
-    std::unique_ptr<sensor_msgs::msg::PointCloud2> pointCloud2MsgPtr(
-        new sensor_msgs::msg::PointCloud2());
-    toPointCloud(*sdfPtr, *pointCloud2MsgPtr, 1,
-                 [](float val) { return -0.05F <= val && val <= 0.0F; });
-    std::lock_guard<std::mutex> lock(pointCloudMutex_);
-    pointCloud2MsgPtr_.swap(pointCloud2MsgPtr);
-  }
+  // // Create pointcloud for visualization
+  // const auto* sdfPtr = terrainPtr->getSignedDistanceField();
+  // if (sdfPtr != nullptr) 
+  // {
+  //   std::unique_ptr<sensor_msgs::msg::PointCloud2> pointCloud2MsgPtr(
+  //       new sensor_msgs::msg::PointCloud2());
+  //   toPointCloud(*sdfPtr, *pointCloud2MsgPtr, 1,
+  //                [](float val) { return -0.05F <= val && val <= 0.0F; });
+  //   std::lock_guard<std::mutex> lock(pointCloudMutex_);
+  //   pointCloud2MsgPtr_.swap(pointCloud2MsgPtr);
+  // }
 
   // std::cout << "        terrainPtr_->planarTerrain().planarRegions.size(): " << terrainPtr_->planarTerrain().planarRegions.size() << std::endl;
 
+  // std::chrono::steady_clock::time_point visBegin = std::chrono::steady_clock::now();
+
   if (vis_)
   {
-
     // Visualize regions
-    const auto& planarRegions = terrainPtr->planarTerrain().planarRegions;
+    const std::vector<convex_plane_decomposition::PlanarRegion> & planarRegions = terrainPtr->planarTerrain().planarRegions;
     visualization_msgs::msg::MarkerArray planarRegionMarkerArray;
 
     visualization_msgs::msg::MarkerArray planarRegionIDMarkerArray;
@@ -133,7 +136,10 @@ void SegmentedPlanesTerrainModelRos::callback(
     const double linewidth = 0.02;
     // std_msgs::msg::ColorRGBA color;
     ConvexTerrain convexTerrain;
-    for (const auto & region : planarRegions)
+    rclcpp::Time timeStamp;
+    visualization_msgs::msg::Marker regionIDMarker;
+
+    for (const convex_plane_decomposition::PlanarRegion & region : planarRegions)
     {
       // color = msg->planar_regions[counter].color;
       // const auto& color = ocs2::Color::black;
@@ -147,7 +153,7 @@ void SegmentedPlanesTerrainModelRos::callback(
 
       // std::cout << "    convexTerrain.plane.positionInWorld = " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
 
-      rclcpp::Time timeStamp = node_->get_clock()->now();
+      timeStamp = node_->get_clock()->now();
 
       addConvexTerrainMarkerToMarkerArray(planarRegionMarkerArray, 
                                             convexTerrain, 
@@ -157,7 +163,6 @@ void SegmentedPlanesTerrainModelRos::callback(
                                             normalLength);
 
       // Add region ID marker
-      visualization_msgs::msg::Marker regionIDMarker;
       regionIDMarker.header.frame_id = "odom";
       regionIDMarker.header.stamp = timeStamp;
       regionIDMarker.ns = "local_region_ids";
@@ -180,15 +185,37 @@ void SegmentedPlanesTerrainModelRos::callback(
 
       counter++;
     }
+    // std::chrono::steady_clock::time_point visEnd = std::chrono::steady_clock::now();
 
     // publish clear markers
-    visualization_msgs::msg::MarkerArray clearMarkerArray;
-    visualization_msgs::msg::Marker clearMarker;
-    clearMarker.action = visualization_msgs::msg::Marker::DELETEALL;
-    clearMarkerArray.markers.emplace_back(clearMarker);
+    // visualization_msgs::msg::MarkerArray clearMarkerArray;
+    // visualization_msgs::msg::Marker clearMarker;
+    // clearMarker.action = visualization_msgs::msg::Marker::DELETEALL;
+    // clearMarkerArray.markers.emplace_back(clearMarker);
 
-    planarRegionsPublisher_->publish(clearMarkerArray);
-    localRegionIDPublisher_->publish(clearMarkerArray);
+    // std::chrono::steady_clock::time_point clearEnd = std::chrono::steady_clock::now();
+
+    // planarRegionsPublisher_->publish(clearMarkerArray);
+    // localRegionIDPublisher_->publish(clearMarkerArray);
+
+    if (planarRegionMarkerArray.markers.size() < priorPlanarRegionsSize)
+    {
+      visualization_msgs::msg::MarkerArray clearMarkerArray;
+      visualization_msgs::msg::Marker clearMarker;
+      clearMarker.action = visualization_msgs::msg::Marker::DELETE;
+
+
+      // delete regions with IDs >= priorPlanarRegionsSize
+      for (int markerID = priorPlanarRegionsSize; markerID < planarRegionMarkerArray.markers.size(); markerID++)
+      {
+        clearMarker.id = markerID;
+        clearMarkerArray.markers.push_back(clearMarker);
+      }
+
+      planarRegionsPublisher_->publish(clearMarkerArray);
+      localRegionIDPublisher_->publish(clearMarkerArray);
+    }
+    priorPlanarRegionsSize = planarRegionMarkerArray.markers.size();
 
     // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region markers");
 
@@ -196,12 +223,21 @@ void SegmentedPlanesTerrainModelRos::callback(
 
     // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region ID markers");
     localRegionIDPublisher_->publish(planarRegionIDMarkerArray);
+
+    // int64_t vis_total_time = std::chrono::duration_cast<std::chrono::microseconds>(visEnd - visBegin).count();
+    // double vis_total_time_sec = vis_total_time / 1.0e6;   
+
+    // int64_t clear_total_time = std::chrono::duration_cast<std::chrono::microseconds>(clearEnd - visEnd).count();
+    // double clear_total_time_sec = clear_total_time / 1.0e6;    
+
+    // RCLCPP_INFO_STREAM(node_->get_logger(), "Planar regions vis total time (sec): " << vis_total_time_sec);
+    // RCLCPP_INFO_STREAM(node_->get_logger(), "Planar regions clear total time (sec): " << clear_total_time_sec);
   }
 
-  {  // Move to storage under the lock
-    std::lock_guard<std::mutex> lock(updateMutex_);
-    terrainPtr_.swap(terrainPtr);
-  }
+  // {  // Move to storage under the lock
+  //   std::lock_guard<std::mutex> lock(updateMutex_);
+  //   terrainPtr_.swap(terrainPtr);
+  // }
 
   callbackTimer_.endTimer();
 }

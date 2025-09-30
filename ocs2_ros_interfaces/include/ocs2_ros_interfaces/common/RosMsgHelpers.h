@@ -53,11 +53,12 @@ std_msgs::msg::Header getHeaderMsg(const std::string& frame_id,
                                    const rclcpp::Time& timeStamp);
 
 visualization_msgs::msg::Marker getLineMsg(
-    std::vector<geometry_msgs::msg::Point>&& points,
-    std::array<double, 3> color, double lineWidth);
+    const std::vector<geometry_msgs::msg::Point>&& points,
+    const std::array<double, 3> & color, 
+    const double & lineWidth);
 
-std_msgs::msg::ColorRGBA getColor(std::array<double, 3> rgb,
-                                  double alpha = 1.0);
+std_msgs::msg::ColorRGBA getColor(const std::array<double, 3> & rgb,
+                                  const double & alpha = 1.0);
 
 }  // namespace ros_msg_helpers
 }  // namespace ocs2

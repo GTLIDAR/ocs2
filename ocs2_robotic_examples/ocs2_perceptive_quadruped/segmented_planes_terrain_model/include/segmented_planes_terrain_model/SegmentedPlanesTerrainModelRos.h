@@ -64,6 +64,8 @@ class SegmentedPlanesTerrainModelRos {
     Eigen::Vector3d maxCoordinates_;
     bool externalCoordinatesGiven_;
 
+    int priorPlanarRegionsSize = 0;
+
     bool vis_ = true;  // Flag to control visualization, can be set externally
 
     std::mutex pointCloudMutex_;

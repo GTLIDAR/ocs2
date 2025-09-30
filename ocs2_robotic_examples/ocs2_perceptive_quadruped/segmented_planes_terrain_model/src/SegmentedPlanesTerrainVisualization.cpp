@@ -55,7 +55,7 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::msg::MarkerArray & 
 
   // std::cout << "    surfaceNormal = " << surfaceNormal.transpose() << std::endl;
 
-  auto normalMsg = ocs2::getArrowAtPointMsg(surfaceNormal, convexTerrain.plane.positionInWorld, ocs2Color);
+  visualization_msgs::msg::Marker normalMsg = ocs2::getArrowAtPointMsg(surfaceNormal, convexTerrain.plane.positionInWorld, ocs2Color);
   // normalMsg.lifetime = rclcpp::Duration::from_seconds(0.0);
   normalMsg.color = getColor(ocs2Color);  // regionColor;
   normalMsg.header = ocs2::getHeaderMsg(frameId, timeStamp);
@@ -66,25 +66,28 @@ void addConvexTerrainMarkerToMarkerArray(visualization_msgs::msg::MarkerArray & 
   // Polygon message
   if (!convexTerrain.boundary.empty()) 
   {
+    vector3_t pointInWorldFrame;
+    geometry_msgs::msg::Point pointMsg;
+
     std::vector<geometry_msgs::msg::Point> boundary;
     boundary.reserve(convexTerrain.boundary.size() + 1);
   
-    for (const auto& point : convexTerrain.boundary) 
+    for (const vector2_t & point : convexTerrain.boundary) 
     {
-      const auto& pointInWorldFrame = positionInWorldFrameFromPositionInTerrain({point.x(), point.y(), 0.0}, convexTerrain.plane);
-      auto pointMsg = ocs2::getPointMsg(pointInWorldFrame);
+      pointInWorldFrame = positionInWorldFrameFromPositionInTerrain({point.x(), point.y(), 0.0}, convexTerrain.plane);
+      pointMsg = ocs2::getPointMsg(pointInWorldFrame);
       boundary.emplace_back(pointMsg);
     }
   
     // Close the polygon
-    const auto& pointInWorldFrame = positionInWorldFrameFromPositionInTerrain(
+    pointInWorldFrame = positionInWorldFrameFromPositionInTerrain(
         {convexTerrain.boundary.front().x(), convexTerrain.boundary.front().y(), 0.0}, convexTerrain.plane);
-    auto pointMsg = ocs2::getPointMsg(pointInWorldFrame);
+    pointMsg = ocs2::getPointMsg(pointInWorldFrame);
     boundary.emplace_back(pointMsg);
 
     // Headers
 
-    auto lineMsg = ocs2::getLineMsg(std::move(boundary), ocs2Color, linewidth);
+    visualization_msgs::msg::Marker lineMsg = ocs2::getLineMsg(std::move(boundary), ocs2Color, linewidth);
     lineMsg.header = ocs2::getHeaderMsg(frameId, timeStamp);
     lineMsg.id = markerArray.markers.size();
     // lineMsg.color = regionColor;

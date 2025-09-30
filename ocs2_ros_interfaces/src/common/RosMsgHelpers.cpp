@@ -64,7 +64,7 @@ std_msgs::msg::Header getHeaderMsg(const std::string& frame_id, const rclcpp::Ti
   return header;
 }
 
-visualization_msgs::msg::Marker getLineMsg(std::vector<geometry_msgs::msg::Point>&& points, std::array<double, 3> color, double lineWidth) {
+visualization_msgs::msg::Marker getLineMsg(const std::vector<geometry_msgs::msg::Point>&& points, const std::array<double, 3> & color, const double & lineWidth) {
   visualization_msgs::msg::Marker line;
   line.type = visualization_msgs::msg::Marker::LINE_STRIP;
   line.scale.x = lineWidth;
