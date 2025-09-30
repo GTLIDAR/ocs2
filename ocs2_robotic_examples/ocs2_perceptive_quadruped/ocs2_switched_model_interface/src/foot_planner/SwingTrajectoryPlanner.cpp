@@ -339,8 +339,8 @@ auto SwingTrajectoryPlanner::generateSwingTrajectories(int leg, const std::vecto
 std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> SwingTrajectoryPlanner::extractSwingTrajectoriesFromReference(
     int leg, const std::vector<ContactTiming>& contactTimings, scalar_t finalTime) const 
 {
-  std::cout << "[extractSwingTrajectoriesFromReference]" << std::endl;
-  std::cout << "    leg: " << leg << std::endl;
+  // std::cout << "[extractSwingTrajectoriesFromReference]" << std::endl;
+  // std::cout << "    leg: " << leg << std::endl;
 
   std::vector<scalar_t> eventTimes;
   std::vector<std::unique_ptr<FootPhase>> footPhases;
@@ -348,7 +348,7 @@ std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> SwingT
   // First swing phase
   if (startsWithSwingPhase(contactTimings)) 
   {
-    std::cout << "      starting with swing phase" << std::endl;
+    // std::cout << "      starting with swing phase" << std::endl;
     scalar_t liftOffTime{lastContacts_[leg].first};
     scalar_t touchDownTime = [&] {
       if (touchesDownAtLeastOnce(contactTimings)) {
@@ -361,14 +361,14 @@ std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> SwingT
     footPhases.push_back(extractExternalSwingPhase(leg, liftOffTime, touchDownTime));
   } else
   {
-    std::cout << "      starting with stance phase" << std::endl;
+    // std::cout << "      starting with stance phase" << std::endl;
   }
 
   // Loop through contact phases
   for (int i = 0; i < contactTimings.size(); ++i) 
   {
-    std::cout << "        contact phase " << i << ": " << std::endl;
-    std::cout << "          start: " << contactTimings[i].start << ", end: " << contactTimings[i].end << std::endl;
+    // std::cout << "        contact phase " << i << ": " << std::endl;
+    // std::cout << "          start: " << contactTimings[i].start << ", end: " << contactTimings[i].end << std::endl;
 
     const auto& currentContactTiming = contactTimings[i];
     const ConvexTerrain& nominalFoothold = nominalFootholdsPerLeg_[leg][i];
@@ -376,21 +376,21 @@ std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> SwingT
     // If phase starts after the horizon, we don't need to plan for it
     if (currentContactTiming.start > finalTime) 
     {
-      std::cout << "          phase starts after the horizon, breaking" << std::endl;
+      // std::cout << "          phase starts after the horizon, breaking" << std::endl;
       break;
     } else
     {
-      std::cout << "          phase starts before the horizon, continuing" << std::endl;
+      // std::cout << "          phase starts before the horizon, continuing" << std::endl;
     }
 
     // generate contact phase
     if (hasStartTime(currentContactTiming)) 
     {
-      std::cout << "          hasStartTime(currentContactTiming)" << std::endl;
+      // std::cout << "          hasStartTime(currentContactTiming)" << std::endl;
       eventTimes.push_back(currentContactTiming.start);
     } else
     {
-      std::cout << "          !hasStartTime(currentContactTiming)" << std::endl;
+      // std::cout << "          !hasStartTime(currentContactTiming)" << std::endl;
     }
 
     footPhases.emplace_back(new StancePhase(nominalFoothold, settings_.terrainMargin));
@@ -398,14 +398,14 @@ std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> SwingT
     // If contact phase extends beyond the horizon, we can stop planning.
     if (!hasEndTime(currentContactTiming) || currentContactTiming.end > finalTime) 
     {
-      std::cout << "          contact phase extends beyond the horizon" << std::endl;
+      // std::cout << "          contact phase extends beyond the horizon" << std::endl;
       break;
     } else
     {
-      std::cout << "          contact phase ends before the horizon" << std::endl;
+      // std::cout << "          contact phase ends before the horizon" << std::endl;
     }
 
-    std::cout << "          generating swing phase afterwards" << std::endl;
+    // std::cout << "          generating swing phase afterwards" << std::endl;
     // generate swing phase afterwards
     scalar_t liftOffTime{currentContactTiming.end};
     scalar_t touchDownTime = [&] {
@@ -417,26 +417,26 @@ std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> SwingT
       }
     }();
 
-    std::cout << "          liftOffTime: " << liftOffTime << ", touchDownTime: " << touchDownTime << std::endl;
+    // std::cout << "          liftOffTime: " << liftOffTime << ", touchDownTime: " << touchDownTime << std::endl;
     eventTimes.push_back(currentContactTiming.end);
     footPhases.push_back(extractExternalSwingPhase(leg, liftOffTime, touchDownTime));
   }
 
-  std::cout << "        eventTimes: " << std::endl;
-  for (int i = 0; i < eventTimes.size(); ++i) {
-    std::cout << "          " << i << ": " << eventTimes[i] << std::endl;
-  }
+  // std::cout << "        eventTimes: " << std::endl;
+  // for (int i = 0; i < eventTimes.size(); ++i) {
+    // std::cout << "          " << i << ": " << eventTimes[i] << std::endl;
+  // }
 
-  std::cout << "        footPhases: " << std::endl;
-  for (int i = 0; i < footPhases.size(); ++i)
-  {
-    if (footPhases[i]->contactFlag()) {  // StancePhase
-      std::cout << "          " << i << ": Stance" << std::endl;
-      std::cout << "                          nominal foothold: " << footPhases[i]->nominalFootholdLocation().transpose() << std::endl;
-    } else {  // SwingPhase
-      std::cout << "          " << i << ": Swing" << std::endl;
-    }
-  }
+  // std::cout << "        footPhases: " << std::endl;
+  // for (int i = 0; i < footPhases.size(); ++i)
+  // {
+  //   if (footPhases[i]->contactFlag()) {  // StancePhase
+  //     std::cout << "          " << i << ": Stance" << std::endl;
+  //     std::cout << "                          nominal foothold: " << footPhases[i]->nominalFootholdLocation().transpose() << std::endl;
+  //   } else {  // SwingPhase
+  //     std::cout << "          " << i << ": Swing" << std::endl;
+  //   }
+  // }
 
   return std::make_pair(eventTimes, std::move(footPhases));
 }
@@ -444,10 +444,15 @@ std::pair<std::vector<scalar_t>, std::vector<std::unique_ptr<FootPhase>>> SwingT
 void SwingTrajectoryPlanner::applySwingMotionScaling(SwingPhase::SwingEvent& liftOff, SwingPhase::SwingEvent& touchDown,
                                                      SwingPhase::SwingProfile& swingProfile) const 
 {
-  const scalar_t scaling = [&]() {
-    if (std::isnan(liftOff.time) || std::isnan(touchDown.time)) {
+  // std::cout << "[SwingTrajectoryPlanner::applySwingMotionScaling]" << std::endl;
+
+  const scalar_t scaling = [&]() 
+  {
+    if (std::isnan(liftOff.time) || std::isnan(touchDown.time)) 
+    {
       return 1.0;
-    } else {
+    } else 
+    {
       return std::min(1.0, (touchDown.time - liftOff.time) / settings_.swingTimeScale);
     }
   }();
@@ -465,6 +470,11 @@ void SwingTrajectoryPlanner::applySwingMotionScaling(SwingPhase::SwingEvent& lif
       node.normalVelocity *= scaling;
     }
   }
+
+  // for (auto& node : swingProfile.nodes) 
+  // {
+  //   std::cout << "swing height: " << node.swingHeight << std::endl;
+  // }
 }
 
 std::unique_ptr<ExternalSwingPhase> SwingTrajectoryPlanner::extractExternalSwingPhase(int leg, scalar_t liftOffTime,
@@ -798,6 +808,8 @@ void SwingTrajectoryPlanner::updateLastContact(int leg, scalar_t expectedLiftOff
 
 SwingPhase::SwingProfile SwingTrajectoryPlanner::getDefaultSwingProfile() const 
 {
+  // std::cout << "[SwingTrajectoryPlanner::getDefaultSwingProfile]" << std::endl;
+
   SwingPhase::SwingProfile defaultSwingProfile;
   defaultSwingProfile.sdfMidswingMargin = settings_.sdfMidswingMargin;
   defaultSwingProfile.maxSwingHeightAdaptation = 2.0 * settings_.swingHeight;
