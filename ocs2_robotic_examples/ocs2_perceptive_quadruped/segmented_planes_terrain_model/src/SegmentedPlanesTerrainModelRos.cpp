@@ -93,7 +93,7 @@ void SegmentedPlanesTerrainModelRos::callback(
   callbackTimer_.startTimer();
 
   // std::cout << "[SegmentedPlanesTerrainModelRos::callback]" << std::endl;
-  RCLCPP_INFO_STREAM(node_->get_logger(), "Received terrain with " << msg->planar_regions.size() << " planar regions");
+  // RCLCPP_INFO_STREAM(node_->get_logger(), "Received terrain with " << msg->planar_regions.size() << " planar regions");
   
   // Read terrain
   std::unique_ptr<SegmentedPlanesTerrainModel> terrainPtr = std::make_unique<SegmentedPlanesTerrainModel>(convex_plane_decomposition::fromMessage(*msg));

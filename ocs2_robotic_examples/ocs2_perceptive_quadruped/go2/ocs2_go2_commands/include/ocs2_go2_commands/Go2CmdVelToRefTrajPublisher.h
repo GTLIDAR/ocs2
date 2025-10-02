@@ -163,6 +163,11 @@ class ReferenceTrajectoryGenerator {
                 state.segment<12>(12) = defaultJointState_;
 
                 desiredStateTrajectory[i] = std::move(state);
+
+                desiredInputTrajectory[i][2] = 50.0; // z component of contact force
+                desiredInputTrajectory[i][5] = 50.0; // z component of contact force
+                desiredInputTrajectory[i][8] = 50.0; // z component of contact force
+                desiredInputTrajectory[i][11] = 50.0; // z component of contact force
             }
 
             ocs2::TargetTrajectories targetTrajectories = {std::move(desiredTimeTrajectory), 
@@ -170,30 +175,30 @@ class ReferenceTrajectoryGenerator {
                                                             std::move(desiredInputTrajectory)};
 
             // RCLCPP_INFO_STREAM(node_->get_logger(), "Generating reference trajectory with " << N << " knots.");
-            for (size_t i = 0; i < N; ++i) 
-            {
-                const auto& time = targetTrajectories.timeTrajectory[i];
-                const auto& state = targetTrajectories.stateTrajectory[i];
-                const auto& input = targetTrajectories.inputTrajectory[i];
+            // for (size_t i = 0; i < N; ++i) 
+            // {
+            //     const auto& time = targetTrajectories.timeTrajectory[i];
+            //     const auto& state = targetTrajectories.stateTrajectory[i];
+            //     const auto& input = targetTrajectories.inputTrajectory[i];
 
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "   time[" << i << "]: " << time);
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "   state[" << i << "]");
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "         torso pose: " << state.head(6).transpose());
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "         torso momentum: " << state.segment(6, 6).transpose());
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "         leg 0: " << state.segment(12, 3).transpose());
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "         leg 1: " << state.segment(15, 3).transpose());
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "         leg 2: " << state.segment(18, 3).transpose());
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "         leg 3: " << state.segment(21, 3).transpose());
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "   input[" << i << "]: ");
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 0 contact force: " << input.segment(0, 3).transpose());
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 1 contact force: " << input.segment(3, 3).transpose());
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 2 contact force: " << input.segment(6, 3).transpose());
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 3 contact force: " << input.segment(9, 3).transpose());
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 0 joint velocity: " << input.segment(12, 3).transpose());
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 1 joint velocity: " << input.segment(15, 3).transpose());
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 2 joint velocity: " << input.segment(18, 3).transpose());
-                // RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 3 joint velocity: " << input.segment(21, 3).transpose());
-            }
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "   time[" << i << "]: " << time);
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "   state[" << i << "]");
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "         torso pose: " << state.head(6).transpose());
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "         torso momentum: " << state.segment(6, 6).transpose());
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "         leg 0: " << state.segment(12, 3).transpose());
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "         leg 1: " << state.segment(15, 3).transpose());
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "         leg 2: " << state.segment(18, 3).transpose());
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "         leg 3: " << state.segment(21, 3).transpose());
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "   input[" << i << "]: ");
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 0 contact force: " << input.segment(0, 3).transpose());
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 1 contact force: " << input.segment(3, 3).transpose());
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 2 contact force: " << input.segment(6, 3).transpose());
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 3 contact force: " << input.segment(9, 3).transpose());
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 0 joint velocity: " << input.segment(12, 3).transpose());
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 1 joint velocity: " << input.segment(15, 3).transpose());
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 2 joint velocity: " << input.segment(18, 3).transpose());
+            //     RCLCPP_INFO_STREAM(node_->get_logger(), "       leg 3 joint velocity: " << input.segment(21, 3).transpose());
+            // }
 
             return targetTrajectories;
         }        
