@@ -56,13 +56,6 @@ Lastly, if you haven't already, clone OCS2 (Branch: ros2_humble, [link](https://
 git clone --branch ros2_humble https://github.gatech.edu/GeorgiaTechLIDARGroup/ocs2.git
 ```
 
-### Build
-I would recommend you build with something like this
-```
-MAKEFLAGS="-j 4" colcon build --symlink-install --executor sequential --mixin rel-with-deb-info --packages-up-to ocs2
-```
-Building ocs2 can be quite computationally expensive, so `MAKEFLAGS="-j 4"` limits the number (4) of cores used during build, and `--executor sequential` makes sure packages are build sequentially, not in parallel. `--mixin rel-with-deb-info` builds the release version of the code, not the debugging version in order to get better performance, though this needs colcon mixin to be set up. Feel free to adjust these to your liking.
-
 ### Etc.
 sudo apt install libglpk-dev
 
