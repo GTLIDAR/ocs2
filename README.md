@@ -14,7 +14,7 @@ The OCS2 library is written in C++17. It is tested under Ubuntu 22.04 with libra
 ### Dependencies
 * C++ compiler with C++17 support
 * Ubuntu 22.04
-* ROS2 Humble Hawksbill
+* ROS2 Foxy Fitzroy
 * Eigen (v3.4)
 * Boost C++ (v1.74)
 
@@ -37,14 +37,14 @@ Clone OCS2 robotic assets (Branch: ros2, [link](https://github.gatech.edu/Georgi
 git clone --branch ros2 https://github.gatech.edu/GeorgiaTechLIDARGroup/ocs2_robotic_assets.git
 ```
 
-Clone plane segmentation (Branch: main, [link](https://github.gatech.edu/GeorgiaTechLIDARGroup/plane_segmentation/tree/main))
+Clone plane segmentation (Branch: ros2_foxy, [link](https://github.gatech.edu/GeorgiaTechLIDARGroup/plane_segmentation/tree/main))
 ```
-git clone --branch main https://github.gatech.edu/GeorgiaTechLIDARGroup/plane_segmentation.git
+git clone --branch ros2_foxy https://github.gatech.edu/GeorgiaTechLIDARGroup/plane_segmentation.git
 ```
 
 Clone grid_map:
 ```
-git clone --branch humble https://github.com/ANYbotics/grid_map.git
+git clone --branch foxy-devel https://github.gatech.edu/GeorgiaTechLIDARGroup/grid_map.git
 ```
 
 Install rest of dependencies from apt
