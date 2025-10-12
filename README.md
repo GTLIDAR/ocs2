@@ -51,7 +51,7 @@ Install rest of dependencies from apt
 ```
 sudo apt-get install libmpfr-dev libpcap-dev libglpk-dev
 ```
-Lastly, if you haven't already, clone OCS2 (Branch: ros2_humble, [link](https://github.gatech.edu/GeorgiaTechLIDARGroup/ocs2/tree/ros2_humble))
+Lastly, if you haven't already, clone OCS2 (Branch: ros2_foxy, [link](https://github.gatech.edu/GeorgiaTechLIDARGroup/ocs2/tree/ros2_foxy))
 ```
 git clone --branch ros2_foxy https://github.gatech.edu/GeorgiaTechLIDARGroup/ocs2.git
 ```
