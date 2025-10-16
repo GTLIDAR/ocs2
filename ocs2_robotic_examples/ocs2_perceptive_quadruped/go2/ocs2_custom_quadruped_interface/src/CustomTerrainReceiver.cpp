@@ -9,7 +9,10 @@ namespace switched_model {
 CustomTerrainReceiverSynchronizedModule::CustomTerrainReceiverSynchronizedModule(ocs2::Synchronized<TerrainModel>& terrainModel,
                                                                                   const rclcpp::Node::SharedPtr &node,
                                                                                   const bool & vis)
-    : terrainModelPtr_(&terrainModel), segmentedPlanesRos_(new switched_model::SegmentedPlanesTerrainModelRos(node, vis)) {}
+    : terrainModelPtr_(&terrainModel), segmentedPlanesRos_(new switched_model::SegmentedPlanesTerrainModelRos(node, vis)) 
+{
+  // RCLCPP_INFO_STREAM(node->get_logger(), "[CustomTerrainReceiverSynchronizedModule] Constructor called.");
+}
 
 void CustomTerrainReceiverSynchronizedModule::preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
                                                      const ocs2::ReferenceManagerInterface& referenceManager)
