@@ -6,6 +6,7 @@ Panels:
       Expanded:
         - /Grid1/Offset1
         - /Go2 1
+        - /Go2 1/Mass Properties1
         - /Desired Trajectory1
         - /Desired Trajectory1/Feet Position Trajectories1
         - /Desired Trajectory1/Feet Pose Trajectories1/LF1
@@ -61,7 +62,7 @@ Visualization Manager:
       Plane Cell Count: 100
       Reference Frame: world
       Value: true
-    - Alpha: 1
+    - Alpha: 0.5
       Class: rviz_default_plugins/RobotModel
       Collision Enabled: false
       Description File: ""
@@ -83,6 +84,10 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        FL_calf_rotor:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         FL_calflower:
           Alpha: 1
           Show Axes: false
@@ -103,16 +108,28 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        FL_hip_rotor:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         FL_thigh:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
+        FL_thigh_rotor:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         FR_calf:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
+        FR_calf_rotor:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         FR_calflower:
           Alpha: 1
           Show Axes: false
@@ -133,11 +150,19 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        FR_hip_rotor:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         FR_thigh:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
+        FR_thigh_rotor:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         Head_lower:
           Alpha: 1
           Show Axes: false
@@ -154,6 +179,10 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        RL_calf_rotor:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         RL_calflower:
           Alpha: 1
           Show Axes: false
@@ -174,16 +203,28 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        RL_hip_rotor:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         RL_thigh:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
+        RL_thigh_rotor:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         RR_calf:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
+        RR_calf_rotor:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         RR_calflower:
           Alpha: 1
           Show Axes: false
@@ -204,26 +245,54 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        RR_hip_rotor:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         RR_thigh:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
+        RR_thigh_rotor:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         base:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
+        battery:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        battery_plate:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        front_camera:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         imu:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        radar:
+        minipc:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+          Value: true
+        rail_plate:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
       Mass Properties:
-        Inertia: false
+        Inertia: true
         Mass: false
       Name: "Go2 "
       TF Prefix: ""
@@ -901,6 +970,8 @@ Visualization Manager:
         All Enabled: false
         FL_calf:
           Value: false
+        FL_calf_rotor:
+          Value: false
         FL_calflower:
           Value: false
         FL_calflower1:
@@ -909,9 +980,15 @@ Visualization Manager:
           Value: false
         FL_hip:
           Value: false
+        FL_hip_rotor:
+          Value: false
         FL_thigh:
           Value: false
+        FL_thigh_rotor:
+          Value: false
         FR_calf:
+          Value: false
+        FR_calf_rotor:
           Value: false
         FR_calflower:
           Value: false
@@ -921,13 +998,19 @@ Visualization Manager:
           Value: false
         FR_hip:
           Value: false
+        FR_hip_rotor:
+          Value: false
         FR_thigh:
+          Value: false
+        FR_thigh_rotor:
           Value: false
         Head_lower:
           Value: false
         Head_upper:
           Value: false
         RL_calf:
+          Value: false
+        RL_calf_rotor:
           Value: false
         RL_calflower:
           Value: false
@@ -937,9 +1020,15 @@ Visualization Manager:
           Value: false
         RL_hip:
           Value: false
+        RL_hip_rotor:
+          Value: false
         RL_thigh:
           Value: false
+        RL_thigh_rotor:
+          Value: false
         RR_calf:
+          Value: false
+        RR_calf_rotor:
           Value: false
         RR_calflower:
           Value: false
@@ -949,16 +1038,30 @@ Visualization Manager:
           Value: false
         RR_hip:
           Value: false
+        RR_hip_rotor:
+          Value: false
         RR_thigh:
+          Value: false
+        RR_thigh_rotor:
           Value: false
         base:
           Value: false
+        battery:
+          Value: false
+        battery_plate:
+          Value: false
+        front_camera:
+          Value: false
         imu:
           Value: false
-        radar:
+        minipc:
+          Value: false
+        odom:
+          Value: false
+        rail_plate:
           Value: false
         world:
-          Value: true
+          Value: false
       Marker Scale: 1
       Name: TF
       Show Arrows: true
@@ -966,46 +1069,79 @@ Visualization Manager:
       Show Names: false
       Tree:
         world:
-          base:
-            FL_hip:
-              FL_thigh:
-                FL_calf:
-                  FL_calflower:
-                    FL_calflower1:
+          odom:
+            base:
+              FL_hip:
+                FL_thigh:
+                  FL_calf:
+                    FL_calflower:
+                      FL_calflower1:
+                        {}
+                    FL_foot:
                       {}
-                  FL_foot:
+                  FL_calf_rotor:
                     {}
-            FR_hip:
-              FR_thigh:
-                FR_calf:
-                  FR_calflower:
-                    FR_calflower1:
-                      {}
-                  FR_foot:
-                    {}
-            Head_upper:
-              Head_lower:
+                FL_thigh_rotor:
+                  {}
+              FL_hip_rotor:
                 {}
-            RL_hip:
-              RL_thigh:
-                RL_calf:
-                  RL_calflower:
-                    RL_calflower1:
+              FR_hip:
+                FR_thigh:
+                  FR_calf:
+                    FR_calflower:
+                      FR_calflower1:
+                        {}
+                    FR_foot:
                       {}
-                  RL_foot:
+                  FR_calf_rotor:
                     {}
-            RR_hip:
-              RR_thigh:
-                RR_calf:
-                  RR_calflower:
-                    RR_calflower1:
+                FR_thigh_rotor:
+                  {}
+              FR_hip_rotor:
+                {}
+              Head_upper:
+                Head_lower:
+                  {}
+              RL_hip:
+                RL_thigh:
+                  RL_calf:
+                    RL_calflower:
+                      RL_calflower1:
+                        {}
+                    RL_foot:
                       {}
-                  RR_foot:
+                  RL_calf_rotor:
                     {}
-            imu:
-              {}
-            radar:
-              {}
+                RL_thigh_rotor:
+                  {}
+              RL_hip_rotor:
+                {}
+              RR_hip:
+                RR_thigh:
+                  RR_calf:
+                    RR_calflower:
+                      RR_calflower1:
+                        {}
+                    RR_foot:
+                      {}
+                  RR_calf_rotor:
+                    {}
+                RR_thigh_rotor:
+                  {}
+              RR_hip_rotor:
+                {}
+              battery:
+                {}
+              battery_plate:
+                {}
+              front_camera:
+                {}
+              imu:
+                {}
+              minipc:
+                {}
+              rail_plate:
+                {}
       Update Interval: 0
       Value: true
   Enabled: true
@@ -1054,25 +1190,25 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 9.271171569824219
+      Distance: 8.876398086547852
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: -6.41400146484375
-        Y: -2.7559497356414795
-        Z: -3.881629705429077
+        X: -2.8498995304107666
+        Y: -5.84412956237793
+        Z: -3.7787179946899414
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.4502035975456238
+      Pitch: 0.5152035355567932
       Target Frame: base
       Value: Orbit (rviz_default_plugins)
-      Yaw: 0.41790908575057983
+      Yaw: 1.1179084777832031
     Saved:
       - Angle: 3.140000104904175
         Class: rviz_default_plugins/TopDownOrtho
