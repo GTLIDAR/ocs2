@@ -17,10 +17,7 @@ CustomQuadrupedLogger::CustomQuadrupedLogger(std::string logFileName, const kine
     : logFileName_(std::move(logFileName)),
       kinematicModel_(kinematicModel.clone()),
       comModel_(comModel.clone()),
-      additionalColumns_(std::move(additionalColumns)) 
-{
-  std::cerr << "[CustomQuadrupedLogger] Logging to '" << logFileName_ << "'\n";
-}
+      additionalColumns_(std::move(additionalColumns)) {}
 
 CustomQuadrupedLogger::~CustomQuadrupedLogger() {
   Eigen::IOFormat CommaFmt(Eigen::StreamPrecision, Eigen::DontAlignCols, ", ", ", ", "", "", "", "");

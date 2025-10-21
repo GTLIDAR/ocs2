@@ -22,9 +22,18 @@
 #include <ocs2_switched_model_interface/logic/DynamicsParametersSynchronizedModule.h>
 #include <ocs2_switched_model_interface/logic/SwitchedModelModeScheduleManager.h>
 
+// #include "segmented_planes_terrain_model/SegmentedPlanesTerrainModel.h"
+// #include <convex_plane_decomposition/PlanarRegion.h>
+// #include <grid_map_ros/GridMapRosConverter.hpp>
+// #include <jsoncpp/json/json.h>
+// #include <fstream>
+
 namespace switched_model {
 
-class QuadrupedInterface : public ocs2::RobotInterface {
+// using namespace switched_model;
+
+class QuadrupedInterface : public ocs2::RobotInterface 
+{
  public:
   EIGEN_MAKE_ALIGNED_OPERATOR_NEW
 
@@ -45,6 +54,7 @@ class QuadrupedInterface : public ocs2::RobotInterface {
     TerrainPlane terrainPlane_;
     state_vector_t initialState_;
     Gait defaultGait_;
+    state_matrix_t Qf_;
   };
 
   /**
@@ -59,7 +69,7 @@ class QuadrupedInterface : public ocs2::RobotInterface {
    */
   QuadrupedInterface(const kinematic_model_t& kinematicModel, const ad_kinematic_model_t& adKinematicModel, const com_model_t& comModel,
                      const ad_com_model_t& adComModel, const InverseKinematicsModelBase* inverseKinematics, Settings settings,
-                     std::vector<std::string> jointNames, std::string baseName);
+                     std::vector<std::string> jointNames, std::string baseName); // , const std::string& envFile 
 
   /** Destructor */
   ~QuadrupedInterface() override = default;
@@ -105,6 +115,9 @@ class QuadrupedInterface : public ocs2::RobotInterface {
   /** Access to cost settings */
   const MotionTrackingCost::Weights& costSettings() const { return settings_.trackingWeights_; };
 
+  /** Access to final cost settings */
+  const state_matrix_t& terminalCostSettings() const { return settings_.Qf_; };
+
   /** Gets the rollout class */
   virtual const ocs2::RolloutBase& getRollout() const = 0;
 
@@ -124,7 +137,8 @@ class QuadrupedInterface : public ocs2::RobotInterface {
 
   std::unique_ptr<ocs2::PreComputation> createPrecomputation() const;
   std::unique_ptr<ocs2::StateInputCost> createMotionTrackingCost() const;
-  std::unique_ptr<ocs2::StateCost> createMotionTrackingTerminalCost(matrix_t Q) const;
+  std::unique_ptr<ocs2::StateCost> createMotionTrackingTerminalCost() const;
+  // std::unique_ptr<ocs2::StateCost> createMotionTrackingTerminalCost(matrix_t Q) const;
   std::unique_ptr<ocs2::StateCost> createFootPlacementCost() const;
   std::unique_ptr<ocs2::StateCost> createCollisionAvoidanceCost() const;
   std::unique_ptr<ocs2::StateInputCost> createJointLimitsSoftConstraint() const;
@@ -136,6 +150,10 @@ class QuadrupedInterface : public ocs2::RobotInterface {
   std::unique_ptr<ocs2::StateInputCost> createFrictionConeCost() const;
 
  private:
+
+  // void populateTerrain(const std::string & envFile);
+  // convex_plane_decomposition::PlanarTerrain planarTerrain_;
+
   Settings settings_;
   std::vector<std::string> jointNames_;
   std::string baseName_;

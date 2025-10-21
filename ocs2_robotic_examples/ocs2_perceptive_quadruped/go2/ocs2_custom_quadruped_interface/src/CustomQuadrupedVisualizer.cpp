@@ -30,8 +30,6 @@ CustomQuadrupedVisualizer::CustomQuadrupedVisualizer(const kinematic_model_t& ki
       minPublishTimeDifference_(1.0 / maxUpdateFrequency),
       includeTFs_(includeTFs)  
 {
-  // std::cout << "Launching CustomQuadrupedVisualizer" << std::endl;
-
   costDesiredBasePositionPublisher_ =
       node->create_publisher<visualization_msgs::msg::Marker>(
           "/ocs2_go2/desiredBaseTrajectory", 1);
@@ -89,7 +87,7 @@ CustomQuadrupedVisualizer::CustomQuadrupedVisualizer(const kinematic_model_t& ki
     quadrupedTfPublisher_.launchNode(node, std::move(jointNames), std::move(baseName));
   } else
   {
-    RCLCPP_DEBUG_STREAM(node_->get_logger(), "CustomQuadrupedVisualizer: TFs are not published.");
+    RCLCPP_DEBUG_STREAM(node_->get_logger(), "QuadrupedVisualizer: TFs are not published.");
   }
 }
 

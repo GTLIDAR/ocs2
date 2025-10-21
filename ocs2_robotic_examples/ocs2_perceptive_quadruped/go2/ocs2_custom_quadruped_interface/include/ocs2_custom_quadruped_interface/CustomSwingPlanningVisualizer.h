@@ -1,7 +1,3 @@
-//
-// Created by rgrandia on 30.04.20.
-//
-
 #pragma once
 
 #include <ocs2_oc/synchronized_module/SolverSynchronizedModule.h>

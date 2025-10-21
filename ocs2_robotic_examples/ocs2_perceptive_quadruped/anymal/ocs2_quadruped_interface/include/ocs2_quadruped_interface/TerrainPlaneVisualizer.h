@@ -37,8 +37,7 @@ class TerrainPlaneVisualizer {
       terrainPublisher_;
 };
 
-class TerrainPlaneVisualizerSynchronizedModule
-    : public ocs2::SolverSynchronizedModule {
+class TerrainPlaneVisualizerSynchronizedModule : public ocs2::SolverSynchronizedModule {
  public:
   TerrainPlaneVisualizerSynchronizedModule(
       const SwingTrajectoryPlanner& swingTrajectoryPlanner,

@@ -38,8 +38,10 @@ QuadrupedInterface::QuadrupedInterface(const kinematic_model_t& kinematicModel, 
       adKinematicModelPtr_(adKinematicModel.clone()),
       comModelPtr_(comModel.clone()),
       adComModelPtr_(adComModel.clone()),
-      problemPtr_(new ocs2::OptimalControlProblem) {
-  if (inverseKinematics != nullptr) {
+      problemPtr_(new ocs2::OptimalControlProblem) 
+  {
+  if (inverseKinematics != nullptr) 
+  {
     inverseKinematicModelPtr_.reset(inverseKinematics->clone());
   }
 
@@ -51,8 +53,10 @@ QuadrupedInterface::QuadrupedInterface(const kinematic_model_t& kinematicModel, 
   std::unique_ptr<TerrainModel> terrainModel(new PlanarTerrainModel(std::move(settings_.terrainPlane_)));
 
   // Mode schedule manager
-  modeScheduleManagerPtr_ = std::make_shared<SwitchedModelModeScheduleManager>(std::move(gaitSchedule), std::move(swingTrajectoryPlanner),
-                                                                               std::move(terrainModel));
+  modeScheduleManagerPtr_ = std::make_shared<SwitchedModelModeScheduleManager>(std::move(gaitSchedule), 
+                                                                                std::move(swingTrajectoryPlanner),
+                                                                                std::move(terrainModel));
+
   // Dynamics parameter module
   dynamicsParametersSynchronizedModulePtr_ = std::make_shared<DynamicsParametersSynchronizedModule>();
   appendToSynchronizedModules(dynamicsParametersSynchronizedModulePtr_);
@@ -68,9 +72,13 @@ std::unique_ptr<ocs2::StateInputCost> QuadrupedInterface::createMotionTrackingCo
   return std::unique_ptr<ocs2::StateInputCost>(new MotionTrackingCost(costSettings(), getKinematicModelAd(), modelSettings()));
 }
 
-std::unique_ptr<ocs2::StateCost> QuadrupedInterface::createMotionTrackingTerminalCost(matrix_t Q) const {
-  return std::unique_ptr<ocs2::StateCost>(new MotionTrackingTerminalCost(std::move(Q)));
+std::unique_ptr<ocs2::StateCost> QuadrupedInterface::createMotionTrackingTerminalCost() const {
+  return std::unique_ptr<ocs2::StateCost>(new MotionTrackingTerminalCost(std::move(terminalCostSettings())));
 }
+
+// std::unique_ptr<ocs2::StateCost> QuadrupedInterface::createMotionTrackingTerminalCost(matrix_t Q) const {
+//   return std::unique_ptr<ocs2::StateCost>(new MotionTrackingTerminalCost(std::move(Q)));
+// }
 
 std::unique_ptr<ocs2::StateCost> QuadrupedInterface::createFootPlacementCost() const {
   return std::unique_ptr<ocs2::StateCost>(
@@ -82,7 +90,8 @@ std::unique_ptr<ocs2::StateCost> QuadrupedInterface::createCollisionAvoidanceCos
       new CollisionAvoidanceCost(ocs2::RelaxedBarrierPenalty::Config(modelSettings().muSdf_, modelSettings().deltaSdf_)));
 }
 
-std::unique_ptr<ocs2::StateInputCost> QuadrupedInterface::createJointLimitsSoftConstraint() const {
+std::unique_ptr<ocs2::StateInputCost> QuadrupedInterface::createJointLimitsSoftConstraint() const 
+{
   // Joint position constraints
   std::vector<ocs2::StateInputSoftBoxConstraint::BoxConstraint> stateConstraints;
   stateConstraints.reserve(JOINT_COORDINATE_SIZE);
@@ -99,7 +108,8 @@ std::unique_ptr<ocs2::StateInputCost> QuadrupedInterface::createJointLimitsSoftC
   // Joint velocity constraints
   std::vector<ocs2::StateInputSoftBoxConstraint::BoxConstraint> inputConstraints;
   inputConstraints.reserve(JOINT_COORDINATE_SIZE);
-  for (int j = 0; j < JOINT_COORDINATE_SIZE; ++j) {
+  for (int j = 0; j < JOINT_COORDINATE_SIZE; ++j) 
+  {
     ocs2::StateInputSoftBoxConstraint::BoxConstraint jointVelocityConstraint;
     jointVelocityConstraint.index = 3 * NUM_CONTACT_POINTS + j;
     jointVelocityConstraint.penaltyPtr.reset(
@@ -146,7 +156,8 @@ std::unique_ptr<ocs2::StateInputCost> QuadrupedInterface::createFrictionConeCost
       new FrictionConeCost(std::move(frictionConfig), *getSwitchedModelModeScheduleManagerPtr(), std::move(penalty)));
 }
 
-QuadrupedInterface::Settings loadQuadrupedSettings(const std::string& pathToConfigFile) {
+QuadrupedInterface::Settings loadQuadrupedSettings(const std::string& pathToConfigFile) 
+{
   QuadrupedInterface::Settings settings;
   settings.rolloutSettings_ = ocs2::rollout::loadSettings(pathToConfigFile, "rollout");
   settings.modelSettings_ = loadModelSettings(pathToConfigFile);

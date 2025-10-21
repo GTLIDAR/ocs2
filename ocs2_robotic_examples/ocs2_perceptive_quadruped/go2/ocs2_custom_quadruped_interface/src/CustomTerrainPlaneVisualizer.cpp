@@ -8,13 +8,15 @@
 
 #include "ocs2_switched_model_interface/terrain/PlaneFitting.h"
 
-namespace switched_model {
+namespace switched_model 
+{
 
-CustomTerrainPlaneVisualizer::CustomTerrainPlaneVisualizer(const rclcpp::Node::SharedPtr &node) : node_(node) {
-  terrainPublisher_ = node_->create_publisher<visualization_msgs::msg::Marker>("/ocs2_go2/localTerrain", 1);
-}
+  CustomTerrainPlaneVisualizer::CustomTerrainPlaneVisualizer(const rclcpp::Node::SharedPtr &node) : node_(node) 
+  {
+    terrainPublisher_ = node_->create_publisher<visualization_msgs::msg::Marker>("/ocs2_go2/localTerrain", 1);
+  }
 
-void CustomTerrainPlaneVisualizer::update(scalar_t time, const TerrainPlane &terrainPlane)
+  void CustomTerrainPlaneVisualizer::update(scalar_t time, const TerrainPlane &terrainPlane)
   {
     // Headers
     Eigen::Quaterniond terrainOrientation(terrainPlane.orientationWorldToTerrain.transpose());
@@ -27,11 +29,11 @@ void CustomTerrainPlaneVisualizer::update(scalar_t time, const TerrainPlane &ter
     terrainPublisher_->publish(planeMsg);
   }
 
-CustomTerrainPlaneVisualizerSynchronizedModule::CustomTerrainPlaneVisualizerSynchronizedModule(const SwingTrajectoryPlanner &swingTrajectoryPlanner,
-                                                                                     const rclcpp::Node::SharedPtr &node)
-      : swingTrajectoryPlanner_(&swingTrajectoryPlanner), planeVisualizer_(node) {}
+  CustomTerrainPlaneVisualizerSynchronizedModule::CustomTerrainPlaneVisualizerSynchronizedModule(const SwingTrajectoryPlanner &swingTrajectoryPlanner,
+                                                                                      const rclcpp::Node::SharedPtr &node)
+        : swingTrajectoryPlanner_(&swingTrajectoryPlanner), planeVisualizer_(node) {}
 
-void CustomTerrainPlaneVisualizerSynchronizedModule::postSolverRun(const ocs2::PrimalSolution &primalSolution)
+  void CustomTerrainPlaneVisualizerSynchronizedModule::postSolverRun(const ocs2::PrimalSolution &primalSolution)
   {
     std::vector<vector3_t> regressionPoints;
     for (size_t leg = 0; leg < NUM_CONTACT_POINTS; ++leg)

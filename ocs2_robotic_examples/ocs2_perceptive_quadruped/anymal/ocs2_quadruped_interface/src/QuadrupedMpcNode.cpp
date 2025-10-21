@@ -16,7 +16,8 @@
 
 namespace switched_model {
 
-void quadrupedMpcNode(const rclcpp::Node::SharedPtr &node, const QuadrupedInterface& quadrupedInterface, std::unique_ptr<ocs2::MPC_BASE> mpcPtr) {
+void quadrupedMpcNode(const rclcpp::Node::SharedPtr &node, const QuadrupedInterface& quadrupedInterface, std::unique_ptr<ocs2::MPC_BASE> mpcPtr) 
+{
   const std::string robotName = "anymal";
 
   auto solverModules = quadrupedInterface.getSynchronizedModules();

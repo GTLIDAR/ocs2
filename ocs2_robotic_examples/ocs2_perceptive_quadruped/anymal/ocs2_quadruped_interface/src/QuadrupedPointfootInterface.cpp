@@ -16,19 +16,24 @@ QuadrupedPointfootInterface::QuadrupedPointfootInterface(const kinematic_model_t
                                                          const InverseKinematicsModelBase* inverseKinematics, Settings settings,
                                                          std::vector<std::string> jointNames, std::string baseName)
     : QuadrupedInterface(kinematicModel, adKinematicModel, comModel, adComModel, inverseKinematics, std::move(settings),
-                         std::move(jointNames), std::move(baseName)) {
+                         std::move(jointNames), std::move(baseName)) 
+{
   // nominal values
   const auto stanceFlags = switched_model::constantFeetArray(true);
   const auto uSystemForWeightCompensation = weightCompensatingInputs(getComModel(), stanceFlags, switched_model::vector3_t::Zero());
   const auto jointTorquesForWeightCompensation = torqueApproximation(
       getJointPositions(getInitialState()), toArray<scalar_t>(uSystemForWeightCompensation.head<3 * NUM_CONTACT_POINTS>()), kinematicModel);
 
+  std::cout << "getComModel().totalMass(): " << getComModel().totalMass() << std::endl;
+
+  std::cout << "uSystemForWeightCompensation: " << uSystemForWeightCompensation.transpose() << std::endl;
+
   problemPtr_->preComputationPtr = createPrecomputation();
 
   // Cost terms
   problemPtr_->costPtr->add("MotionTrackingCost", createMotionTrackingCost());
   problemPtr_->stateCostPtr->add("FootPlacementCost", createFootPlacementCost());
-  problemPtr_->stateCostPtr->add("CollisionAvoidanceCost", createCollisionAvoidanceCost());
+  // problemPtr_->stateCostPtr->add("CollisionAvoidanceCost", createCollisionAvoidanceCost());
   problemPtr_->costPtr->add("JointLimitCost", createJointLimitsSoftConstraint());
   problemPtr_->costPtr->add("TorqueLimitCost", createTorqueLimitsSoftConstraint(jointTorquesForWeightCompensation));
   problemPtr_->costPtr->add("FrictionCones", createFrictionConeCost());
@@ -37,7 +42,8 @@ QuadrupedPointfootInterface::QuadrupedPointfootInterface(const kinematic_model_t
   problemPtr_->dynamicsPtr = createDynamics();
 
   // Per leg terms
-  for (int i = 0; i < NUM_CONTACT_POINTS; i++) {
+  for (int i = 0; i < NUM_CONTACT_POINTS; i++) 
+  {
     const auto& footName = feetNames[i];
     problemPtr_->equalityConstraintPtr->add(footName + "_ZeroForce", createZeroForceConstraint(i));
     problemPtr_->equalityConstraintPtr->add(footName + "_EENormal", createFootNormalConstraint(i));
@@ -49,10 +55,14 @@ QuadrupedPointfootInterface::QuadrupedPointfootInterface(const kinematic_model_t
   problemPtr_->targetTrajectoriesPtr = &targetTrajectories;
 
   getSwitchedModelModeScheduleManagerPtr()->setTargetTrajectories(targetTrajectories);
-  getSwitchedModelModeScheduleManagerPtr()->preSolverRun(0.0, 1.0, getInitialState());
+  getSwitchedModelModeScheduleManagerPtr()->preSolverRun(0.0, 0.01, getInitialState());
   auto lqrSolution = ocs2::continuous_time_lqr::solve(*problemPtr_, 0.0, getInitialState(), uSystemForWeightCompensation);
-  lqrSolution.valueFunction *= 10.0;
-  problemPtr_->finalCostPtr->add("lqr_terminal_cost", createMotionTrackingTerminalCost(lqrSolution.valueFunction));
+
+  // std::cout << "lqrSolution.valueFunction: " << lqrSolution.valueFunction << std::endl;
+
+  // lqrSolution.valueFunction *= 10.0;
+  // problemPtr_->finalCostPtr->add("lqr_terminal_cost", createMotionTrackingTerminalCost(lqrSolution.valueFunction));
+  // problemPtr_->finalCostPtr->add("terminal_cost", createMotionTrackingTerminalCost());
 
   // Store cost approximation at nominal state input
   auto& preComputation = *problemPtr_->preComputationPtr;

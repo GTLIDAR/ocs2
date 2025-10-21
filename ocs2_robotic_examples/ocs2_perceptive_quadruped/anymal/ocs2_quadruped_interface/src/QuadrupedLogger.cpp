@@ -22,7 +22,8 @@ QuadrupedLogger::QuadrupedLogger(std::string logFileName, const kinematic_model_
 QuadrupedLogger::~QuadrupedLogger() {
   Eigen::IOFormat CommaFmt(Eigen::StreamPrecision, Eigen::DontAlignCols, ", ", ", ", "", "", "", "");
 
-  if (std::ofstream logfile{logFileName_}) {
+  if (std::ofstream logfile{logFileName_}) 
+  {
     logfile << getLogHeader() << std::endl;
     for (int i = 1; i < buffer_.size(); ++i) {
       logfile << buffer_[i].transpose().format(CommaFmt) << ", \n";

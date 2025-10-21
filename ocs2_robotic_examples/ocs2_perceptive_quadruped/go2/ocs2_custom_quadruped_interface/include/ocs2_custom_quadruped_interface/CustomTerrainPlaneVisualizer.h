@@ -15,6 +15,7 @@
 
 #include "rclcpp/publisher.hpp"
 #include "rclcpp/rclcpp.hpp"
+
 namespace switched_model {
 
 class CustomTerrainPlaneVisualizer {

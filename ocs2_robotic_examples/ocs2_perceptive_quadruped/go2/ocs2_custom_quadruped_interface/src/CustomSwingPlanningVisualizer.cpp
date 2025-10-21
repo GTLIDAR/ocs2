@@ -6,9 +6,9 @@
 
 #include <ocs2_ros_interfaces/visualization/VisualizationHelpers.h>
 
-namespace switched_model {
-
-CustomSwingPlanningVisualizer::CustomSwingPlanningVisualizer(const SwingTrajectoryPlanner &swingTrajectoryPlanner, const rclcpp::Node::SharedPtr &node)
+namespace switched_model 
+{
+  CustomSwingPlanningVisualizer::CustomSwingPlanningVisualizer(const SwingTrajectoryPlanner &swingTrajectoryPlanner, const rclcpp::Node::SharedPtr &node)
       : node_(node), swingTrajectoryPlannerPtr_(&swingTrajectoryPlanner)
   {
     nominalFootholdPublishers_[0] = node->create_publisher<geometry_msgs::msg::PoseArray>("/ocs2_go2/swing_planner/nominalFootholds_LF", 1);
@@ -20,7 +20,6 @@ CustomSwingPlanningVisualizer::CustomSwingPlanningVisualizer(const SwingTrajecto
     swingTrajectoryPublishers_[2] = node->create_publisher<visualization_msgs::msg::MarkerArray>("/ocs2_go2/swing_planner/trajectory_LH", 1);
     swingTrajectoryPublishers_[3] = node->create_publisher<visualization_msgs::msg::MarkerArray>("/ocs2_go2/swing_planner/trajectory_RH", 1);
   }
-
 
   void CustomSwingPlanningVisualizer::preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t &currentState,
                                              const ocs2::ReferenceManagerInterface &referenceManager)

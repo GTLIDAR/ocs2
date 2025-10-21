@@ -8,7 +8,6 @@
 
 namespace switched_model
 {
-
   SwingPlanningVisualizer::SwingPlanningVisualizer(const SwingTrajectoryPlanner &swingTrajectoryPlanner, const rclcpp::Node::SharedPtr &node)
       : node_(node), swingTrajectoryPlannerPtr_(&swingTrajectoryPlanner)
   {

@@ -15,12 +15,14 @@
 namespace switched_model {
 
 void quadrupedDummyNode(const rclcpp::Node::SharedPtr &node, const QuadrupedInterface& quadrupedInterface, const ocs2::RolloutBase* rolloutPtr,
-                        double mrtDesiredFrequency, double mpcDesiredFrequency) {
+                        double mrtDesiredFrequency, double mpcDesiredFrequency) 
+{
   const std::string robotName = "anymal";
 
   // MRT
   ocs2::MRT_ROS_Interface mrt(robotName);
-  if (rolloutPtr != nullptr) {
+  if (rolloutPtr != nullptr) 
+  {
     mrt.initRollout(rolloutPtr);
   }
   mrt.launchNodes(node);
