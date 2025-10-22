@@ -20,7 +20,6 @@ std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const 
                             frameDeclarationFromFile(taskFolder + "/frame_declaration.info")); // const std::string& envFile
 }
 
-
 std::shared_ptr<switched_model::CustomQuadrupedInterface> getGo2Interface(const std::string& urdf, 
                                                                           const std::string& taskFilePath,
                                                                           const std::string& frameFilePath) // const std::string& envFile

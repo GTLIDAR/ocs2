@@ -17,6 +17,18 @@ std::unique_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std
                             frameDeclarationFromFile(taskFolder + "/frame_declaration.info"));
 }
 
+std::shared_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std::string& urdf, 
+                                                                          const std::string& taskFilePath,
+                                                                          const std::string& frameFilePath) // const std::string& envFile
+{
+  std::cerr << "Loading task file from: " << taskFilePath << std::endl;
+  std::cerr << "Loading frame file from: " << frameFilePath << std::endl;
+
+  return getAnymalInterface(urdf, switched_model::loadQuadrupedSettings(taskFilePath),
+                          frameDeclarationFromFile(frameFilePath)); // , envFile            
+}
+
+
 std::unique_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std::string& urdf,
                                                                        switched_model::QuadrupedInterface::Settings settings,
                                                                        const FrameDeclaration& frameDeclaration) {

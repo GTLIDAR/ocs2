@@ -13,6 +13,10 @@ namespace anymal {
 
 std::unique_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std::string& urdf, const std::string& taskFolder);
 
+std::shared_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std::string& urdf, 
+                                                                            const std::string& taskFilePath,
+                                                                            const std::string& frameFilePath); // const std::string& envFile 
+
 std::unique_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std::string& urdf,
                                                                        switched_model::QuadrupedInterface::Settings settings,
                                                                        const FrameDeclaration& frameDeclaration);
