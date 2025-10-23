@@ -24,9 +24,9 @@ QuadrupedPointfootInterface::QuadrupedPointfootInterface(const kinematic_model_t
   const auto jointTorquesForWeightCompensation = torqueApproximation(
       getJointPositions(getInitialState()), toArray<scalar_t>(uSystemForWeightCompensation.head<3 * NUM_CONTACT_POINTS>()), kinematicModel);
 
-  // std::cout << "getComModel().totalMass(): " << getComModel().totalMass() << std::endl;
+  std::cout << "getComModel().totalMass(): " << getComModel().totalMass() << std::endl;
 
-  // std::cout << "uSystemForWeightCompensation: " << uSystemForWeightCompensation.transpose() << std::endl;
+  std::cout << "uSystemForWeightCompensation: " << uSystemForWeightCompensation.transpose() << std::endl;
 
   problemPtr_->preComputationPtr = createPrecomputation();
 
