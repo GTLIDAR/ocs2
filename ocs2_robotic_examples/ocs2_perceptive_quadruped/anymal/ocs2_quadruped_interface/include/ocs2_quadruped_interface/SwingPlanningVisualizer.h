@@ -23,7 +23,7 @@ class SwingPlanningVisualizer : public ocs2::SolverSynchronizedModule {
       ocs2::Color::purple};  // Colors for markers per feet
 
   SwingPlanningVisualizer(const SwingTrajectoryPlanner& swingTrajectoryPlanner,
-                          const rclcpp::Node::SharedPtr& node);
+                                const rclcpp::Node::SharedPtr& node);
 
   void preSolverRun(
       scalar_t initTime, scalar_t finalTime, const vector_t& currentState,

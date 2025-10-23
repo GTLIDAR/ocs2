@@ -19,7 +19,7 @@
 namespace switched_model {
 
 class TerrainPlaneVisualizer {
- public:
+public:
   /** Visualization settings (publicly available) */
   std::string frameId_ = "world";  // Frame name all messages are published in
   double planeWidth_ = 1.5;

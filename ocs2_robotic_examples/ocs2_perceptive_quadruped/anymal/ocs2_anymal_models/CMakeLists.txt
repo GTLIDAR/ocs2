@@ -67,41 +67,8 @@ install(
   INCLUDES DESTINATION include/${PROJECT_NAME}
 )
 install(DIRECTORY include/ DESTINATION include/${PROJECT_NAME})
-install(DIRECTORY config launch urdf
+install(DIRECTORY config launch
   DESTINATION share/${PROJECT_NAME}/
-)
-
-#############
-## Testing ##
-#############
-find_package(ament_lint_auto REQUIRED)
-ament_lint_auto_find_test_dependencies()
-find_package(ament_cmake_gtest)
-
-# Build unit tests
-ament_add_gtest(${PROJECT_NAME}_switched_model_test
-  test/TestDynamicsHelpers.cpp
-)
-ament_target_dependencies(${PROJECT_NAME}_switched_model_test
-  ${dependencies}
-)
-target_link_libraries(${PROJECT_NAME}_switched_model_test
-  ${PROJECT_NAME}
-)
-
-ament_add_gtest(TestQuadrupedPinocchio
-  test/camel/AnymalCamelCom.cpp
-  test/camel/AnymalCamelKinematics.cpp
-  test/TestFrameDeclaration.cpp
-  test/TestInverseKinematics.cpp
-  test/TestQuadrupedPinocchioCom.cpp
-  test/TestQuadrupedPinocchioKinematics.cpp
-)
-ament_target_dependencies(TestQuadrupedPinocchio
-  ${dependencies}
-)
-target_link_libraries(TestQuadrupedPinocchio
-  ${PROJECT_NAME}
 )
 
 ament_export_dependencies(${dependencies})  

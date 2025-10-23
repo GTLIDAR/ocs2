@@ -4,17 +4,20 @@
 
 #include "ocs2_anymal_mpc/AnymalInterface.h"
 
-#include "rclcpp/rclcpp.hpp"
-#include <ament_index_cpp/get_package_share_directory.hpp>
+// #include "rclcpp/rclcpp.hpp"
+// #include <ament_index_cpp/get_package_share_directory.hpp>
+
 #include <ocs2_quadruped_interface/QuadrupedPointfootInterface.h>
 
 namespace anymal {
 
-std::unique_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std::string& urdf, const std::string& taskFolder) {
+std::shared_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std::string& urdf, 
+                                                                          const std::string& taskFolder) // const std::string& envFile  
+{
   std::cerr << "Loading task file from: " << taskFolder << std::endl;
 
   return getAnymalInterface(urdf, switched_model::loadQuadrupedSettings(taskFolder + "/task.info"),
-                            frameDeclarationFromFile(taskFolder + "/frame_declaration.info"));
+                            frameDeclarationFromFile(taskFolder + "/frame_declaration.info")); // const std::string& envFile
 }
 
 std::shared_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std::string& urdf, 
@@ -28,14 +31,17 @@ std::shared_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std
                           frameDeclarationFromFile(frameFilePath)); // , envFile            
 }
 
+std::shared_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std::string& urdf,
+                                                                          switched_model::QuadrupedInterface::Settings settings,
+                                                                          const FrameDeclaration& frameDeclaration) // , const std::string& envFile  
+{
+  std::shared_ptr<switched_model::InverseKinematicsModelBase> invKin{nullptr};
 
-std::unique_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std::string& urdf,
-                                                                       switched_model::QuadrupedInterface::Settings settings,
-                                                                       const FrameDeclaration& frameDeclaration) {
-  std::unique_ptr<switched_model::InverseKinematicsModelBase> invKin{nullptr};
-  if (settings.modelSettings_.analyticalInverseKinematics_) {
+  if (settings.modelSettings_.analyticalInverseKinematics_) 
+  {
     invKin = getAnymalInverseKinematics(frameDeclaration, urdf);
   }
+  
   auto kin = getAnymalKinematics(frameDeclaration, urdf);
   auto kinAd = getAnymalKinematicsAd(frameDeclaration, urdf);
   auto com = getAnymalComModel(frameDeclaration, urdf);
@@ -43,16 +49,8 @@ std::unique_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std
   auto jointNames = getJointNames(frameDeclaration);
   auto baseName = frameDeclaration.root;
 
-  return std::unique_ptr<switched_model::QuadrupedInterface>(new switched_model::QuadrupedPointfootInterface(
-      *kin, *kinAd, *com, *comAd, invKin.get(), std::move(settings), std::move(jointNames), std::move(baseName)));
-}
-
-std::string getConfigFolder(const std::string& configName) {
-  return ament_index_cpp::get_package_share_directory("ocs2_anymal_mpc") + "/config/" + configName;
-}
-
-std::string getTaskFilePath(const std::string& configName) {
-  return getConfigFolder(configName) + "/task.info";
+  return std::shared_ptr<switched_model::QuadrupedInterface>(new switched_model::QuadrupedPointfootInterface(
+      *kin, *kinAd, *com, *comAd, invKin.get(), std::move(settings), std::move(jointNames), std::move(baseName))); // , envFile 
 }
 
 }  // namespace anymal

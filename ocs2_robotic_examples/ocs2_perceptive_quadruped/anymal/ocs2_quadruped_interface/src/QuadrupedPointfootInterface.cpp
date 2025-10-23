@@ -16,7 +16,7 @@ QuadrupedPointfootInterface::QuadrupedPointfootInterface(const kinematic_model_t
                                                          const InverseKinematicsModelBase* inverseKinematics, Settings settings,
                                                          std::vector<std::string> jointNames, std::string baseName)
     : QuadrupedInterface(kinematicModel, adKinematicModel, comModel, adComModel, inverseKinematics, std::move(settings),
-                         std::move(jointNames), std::move(baseName)) 
+                                std::move(jointNames), std::move(baseName))
 {
   // nominal values
   const auto stanceFlags = switched_model::constantFeetArray(true);
@@ -24,9 +24,9 @@ QuadrupedPointfootInterface::QuadrupedPointfootInterface(const kinematic_model_t
   const auto jointTorquesForWeightCompensation = torqueApproximation(
       getJointPositions(getInitialState()), toArray<scalar_t>(uSystemForWeightCompensation.head<3 * NUM_CONTACT_POINTS>()), kinematicModel);
 
-  std::cout << "getComModel().totalMass(): " << getComModel().totalMass() << std::endl;
+  // std::cout << "getComModel().totalMass(): " << getComModel().totalMass() << std::endl;
 
-  std::cout << "uSystemForWeightCompensation: " << uSystemForWeightCompensation.transpose() << std::endl;
+  // std::cout << "uSystemForWeightCompensation: " << uSystemForWeightCompensation.transpose() << std::endl;
 
   problemPtr_->preComputationPtr = createPrecomputation();
 
@@ -54,15 +54,15 @@ QuadrupedPointfootInterface::QuadrupedPointfootInterface(const kinematic_model_t
   ocs2::TargetTrajectories targetTrajectories({0.0}, {getInitialState()}, {uSystemForWeightCompensation});
   problemPtr_->targetTrajectoriesPtr = &targetTrajectories;
 
+  // getSwitchedModelModeScheduleManagerPtr()->setTargetTrajectories(targetTrajectories);
+  // getSwitchedModelModeScheduleManagerPtr()->preSolverRun(0.0, 0.01, getInitialState()); // final time hard-coded here
+  // auto lqrSolution = ocs2::continuous_time_lqr::solve(*problemPtr_, 0.0, getInitialState(), uSystemForWeightCompensation);
+
   getSwitchedModelModeScheduleManagerPtr()->setTargetTrajectories(targetTrajectories);
-  getSwitchedModelModeScheduleManagerPtr()->preSolverRun(0.0, 0.01, getInitialState());
+  getSwitchedModelModeScheduleManagerPtr()->preSolverRun(0.0, 1.0, getInitialState());
   auto lqrSolution = ocs2::continuous_time_lqr::solve(*problemPtr_, 0.0, getInitialState(), uSystemForWeightCompensation);
-
-  // std::cout << "lqrSolution.valueFunction: " << lqrSolution.valueFunction << std::endl;
-
-  // lqrSolution.valueFunction *= 10.0;
-  // problemPtr_->finalCostPtr->add("lqr_terminal_cost", createMotionTrackingTerminalCost(lqrSolution.valueFunction));
-  // problemPtr_->finalCostPtr->add("terminal_cost", createMotionTrackingTerminalCost());
+  lqrSolution.valueFunction *= 10.0;
+  problemPtr_->finalCostPtr->add("lqr_terminal_cost", createMotionTrackingTerminalCost(lqrSolution.valueFunction));
 
   // Store cost approximation at nominal state input
   auto& preComputation = *problemPtr_->preComputationPtr;

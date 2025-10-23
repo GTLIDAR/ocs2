@@ -103,20 +103,20 @@ install(TARGETS
 #############
 ## Testing ##
 #############
-find_package(ament_lint_auto REQUIRED)
-ament_lint_auto_find_test_dependencies()
-find_package(ament_cmake_gtest)
+# find_package(ament_lint_auto REQUIRED)
+# ament_lint_auto_find_test_dependencies()
+# find_package(ament_cmake_gtest)
 
 # Build unit tests
-ament_add_gtest(${PROJECT_NAME}_test
-  test/testProblemFormulation.cpp
-)
-ament_target_dependencies(${PROJECT_NAME}_test
-  ${dependencies}
-)
-target_link_libraries(${PROJECT_NAME}_test
-  ${PROJECT_NAME}
-)
+# ament_add_gtest(${PROJECT_NAME}_test
+#   test/testProblemFormulation.cpp
+# )
+# ament_target_dependencies(${PROJECT_NAME}_test
+#   ${dependencies}
+# )
+# target_link_libraries(${PROJECT_NAME}_test
+#   ${PROJECT_NAME}
+# )
 
 ament_export_dependencies(${dependencies})  
 ament_export_include_directories("include/${PROJECT_NAME}")

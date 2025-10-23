@@ -48,10 +48,11 @@ class QuadrupedVisualizer : public ocs2::DummyObserver {
    * @param maxUpdateFrequency : maximum publish frequency measured in MPC time.
    */
   QuadrupedVisualizer(const kinematic_model_t& kinematicModel,
-                      std::vector<std::string> jointNames, std::string baseName,
-                      const rclcpp::Node::SharedPtr& node,
-                      scalar_t maxUpdateFrequency = 1000.0,
-                      const bool & includeTFs = true);
+                            std::vector<std::string> jointNames, 
+                            std::string baseName,
+                            const rclcpp::Node::SharedPtr& node,
+                            scalar_t maxUpdateFrequency = 1000.0,
+                            const bool & includeTFs = true);
 
   ~QuadrupedVisualizer() override = default;
 
@@ -78,7 +79,7 @@ class QuadrupedVisualizer : public ocs2::DummyObserver {
  private:
 
   void publishBaseFrame(rclcpp::Time timeStamp, 
-        const vector3_t& o_basePosition, const vector3_t& o_baseOrientation) const; 
+        const vector3_t& o_basePosition, const vector3_t& o_baseOrientation) const;
   void publishCartesianMarkers(rclcpp::Time timeStamp,
                                const contact_flag_t& contactFlags,
                                const feet_array_t<vector3_t>& feetPosition,

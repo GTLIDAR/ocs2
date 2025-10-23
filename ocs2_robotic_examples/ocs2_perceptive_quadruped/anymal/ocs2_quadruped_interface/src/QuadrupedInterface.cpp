@@ -27,9 +27,9 @@
 namespace switched_model {
 
 QuadrupedInterface::QuadrupedInterface(const kinematic_model_t& kinematicModel, const ad_kinematic_model_t& adKinematicModel,
-                                       const com_model_t& comModel, const ad_com_model_t& adComModel,
-                                       const InverseKinematicsModelBase* inverseKinematics, Settings settings,
-                                       std::vector<std::string> jointNames, std::string baseName)
+                                                    const com_model_t& comModel, const ad_com_model_t& adComModel,
+                                                    const InverseKinematicsModelBase* inverseKinematics, Settings settings,
+                                                    std::vector<std::string> jointNames, std::string baseName) // , const std::string& envFile 
     : settings_(std::move(settings)),
       jointNames_(std::move(jointNames)),
       baseName_(std::move(baseName)),
@@ -39,7 +39,7 @@ QuadrupedInterface::QuadrupedInterface(const kinematic_model_t& kinematicModel, 
       comModelPtr_(comModel.clone()),
       adComModelPtr_(adComModel.clone()),
       problemPtr_(new ocs2::OptimalControlProblem) 
-  {
+{
   if (inverseKinematics != nullptr) 
   {
     inverseKinematicModelPtr_.reset(inverseKinematics->clone());
@@ -72,13 +72,13 @@ std::unique_ptr<ocs2::StateInputCost> QuadrupedInterface::createMotionTrackingCo
   return std::unique_ptr<ocs2::StateInputCost>(new MotionTrackingCost(costSettings(), getKinematicModelAd(), modelSettings()));
 }
 
-std::unique_ptr<ocs2::StateCost> QuadrupedInterface::createMotionTrackingTerminalCost() const {
-  return std::unique_ptr<ocs2::StateCost>(new MotionTrackingTerminalCost(std::move(terminalCostSettings())));
-}
-
-// std::unique_ptr<ocs2::StateCost> QuadrupedInterface::createMotionTrackingTerminalCost(matrix_t Q) const {
-//   return std::unique_ptr<ocs2::StateCost>(new MotionTrackingTerminalCost(std::move(Q)));
+// std::unique_ptr<ocs2::StateCost> QuadrupedInterface::createMotionTrackingTerminalCost() const {
+  // return std::unique_ptr<ocs2::StateCost>(new MotionTrackingTerminalCost(std::move(terminalCostSettings())));
 // }
+
+std::unique_ptr<ocs2::StateCost> QuadrupedInterface::createMotionTrackingTerminalCost(matrix_t Q) const {
+  return std::unique_ptr<ocs2::StateCost>(new MotionTrackingTerminalCost(std::move(Q)));
+}
 
 std::unique_ptr<ocs2::StateCost> QuadrupedInterface::createFootPlacementCost() const {
   return std::unique_ptr<ocs2::StateCost>(
@@ -176,7 +176,10 @@ QuadrupedInterface::Settings loadQuadrupedSettings(const std::string& pathToConf
   // Terrain
   settings.terrainPlane_ = loadTerrainPlane(pathToConfigFile, true);
 
+  // Qf
+  // ocs2::loadData::loadEigenMatrix(pathToConfigFile, "Qfinal", settings.Qf_);
+
   return settings;
 }
 
-}  // namespace switched_model
+}  // namespace ocs2_quadruped_interface

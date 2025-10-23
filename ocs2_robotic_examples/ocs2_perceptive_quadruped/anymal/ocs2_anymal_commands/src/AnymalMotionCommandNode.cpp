@@ -4,12 +4,12 @@
 #include "ocs2_anymal_commands/MotionCommandController.h"
 #include "ocs2_anymal_commands/MotionCommandDummy.h"
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[]) 
 {
   const std::string robotName = "anymal";
   std::string motionFile = ament_index_cpp::get_package_share_directory("ocs2_anymal_commands") + "/config/motions.info";
   std::cerr << "Loading motion file: " << motionFile << std::endl;
-
+  
   const std::string controllerName = [&]
   {
     std::vector<std::string> programArgs = rclcpp::remove_ros_arguments(argc, argv);
