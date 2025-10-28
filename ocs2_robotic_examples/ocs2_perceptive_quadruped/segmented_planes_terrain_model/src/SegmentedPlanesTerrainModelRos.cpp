@@ -123,117 +123,166 @@ void SegmentedPlanesTerrainModelRos::callback(
 
   // std::cout << "        terrainPtr_->planarTerrain().planarRegions.size(): " << terrainPtr_->planarTerrain().planarRegions.size() << std::endl;
 
-  if (vis_)
-  {
-    // std::cout << "vis enabled!" << std::endl;
-    // Visualize regions
-    const std::vector<convex_plane_decomposition::PlanarRegion> & planarRegions = terrainPtr->planarTerrain().planarRegions;
-    visualization_msgs::msg::MarkerArray planarRegionMarkerArray;
+  // if (vis_)
+  // {
+  //   // publish clear markers
+  //   // visualization_msgs::msg::MarkerArray clearPlanarRegionMarkerArray;
+  //   // visualization_msgs::msg::Marker clearPlanarRegionMarker;
+  //   // clearPlanarRegionMarker.header.frame_id = "odom";
+  //   // clearPlanarRegionMarker.header.stamp = node_->get_clock()->now();
+  //   // clearPlanarRegionMarker.ns = "clear_markers";
+  //   // clearPlanarRegionMarker.id = 0;
+  //   // clearPlanarRegionMarker.action = visualization_msgs::msg::Marker::DELETEALL;
+  //   // clearPlanarRegionMarkerArray.markers.push_back(clearPlanarRegionMarker);
 
-    visualization_msgs::msg::MarkerArray planarRegionIDMarkerArray;
+  //   // visualization_msgs::msg::MarkerArray clearPlanarRegionIDMarkerArray;
+  //   // visualization_msgs::msg::Marker clearPlanarRegionIDMarker;
+  //   // clearPlanarRegionIDMarker.header.frame_id = "odom";
+  //   // clearPlanarRegionIDMarker.header.stamp = node_->get_clock()->now();
+  //   // clearPlanarRegionIDMarker.ns = "clear_markers";
+  //   // clearPlanarRegionIDMarker.id = 0;
+  //   // clearPlanarRegionIDMarker.action = visualization_msgs::msg::Marker::DELETEALL;
+  //   // clearPlanarRegionIDMarkerArray.markers.push_back(clearPlanarRegionIDMarker);
 
-    int counter = 0;
-    const double normalLength = 0.1;
-    const double linewidth = 0.02;
-    // std_msgs::msg::ColorRGBA color;
-    ConvexTerrain convexTerrain;
-    rclcpp::Time timeStamp;
-    visualization_msgs::msg::Marker regionIDMarker;
+  //   // // std::chrono::steady_clock::time_point clearEnd = std::chrono::steady_clock::now();
 
-    for (const convex_plane_decomposition::PlanarRegion & region : planarRegions)
-    {
-      // color = msg->planar_regions[counter].color;
-      // const auto& color = ocs2::Color::black;
+  //   // planarRegionsPublisher_->publish(clearPlanarRegionMarkerArray);
+  //   // localRegionIDPublisher_->publish(clearPlanarRegionIDMarkerArray);
 
-      // std::cout << "region " << counter << std::endl;
+  //   // std::cout << "vis enabled!" << std::endl;
+  //   // Visualize regions
+  //   const std::vector<convex_plane_decomposition::PlanarRegion> & planarRegions = terrainPtr->planarTerrain().planarRegions;
+  //   visualization_msgs::msg::MarkerArray planarRegionMarkerArray;
+
+  //   visualization_msgs::msg::MarkerArray planarRegionIDMarkerArray;
+
+  //   int counter = 0;
+  //   const double normalLength = 0.1;
+  //   const double linewidth = 0.02;
+  //   // std_msgs::msg::ColorRGBA color;
+  //   ConvexTerrain convexTerrain;
+  //   rclcpp::Time timeStamp;
+  //   visualization_msgs::msg::Marker regionIDMarker;
+
+  //   for (const convex_plane_decomposition::PlanarRegion & region : planarRegions)
+  //   {
+  //     // color = msg->planar_regions[counter].color;
+  //     // const auto& color = ocs2::Color::black;
+
+  //     // std::cout << "region " << counter << std::endl;
       
-      // std::cout << "    region.transformPlaneToWorld.translation() = " << region.transformPlaneToWorld.translation().transpose() << std::endl;
+  //     // std::cout << "    region.transformPlaneToWorld.translation() = " << region.transformPlaneToWorld.translation().transpose() << std::endl;
 
-      convexTerrain = terrainPtr->getConvexTerrainAtPositionInWorld(region.transformPlaneToWorld.translation(), 
-                                                                                [](const vector3_t&){return 0.0;});
+  //     convexTerrain = terrainPtr->getConvexTerrainAtPositionInWorld(region.transformPlaneToWorld.translation(), 
+  //                                                                               [](const vector3_t&){return 0.0;});
 
-      // std::cout << "    convexTerrain.plane.positionInWorld = " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
+  //     // std::cout << "    convexTerrain.plane.positionInWorld = " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
 
-      timeStamp = node_->get_clock()->now();
+  //     timeStamp = node_->get_clock()->now();
 
-      addConvexTerrainMarkerToMarkerArray(planarRegionMarkerArray, 
-                                            convexTerrain, 
-                                            // color, 
-                                            timeStamp,
-                                            linewidth,
-                                            normalLength);
+  //     addConvexTerrainMarkerToMarkerArray(planarRegionMarkerArray, 
+  //                                           convexTerrain, 
+  //                                           // color, 
+  //                                           timeStamp,
+  //                                           linewidth,
+  //                                           normalLength);
 
-      // Add region ID marker
-      regionIDMarker.header.frame_id = "odom";
-      regionIDMarker.header.stamp = timeStamp;
-      regionIDMarker.ns = "local_region_ids";
-      regionIDMarker.id = counter;
-      regionIDMarker.type = visualization_msgs::msg::Marker::TEXT_VIEW_FACING;
-      regionIDMarker.action = visualization_msgs::msg::Marker::ADD;
-      regionIDMarker.pose.position.x = convexTerrain.plane.positionInWorld.x();
-      regionIDMarker.pose.position.y = convexTerrain.plane.positionInWorld.y();
-      regionIDMarker.pose.position.z = convexTerrain.plane.positionInWorld.z();
-      regionIDMarker.pose.orientation.w = 1.0; // No rotation
-      regionIDMarker.text = std::to_string(counter); // Region ID as text
-      // regionIDMarker.scale.x = 1.0; // radius
-      // regionIDMarker.scale.y = 1.0; // radius
-      regionIDMarker.scale.z = 0.05; // radius
-      regionIDMarker.color.a = 1.0; // transparency
-      regionIDMarker.color.r = 0.0; // red
-      regionIDMarker.color.g = 0.0; // green
-      regionIDMarker.color.b = 0.0; // blue
-      regionIDMarker.lifetime = rclcpp::Duration::from_seconds(0.05); // Lifetime of the marker
-      planarRegionIDMarkerArray.markers.push_back(regionIDMarker);
+  //     // Add region ID marker
+  //     regionIDMarker.header.frame_id = "odom";
+  //     regionIDMarker.header.stamp = timeStamp;
+  //     regionIDMarker.ns = "local_region_ids";
+  //     regionIDMarker.id = counter;
+  //     regionIDMarker.type = visualization_msgs::msg::Marker::TEXT_VIEW_FACING;
+  //     regionIDMarker.action = visualization_msgs::msg::Marker::ADD;
+  //     regionIDMarker.pose.position.x = convexTerrain.plane.positionInWorld.x();
+  //     regionIDMarker.pose.position.y = convexTerrain.plane.positionInWorld.y();
+  //     regionIDMarker.pose.position.z = convexTerrain.plane.positionInWorld.z();
+  //     regionIDMarker.pose.orientation.w = 1.0; // No rotation
+  //     regionIDMarker.text = std::to_string(counter); // Region ID as text
+  //     // regionIDMarker.scale.x = 1.0; // radius
+  //     // regionIDMarker.scale.y = 1.0; // radius
+  //     regionIDMarker.scale.z = 0.05; // radius
+  //     regionIDMarker.color.a = 1.0; // transparency
+  //     regionIDMarker.color.r = 0.0; // red
+  //     regionIDMarker.color.g = 0.0; // green
+  //     regionIDMarker.color.b = 0.0; // blue
+  //     regionIDMarker.lifetime = rclcpp::Duration::from_seconds(0.0); // Lifetime of the marker
+  //     planarRegionIDMarkerArray.markers.push_back(regionIDMarker);
 
-      counter++;
-    }
+  //     counter++;
+  //   }
 
-    // publish clear markers
-    // visualization_msgs::msg::MarkerArray clearMarkerArray;
-    // visualization_msgs::msg::Marker clearMarker;
-    // clearMarker.action = visualization_msgs::msg::Marker::DELETEALL;
-    // clearMarkerArray.markers.emplace_back(clearMarker);
+  //   // std::cout << "planarRegionMarkerArray.markers.size(): " << planarRegionMarkerArray.markers.size() << std::endl;
+  //   // std::cout << "priorPlanarRegionsSize: " << priorPlanarRegionsSize << std::endl;
 
-    // std::chrono::steady_clock::time_point clearEnd = std::chrono::steady_clock::now();
+  //   // RCLCPP_INFO_STREAM(node_->get_logger(), "planarRegionMarkerArray.markers.size(): " << planarRegionMarkerArray.markers.size());
+  //   // RCLCPP_INFO_STREAM(node_->get_logger(), "priorPlanarRegionsSize: " << priorPlanarRegionsSize);
 
-    // planarRegionsPublisher_->publish(clearMarkerArray);
-    // localRegionIDPublisher_->publish(clearMarkerArray);
+  //   if (planarRegionMarkerArray.markers.size() < priorPlanarRegionsSize)
+  //   {
+  //     // visualization_msgs::msg::MarkerArray clearMarkerArray;
+  //     visualization_msgs::msg::Marker clearMarker;
 
-    // std::cout << "planarRegionMarkerArray.markers.size(): " << planarRegionMarkerArray.markers.size() << std::endl;
-    // std::cout << "priorPlanarRegionsSize: " << priorPlanarRegionsSize << std::endl;
+  //     // delete regions with IDs >= priorPlanarRegionsSize
+  //     for (int markerID = planarRegionMarkerArray.markers.size(); markerID < priorPlanarRegionsSize; markerID++)
+  //     {
+  //       // std::cout << "Deleting planar region marker with ID " << markerID << std::endl;
+  //       RCLCPP_INFO_STREAM(node_->get_logger(), "Deleting planar region marker with ID " << markerID);
+  //       clearMarker.header.frame_id = "odom";
+  //       clearMarker.header.stamp = node_->get_clock()->now();
+  //       clearMarker.ns = "planar_regions";
+  //       clearMarker.id = markerID;
+  //       // clearMarker.action = visualization_msgs::msg::Marker::DELETE;
+  //       clearMarker.action = visualization_msgs::msg::Marker::DELETE;
+  //       clearMarker.type = visualization_msgs::msg::Marker::TEXT_VIEW_FACING;
+  //       clearMarker.pose.position.x = 0.0;
+  //       clearMarker.pose.position.y = 0.0;
+  //       clearMarker.pose.position.z = 0.0;
+  //       clearMarker.text = ""; // Empty text to "delete" the marker
+  //       clearMarker.scale.z = 0.0001; // Set scale to zero to "delete" the marker        
+  //       // clearMarkerArray.markers.push_back(clearMarker);
+  //       planarRegionMarkerArray.markers.push_back(clearMarker);
+  //     }
 
-    // RCLCPP_INFO_STREAM(node_->get_logger(), "planarRegionMarkerArray.markers.size(): " << planarRegionMarkerArray.markers.size());
-    // RCLCPP_INFO_STREAM(node_->get_logger(), "priorPlanarRegionsSize: " << priorPlanarRegionsSize);
-
-    if (planarRegionMarkerArray.markers.size() < priorPlanarRegionsSize)
-    {
-      visualization_msgs::msg::MarkerArray clearMarkerArray;
-      visualization_msgs::msg::Marker clearMarker;
-      clearMarker.action = visualization_msgs::msg::Marker::DELETE;
-
-
-      // delete regions with IDs >= priorPlanarRegionsSize
-      for (int markerID = planarRegionMarkerArray.markers.size(); markerID < priorPlanarRegionsSize; markerID++)
-      {
-        // std::cout << "Deleting planar region marker with ID " << markerID << std::endl;
-        RCLCPP_INFO_STREAM(node_->get_logger(), "Deleting planar region marker with ID " << markerID);
-        clearMarker.id = markerID;
-        clearMarkerArray.markers.push_back(clearMarker);
-      }
-
-      planarRegionsPublisher_->publish(clearMarkerArray);
-      localRegionIDPublisher_->publish(clearMarkerArray);
-    }
-    priorPlanarRegionsSize = planarRegionMarkerArray.markers.size();
+  //     // planarRegionsPublisher_->publish(clearMarkerArray);
+  //   }
+  //   priorPlanarRegionsSize = planarRegionMarkerArray.markers.size();
 
 
-    // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region markers");
+  //   if (planarRegionIDMarkerArray.markers.size() < priorPlanarRegionIDsSize)
+  //   {
+  //     visualization_msgs::msg::MarkerArray clearMarkerArray;
+  //     visualization_msgs::msg::Marker clearMarker;
 
-    planarRegionsPublisher_->publish(planarRegionMarkerArray);
+  //     // delete regions with IDs >= priorPlanarRegionIDsSize
+  //     for (int markerID = planarRegionIDMarkerArray.markers.size(); markerID < priorPlanarRegionIDsSize; markerID++)
+  //     {
+  //       // std::cout << "Deleting planar region marker with ID " << markerID << std::endl;
+  //       RCLCPP_INFO_STREAM(node_->get_logger(), "Deleting planar region marker with ID " << markerID);
+  //       clearMarker.header.frame_id = "odom";
+  //       clearMarker.header.stamp = node_->get_clock()->now();
+  //       clearMarker.ns = "planar_regions";
+  //       clearMarker.id = markerID;
+  //       // clearMarker.action = visualization_msgs::msg::Marker::DELETE;
+  //       clearMarker.action = visualization_msgs::msg::Marker::DELETE;
+  //       clearMarker.type = visualization_msgs::msg::Marker::TEXT_VIEW_FACING;
+        
+  //       clearMarker.text = ""; // Empty text to "delete" the marker
+  //       clearMarker.scale.z = 0.0001; // Set scale to zero to "delete" the marker
+  //       // clearMarkerArray.markers.push_back(clearMarker);
+  //       planarRegionIDMarkerArray.markers.push_back(clearMarker);
+  //     }
 
-    // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region ID markers");
-    localRegionIDPublisher_->publish(planarRegionIDMarkerArray);
-  }
+  //     // localRegionIDPublisher_->publish(clearMarkerArray);
+  //   }
+  //   priorPlanarRegionIDsSize = planarRegionIDMarkerArray.markers.size();
+
+  //   RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region markers of size " << planarRegionMarkerArray.markers.size());
+  //   planarRegionsPublisher_->publish(planarRegionMarkerArray);
+
+  //   RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region ID markers of size " << planarRegionIDMarkerArray.markers.size());
+  //   localRegionIDPublisher_->publish(planarRegionIDMarkerArray);
+  // }
 
   {  // Move to storage under the lock
     std::lock_guard<std::mutex> lock(updateMutex_);

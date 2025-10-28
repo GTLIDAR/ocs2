@@ -65,6 +65,7 @@ class SegmentedPlanesTerrainModelRos {
     bool externalCoordinatesGiven_;
 
     int priorPlanarRegionsSize = 0;
+    int priorPlanarRegionIDsSize = 0;
 
     bool vis_ = true;  // Flag to control visualization, can be set externally
 
