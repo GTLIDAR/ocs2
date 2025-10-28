@@ -9,6 +9,7 @@ set(dependencies
   ocs2_ros_interfaces
   ocs2_robotic_tools
   ocs2_switched_model_interface
+  ocs2_anymal_models
   grid_map_filters_rsl
   Boost
 )
@@ -17,6 +18,7 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(angles REQUIRED)
 find_package(tf2_ros REQUIRED)
+find_package(ocs2_anymal_models REQUIRED)
 find_package(ocs2_ros_interfaces REQUIRED)
 find_package(ocs2_robotic_tools REQUIRED)
 find_package(ocs2_switched_model_interface REQUIRED)
