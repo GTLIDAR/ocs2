@@ -51,7 +51,7 @@ void LocalTerrainEstimator::updateFootholds(const ocs2::SystemObservation &obser
             lastFootholds_[i] = footholds[i];
         }
     }
-
+    
     updateLocalTerrainEstimate(lastFootholds_);
 }
 
