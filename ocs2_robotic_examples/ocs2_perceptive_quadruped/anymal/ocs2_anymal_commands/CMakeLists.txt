@@ -139,6 +139,11 @@ install(
 )
 install(DIRECTORY include/ DESTINATION include/${PROJECT_NAME})
 
+install(DIRECTORY config
+  DESTINATION share/${PROJECT_NAME}/
+)
+
+
 install(TARGETS 
   target_command_node 
   gait_command_node 

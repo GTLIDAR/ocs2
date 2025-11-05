@@ -69,7 +69,6 @@ set(FLAGS
 
 include_directories(
   include
-  ${pinocchio_INCLUDE_DIRS}
   ${EIGEN3_INCLUDE_DIRS}
   ${Boost_INCLUDE_DIRS}
 )

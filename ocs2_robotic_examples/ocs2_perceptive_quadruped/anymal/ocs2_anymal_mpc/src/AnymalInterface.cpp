@@ -24,6 +24,7 @@ std::shared_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std
                                                                           const std::string& taskFilePath,
                                                                           const std::string& frameFilePath) // const std::string& envFile
 {
+  std::cerr << "[getAnymalInterface(urdf, task, frame)] " << std::endl;
   std::cerr << "Loading task file from: " << taskFilePath << std::endl;
   std::cerr << "Loading frame file from: " << frameFilePath << std::endl;
 
@@ -35,18 +36,28 @@ std::shared_ptr<switched_model::QuadrupedInterface> getAnymalInterface(const std
                                                                           switched_model::QuadrupedInterface::Settings settings,
                                                                           const FrameDeclaration& frameDeclaration) // , const std::string& envFile  
 {
+  std::cerr << "[getAnymalInterface(urdf, settings, frameDeclaration)] " << std::endl;
+
   std::shared_ptr<switched_model::InverseKinematicsModelBase> invKin{nullptr};
 
   if (settings.modelSettings_.analyticalInverseKinematics_) 
   {
+    std::cerr << "Creating analytical inverse kinematics ..." << std::endl;
     invKin = getAnymalInverseKinematics(frameDeclaration, urdf);
+    std::cerr << "Created analytical inverse kinematics." << std::endl;
   }
   
+  std::cerr << "Creating kinematics model ..." << std::endl;
   auto kin = getAnymalKinematics(frameDeclaration, urdf);
+  std::cerr << "Creating kinematics AD model ..." << std::endl;
   auto kinAd = getAnymalKinematicsAd(frameDeclaration, urdf);
+  std::cerr << "Creating COM model ..." << std::endl;
   auto com = getAnymalComModel(frameDeclaration, urdf);
+  std::cerr << "Creating COM AD model ..." << std::endl;
   auto comAd = getAnymalComModelAd(frameDeclaration, urdf);
+  std::cerr << "Getting joint names ..." << std::endl;
   auto jointNames = getJointNames(frameDeclaration);
+  std::cerr << "Getting base name ..." << std::endl;
   auto baseName = frameDeclaration.root;
 
   return std::shared_ptr<switched_model::QuadrupedInterface>(new switched_model::QuadrupedPointfootInterface(

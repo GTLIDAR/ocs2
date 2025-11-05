@@ -51,7 +51,6 @@ set(FLAGS
 include_directories(
   include
   ${EIGEN3_INCLUDE_DIRS}
-  ${pinocchio_INCLUDE_DIRS}
 )
 
 # ocs2 sphere approximation library

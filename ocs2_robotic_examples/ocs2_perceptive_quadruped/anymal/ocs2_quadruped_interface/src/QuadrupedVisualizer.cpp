@@ -309,6 +309,7 @@ void QuadrupedVisualizer::publishDesiredTrajectory(
                                   feetColorMap_[i], trajectoryLineWidth_);
     footLineMsg.header = ocs2::getHeaderMsg(frameId_, timeStamp);
     footLineMsg.id = 0;
+    footLineMsg.color.a = 0.5;
     costDesiredFeetPositionPublishers_[i]->publish(footLineMsg);
     ocs2::assignHeader(feetVelArray[i].markers.begin(),
                        feetVelArray[i].markers.end(),

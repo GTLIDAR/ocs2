@@ -35,7 +35,6 @@ find_package(Boost REQUIRED COMPONENTS
 include_directories(
   include
   ${EIGEN3_INCLUDE_DIRS}
-  ${pinocchio_INCLUDE_DIRS}
 )
 
 # ocs2 pinocchio interface library

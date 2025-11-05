@@ -52,7 +52,8 @@ std::string getUrdfString(AnymalModel model) {
 
 std::unique_ptr<switched_model::InverseKinematicsModelBase>
 getAnymalInverseKinematics(const FrameDeclaration& frameDeclaration,
-                           const std::string& urdf) {
+                           const std::string& urdf) 
+{
   return std::unique_ptr<switched_model::InverseKinematicsModelBase>(
       new QuadrupedInverseKinematics(
           frameDeclaration, ocs2::getPinocchioInterfaceFromUrdfString(urdf)));

@@ -22,20 +22,20 @@ def generate_launch_description():
         launch.actions.DeclareLaunchArgument(
             name='target_command',
             default_value=os.path.join(
-                get_package_share_directory("anymal_interface"),
-                "config/targetCommand.info"
+                get_package_share_directory("ocs2_anymal_mpc"),
+                "config/c_series/targetCommand.info"
             ),
             description="Absolute path to target command file",
         ),
         launch.actions.DeclareLaunchArgument(
             name='description_name',
-            # default_value=''
+            default_value='robot_description',
         ),
         launch.actions.DeclareLaunchArgument(
             "taskFile",
             default_value=os.path.join(
-                get_package_share_directory("anymal_interface"),
-                "config/task.info"
+                get_package_share_directory("ocs2_anymal_mpc"),
+                "config/c_series/task.info"
             ),
             description="Absolute path to task file",
         ),    
@@ -47,24 +47,24 @@ def generate_launch_description():
         launch.actions.DeclareLaunchArgument(
             "frameFile",
             default_value=os.path.join(
-                get_package_share_directory("anymal_interface"),
-                "config/frame_declaration.info"
+                get_package_share_directory("ocs2_anymal_mpc"),
+                "config/c_series/frame_declaration.info"
             ),
             description="Absolute path to frame file",
         ),        
         launch.actions.DeclareLaunchArgument(
             "sqpFile",
             default_value=os.path.join(
-                get_package_share_directory("anymal_interface"),
-                "config/sqp.info"
+                get_package_share_directory("ocs2_anymal_mpc"),
+                "config/c_series/sqp.info"
             ),
             description="Absolute path to SQP file",
         ),       
         launch.actions.DeclareLaunchArgument(
             "gaitCommandFile",
             default_value=os.path.join(
-                get_package_share_directory("anymal_interface"),
-                "config/gait.info"
+                get_package_share_directory("ocs2_anymal_mpc"),
+                "config/c_series/gait.info"
             ),
             description="Absolute path to OCS2 gait command file",
         ),         
@@ -135,10 +135,22 @@ def generate_launch_description():
                 }
             ]
         ),
+        # launch_ros.actions.Node(
+        #     package='ocs2_anymal_commands',
+        #     executable='gait_command_node',
+        #     name='gait_command_node',
+        #     prefix="gnome-terminal --",
+        #     output='screen',
+        #     parameters=[
+        #         {
+        #             'gaitCommandFile': launch.substitutions.LaunchConfiguration('gaitCommandFile'),
+        #         }
+        #     ]
+        # ),
         launch_ros.actions.Node(
             package='ocs2_anymal_commands',
-            executable='gait_command_node',
-            name='gait_command_node',
+            executable='motion_command_node',
+            name='motion_command_node',
             prefix="gnome-terminal --",
             output='screen',
             parameters=[
@@ -146,28 +158,28 @@ def generate_launch_description():
                     'gaitCommandFile': launch.substitutions.LaunchConfiguration('gaitCommandFile'),
                 }
             ]
-        ),
-        launch_ros.actions.Node(
-            package='ocs2_anymal_commands',
-            executable='target_command_node',
-            name='target_command_node',
-            prefix="gnome-terminal --",
-            arguments=[LaunchConfiguration('target_command')],
-            condition=IfCondition(LaunchConfiguration('use_target_pose')),
-            output='screen'
-        ),
-        launch_ros.actions.Node(
-            package='ocs2_anymal_commands',
-            executable='target_vel_command_node',
-            name='target_vel_command_node',
-            condition=IfCondition(LaunchConfiguration('use_target_velocity')),
-            output='log',
-            parameters=[
-                {
-                    'taskFile': LaunchConfiguration('taskFile'),
-                }
-            ]
-        ),    
+        ),        
+        # launch_ros.actions.Node(
+            # package='ocs2_anymal_commands',
+            # executable='target_command_node',
+            # name='target_command_node',
+            # prefix="gnome-terminal --",
+            # arguments=[LaunchConfiguration('target_command')],
+            # condition=IfCondition(LaunchConfiguration('use_target_pose')),
+            # output='screen'
+        # ),
+        # launch_ros.actions.Node(
+        #     package='ocs2_anymal_commands',
+        #     executable='target_vel_command_node',
+        #     name='target_vel_command_node',
+        #     condition=IfCondition(LaunchConfiguration('use_target_velocity')),
+        #     output='log',
+        #     parameters=[
+        #         {
+        #             'taskFile': LaunchConfiguration('taskFile'),
+        #         }
+        #     ]
+        # ),    
         # launch_ros.actions.Node(
         #     package='ocs2_anymal_commands',
         #     executable='cmd_vel_scorer_node',

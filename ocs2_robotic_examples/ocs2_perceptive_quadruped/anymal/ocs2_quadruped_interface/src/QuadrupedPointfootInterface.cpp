@@ -18,6 +18,7 @@ QuadrupedPointfootInterface::QuadrupedPointfootInterface(const kinematic_model_t
     : QuadrupedInterface(kinematicModel, adKinematicModel, comModel, adComModel, inverseKinematics, std::move(settings),
                                 std::move(jointNames), std::move(baseName))
 {
+  std::cerr << "[QuadrupedPointfootInterface constructor] " << std::endl;
   // nominal values
   const auto stanceFlags = switched_model::constantFeetArray(true);
   const auto uSystemForWeightCompensation = weightCompensatingInputs(getComModel(), stanceFlags, switched_model::vector3_t::Zero());
