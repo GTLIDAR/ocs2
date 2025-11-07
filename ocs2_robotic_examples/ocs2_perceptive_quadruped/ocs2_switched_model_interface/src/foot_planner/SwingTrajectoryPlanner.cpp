@@ -491,12 +491,6 @@ std::unique_ptr<ExternalSwingPhase> SwingTrajectoryPlanner::extractExternalSwing
   // std::cerr << "    targetTrajectories_ input trajectory size: " << targetTrajectories_.inputTrajectory.size() << std::endl;
   // std::cerr << "    targetTrajectories_ time trajectory size: " << targetTrajectories_.timeTrajectory.size() << std::endl;
 
-  // std::cerr << "    targetTrajectories_ time trajectory: " << std::endl;
-  // for (const auto& t : targetTrajectories_.timeTrajectory)
-  // {
-    // std::cerr << "      " << t << std::endl;
-  // }
-
   const auto liftoffIndex = ocs2::LinearInterpolation::timeSegment(liftOffTime, targetTrajectories_.timeTrajectory);
   const auto touchdownIndex = ocs2::LinearInterpolation::timeSegment(touchDownTime, targetTrajectories_.timeTrajectory);
 
@@ -532,6 +526,19 @@ std::unique_ptr<ExternalSwingPhase> SwingTrajectoryPlanner::extractExternalSwing
   // std::cerr << "    extracting touchdown ..." << std::endl;
 
   // empty corner case
+
+  if (time.empty())
+  {
+    // std::cerr << "    targetTrajectories_: " << std::endl;
+    // for (int i = 0; i < targetTrajectories_.timeTrajectory.size(); i++)
+    // {
+    //   std::cerr << "      time: " << targetTrajectories_.timeTrajectory[i] << std::endl;
+    //   std::cerr << "        state: " << targetTrajectories_.stateTrajectory[i].transpose() << std::endl;
+    //   std::cerr << "        input: " << targetTrajectories_.inputTrajectory[i].transpose() << std::endl;
+    // }
+    throw std::runtime_error("[SwingTrajectoryPlanner::extractExternalSwingPhase] Extracted swing phase is empty!");
+    // std::cerr << "    Extracted swing phase is empty" << std::endl;
+  }
 
   // if (time.empty()) 
   // {
