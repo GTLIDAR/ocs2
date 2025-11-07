@@ -31,14 +31,15 @@ class SwingPlanningVisualizer : public ocs2::SolverSynchronizedModule {
 
   void postSolverRun(const ocs2::PrimalSolution& primalSolution) override{};
 
- private:
-  rclcpp::Node::SharedPtr node_;
-  const SwingTrajectoryPlanner* swingTrajectoryPlannerPtr_;
-  feet_array_t<rclcpp::Publisher<geometry_msgs::msg::PoseArray>::SharedPtr>
-      nominalFootholdPublishers_;
-  feet_array_t<
-      rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr>
-      swingTrajectoryPublishers_;
+    private:
+        rclcpp::Node::SharedPtr node_;
+        const SwingTrajectoryPlanner* swingTrajectoryPlannerPtr_;
+        feet_array_t<rclcpp::Publisher<geometry_msgs::msg::PoseArray>::SharedPtr>
+            nominalFootholdPublishers_;
+        //   feet_array_t<
+        //       rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr>
+        //       swingTrajectoryPublishers_;
+        feet_array_t<rclcpp::Publisher<visualization_msgs::msg::Marker>::SharedPtr> swingTrajectoryPublishers_;
 };
 
 }  // namespace switched_model
