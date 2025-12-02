@@ -76,6 +76,9 @@ class QuadrupedVisualizer : public ocs2::DummyObserver {
       const vector_array_t& mpcStateTrajectory,
       const ocs2::ModeSchedule& modeSchedule) const;
 
+    void visualizeWBCContactForces(const ocs2::SystemObservation& observation,
+                                    const vector_t & wbcForces);
+
  private:
 
   void publishBaseFrame(rclcpp::Time timeStamp, 
@@ -124,6 +127,9 @@ class QuadrupedVisualizer : public ocs2::DummyObserver {
       currentFeetPosesPublisher_;
   rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr
       currentCollisionSpheresPublisher_;
+
+  rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr
+      wbcForcesPublisher_;
 
   scalar_t lastTime_;
   scalar_t minPublishTimeDifference_;
