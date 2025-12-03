@@ -8,7 +8,6 @@
 
 namespace switched_model
 {
-
   SwingPlanningVisualizer::SwingPlanningVisualizer(const SwingTrajectoryPlanner &swingTrajectoryPlanner, const rclcpp::Node::SharedPtr &node)
       : node_(node), swingTrajectoryPlannerPtr_(&swingTrajectoryPlanner)
   {
@@ -16,10 +15,14 @@ namespace switched_model
     nominalFootholdPublishers_[1] = node->create_publisher<geometry_msgs::msg::PoseArray>("/ocs2_anymal/swing_planner/nominalFootholds_RF", 1);
     nominalFootholdPublishers_[2] = node->create_publisher<geometry_msgs::msg::PoseArray>("/ocs2_anymal/swing_planner/nominalFootholds_LH", 1);
     nominalFootholdPublishers_[3] = node->create_publisher<geometry_msgs::msg::PoseArray>("/ocs2_anymal/swing_planner/nominalFootholds_RH", 1);
-    swingTrajectoryPublishers_[0] = node->create_publisher<visualization_msgs::msg::MarkerArray>("/ocs2_anymal/swing_planner/trajectory_LF", 1);
-    swingTrajectoryPublishers_[1] = node->create_publisher<visualization_msgs::msg::MarkerArray>("/ocs2_anymal/swing_planner/trajectory_RF", 1);
-    swingTrajectoryPublishers_[2] = node->create_publisher<visualization_msgs::msg::MarkerArray>("/ocs2_anymal/swing_planner/trajectory_LH", 1);
-    swingTrajectoryPublishers_[3] = node->create_publisher<visualization_msgs::msg::MarkerArray>("/ocs2_anymal/swing_planner/trajectory_RH", 1);
+    // swingTrajectoryPublishers_[0] = node->create_publisher<visualization_msgs::msg::MarkerArray>("/ocs2_anymal/swing_planner/trajectory_LF", 1);
+    // swingTrajectoryPublishers_[1] = node->create_publisher<visualization_msgs::msg::MarkerArray>("/ocs2_anymal/swing_planner/trajectory_RF", 1);
+    // swingTrajectoryPublishers_[2] = node->create_publisher<visualization_msgs::msg::MarkerArray>("/ocs2_anymal/swing_planner/trajectory_LH", 1);
+    // swingTrajectoryPublishers_[3] = node->create_publisher<visualization_msgs::msg::MarkerArray>("/ocs2_anymal/swing_planner/trajectory_RH", 1);
+    swingTrajectoryPublishers_[0] = node->create_publisher<visualization_msgs::msg::Marker>("/ocs2_anymal/swing_planner/trajectory_LF", 1);
+    swingTrajectoryPublishers_[1] = node->create_publisher<visualization_msgs::msg::Marker>("/ocs2_anymal/swing_planner/trajectory_RF", 1);
+    swingTrajectoryPublishers_[2] = node->create_publisher<visualization_msgs::msg::Marker>("/ocs2_anymal/swing_planner/trajectory_LH", 1);
+    swingTrajectoryPublishers_[3] = node->create_publisher<visualization_msgs::msg::Marker>("/ocs2_anymal/swing_planner/trajectory_RH", 1);
   }
 
   void SwingPlanningVisualizer::preSolverRun(scalar_t initTime, scalar_t finalTime, const vector_t &currentState,
@@ -53,14 +56,16 @@ namespace switched_model
     }
 
     // Feet trajectories
-    visualization_msgs::msg::Marker deleteMarker;
-    deleteMarker.action = visualization_msgs::msg::Marker::DELETEALL;
+    // visualization_msgs::msg::Marker deleteMarker;
+    // deleteMarker.action = visualization_msgs::msg::Marker::DELETEALL;
     for (int leg = 0; leg < NUM_CONTACT_POINTS; leg++)
     {
       // Initialize and add marker that deletes old visualizations
-      visualization_msgs::msg::MarkerArray swingTrajectoriesMessage;
-      swingTrajectoriesMessage.markers.reserve(swingTrajectoryPlannerPtr_->getTargetTrajectories().timeTrajectory.size() + 1); // lower bound
-      swingTrajectoriesMessage.markers.push_back(deleteMarker);
+      // visualization_msgs::msg::MarkerArray swingTrajectoriesMessage;
+      // swingTrajectoriesMessage.markers.reserve(swingTrajectoryPlannerPtr_->getTargetTrajectories().timeTrajectory.size() + 1); // lower bound
+      // swingTrajectoriesMessage.markers.push_back(deleteMarker);
+
+      visualization_msgs::msg::Marker swingTrajectoriesMessage;
 
       for (const auto &t : swingTrajectoryPlannerPtr_->getTargetTrajectories().timeTrajectory)
       {
@@ -72,15 +77,25 @@ namespace switched_model
         const auto &footPhase = swingTrajectoryPlannerPtr_->getFootPhase(leg, t);
         SwingNode3d node{t, footPhase.getPositionInWorld(t), footPhase.getVelocityInWorld(t)};
 
-        swingTrajectoriesMessage.markers.push_back(ocs2::getArrowAtPointMsg(arrowScale * node.velocity, node.position, feetColorMap_[leg]));
-        swingTrajectoriesMessage.markers.back().scale.x = 0.005; // shaft diameter
-        swingTrajectoriesMessage.markers.back().scale.y = 0.01;  // arrow-head diameter
-        swingTrajectoriesMessage.markers.back().scale.z = 0.02;  // arrow-head length
+        geometry_msgs::msg::Point footPoint = ocs2::getPointMsg(node.position);
+        swingTrajectoriesMessage.points.push_back(footPoint);
+
+        // swingTrajectoriesMessage.markers.push_back(ocs2::getArrowAtPointMsg(arrowScale * node.velocity, node.position, feetColorMap_[leg]));
+        // swingTrajectoriesMessage.markers.back().scale.x = 0.005; // shaft diameter
+        // swingTrajectoriesMessage.markers.back().scale.y = 0.01;  // arrow-head diameter
+        // swingTrajectoriesMessage.markers.back().scale.z = 0.02;  // arrow-head length
       }
 
-      ocs2::assignHeader(swingTrajectoriesMessage.markers.begin(), swingTrajectoriesMessage.markers.end(),
-                         ocs2::getHeaderMsg(frameId_, timeStamp));
-      ocs2::assignIncreasingId(swingTrajectoriesMessage.markers.begin(), swingTrajectoriesMessage.markers.end());
+      // ocs2::assignHeader(swingTrajectoriesMessage.markers.begin(), swingTrajectoriesMessage.markers.end(),
+      //                    ocs2::getHeaderMsg(frameId_, timeStamp));
+
+      swingTrajectoriesMessage.type = visualization_msgs::msg::Marker::LINE_STRIP;
+      swingTrajectoriesMessage.scale.x = 0.02; // line width
+      swingTrajectoriesMessage.color = ocs2::getColor(feetColorMap_[leg]);
+      swingTrajectoriesMessage.header = ocs2::getHeaderMsg(frameId_, timeStamp);
+      swingTrajectoriesMessage.ns = "Swing Trajectory";
+      swingTrajectoriesMessage.id = 0;
+      // ocs2::assignIncreasingId(swingTrajectoriesMessage.markers.begin(), swingTrajectoriesMessage.markers.end());
       swingTrajectoryPublishers_[leg]->publish(swingTrajectoriesMessage);
     }
   }

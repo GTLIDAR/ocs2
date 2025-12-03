@@ -26,7 +26,7 @@ class QuadrupedVisualizer : public ocs2::DummyObserver {
   using kinematic_model_t = KinematicsModelBase<scalar_t>;
 
   /** Visualization settings (publicly available) */
-  std::string frameId_ = "world";  // Frame name all messages are published in
+  std::string frameId_ = "odom";  // Frame name all messages are published in
   scalar_t footMarkerDiameter_ = 0.03;  // Size of the spheres at the feet
   scalar_t footAlphaWhenLifted_ = 0.3;  // Alpha value when a foot is lifted.
   scalar_t forceScale_ = 1000.0;        // Vector scale in N/m
@@ -48,9 +48,11 @@ class QuadrupedVisualizer : public ocs2::DummyObserver {
    * @param maxUpdateFrequency : maximum publish frequency measured in MPC time.
    */
   QuadrupedVisualizer(const kinematic_model_t& kinematicModel,
-                      std::vector<std::string> jointNames, std::string baseName,
-                      const rclcpp::Node::SharedPtr& node,
-                      scalar_t maxUpdateFrequency = 1000.0);
+                            std::vector<std::string> jointNames, 
+                            std::string baseName,
+                            const rclcpp::Node::SharedPtr& node,
+                            scalar_t maxUpdateFrequency = 1000.0,
+                            const bool & includeTFs = true);
 
   ~QuadrupedVisualizer() override = default;
 
@@ -74,7 +76,13 @@ class QuadrupedVisualizer : public ocs2::DummyObserver {
       const vector_array_t& mpcStateTrajectory,
       const ocs2::ModeSchedule& modeSchedule) const;
 
+    void visualizeWBCContactForces(const ocs2::SystemObservation& observation,
+                                    const vector_t & wbcForces);
+
  private:
+
+  void publishBaseFrame(rclcpp::Time timeStamp, 
+        const vector3_t& o_basePosition, const vector3_t& o_baseOrientation) const;
   void publishCartesianMarkers(rclcpp::Time timeStamp,
                                const contact_flag_t& contactFlags,
                                const feet_array_t<vector3_t>& feetPosition,
@@ -120,8 +128,12 @@ class QuadrupedVisualizer : public ocs2::DummyObserver {
   rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr
       currentCollisionSpheresPublisher_;
 
+  rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr
+      wbcForcesPublisher_;
+
   scalar_t lastTime_;
   scalar_t minPublishTimeDifference_;
+  bool includeTFs_;
 };
 
 }  // namespace switched_model

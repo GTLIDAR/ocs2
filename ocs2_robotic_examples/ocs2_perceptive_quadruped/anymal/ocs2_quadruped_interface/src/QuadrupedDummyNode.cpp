@@ -15,12 +15,14 @@
 namespace switched_model {
 
 void quadrupedDummyNode(const rclcpp::Node::SharedPtr &node, const QuadrupedInterface& quadrupedInterface, const ocs2::RolloutBase* rolloutPtr,
-                        double mrtDesiredFrequency, double mpcDesiredFrequency) {
+                            double mrtDesiredFrequency, double mpcDesiredFrequency)
+{
   const std::string robotName = "anymal";
 
   // MRT
   ocs2::MRT_ROS_Interface mrt(robotName);
-  if (rolloutPtr != nullptr) {
+  if (rolloutPtr != nullptr) 
+  {
     mrt.initRollout(rolloutPtr);
   }
   mrt.launchNodes(node);
@@ -32,7 +34,7 @@ void quadrupedDummyNode(const rclcpp::Node::SharedPtr &node, const QuadrupedInte
   // Logging
   std::string logFileName = "/tmp/ocs2/QuadrupedDummyNodeLog.txt";
   auto logger = std::make_shared<switched_model::QuadrupedLogger>(logFileName, quadrupedInterface.getKinematicModel(),
-                                                                  quadrupedInterface.getComModel());
+                                                                        quadrupedInterface.getComModel());
 
   // Dummy MRT
   ocs2::MRT_ROS_Dummy_Loop dummySimulator(mrt, mrtDesiredFrequency, mpcDesiredFrequency);

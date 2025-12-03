@@ -49,8 +49,7 @@ set(FLAGS
 include_directories(
   include
   ${EIGEN3_INCLUDE_DIRS}
-  ${pinocchio_INCLUDE_DIRS}
-  ${hpp-fcl_INCLUDE_DIRS}tinyxml2
+  tinyxml2
 )
 
 # ocs2 pinocchio interface library

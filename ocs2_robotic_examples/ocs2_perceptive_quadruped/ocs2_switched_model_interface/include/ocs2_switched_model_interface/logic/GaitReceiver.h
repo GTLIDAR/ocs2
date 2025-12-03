@@ -49,6 +49,8 @@ class GaitReceiver : public ocs2::SolverSynchronizedModule {
 
   std::atomic_bool gaitUpdated_;
 
+  rclcpp::Node::SharedPtr node_;
+
   std::mutex receivedGaitMutex_;  // protects the setGaitAction_ variable
   std::function<void(scalar_t initTime, scalar_t finalTime,
                      const vector_t& currentState,

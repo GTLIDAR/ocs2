@@ -478,23 +478,40 @@ void SwingTrajectoryPlanner::applySwingMotionScaling(SwingPhase::SwingEvent& lif
 }
 
 std::unique_ptr<ExternalSwingPhase> SwingTrajectoryPlanner::extractExternalSwingPhase(int leg, scalar_t liftOffTime,
-                                                                                      scalar_t touchDownTime) const {
+                                                                                      scalar_t touchDownTime) const 
+{
+  // std::cerr << "[SwingTrajectoryPlanner::extractExternalSwingPhase] leg: " << leg
+  //           << ", liftOffTime: " << liftOffTime << ", touchDownTime: " << touchDownTime << std::endl;
+
   std::vector<scalar_t> time;
   std::vector<vector3_t> positions;
   std::vector<vector3_t> velocities;
 
+  // std::cerr << "    targetTrajectories_ state trajectory size: " << targetTrajectories_.stateTrajectory.size() << std::endl;
+  // std::cerr << "    targetTrajectories_ input trajectory size: " << targetTrajectories_.inputTrajectory.size() << std::endl;
+  // std::cerr << "    targetTrajectories_ time trajectory size: " << targetTrajectories_.timeTrajectory.size() << std::endl;
+
   const auto liftoffIndex = ocs2::LinearInterpolation::timeSegment(liftOffTime, targetTrajectories_.timeTrajectory);
   const auto touchdownIndex = ocs2::LinearInterpolation::timeSegment(touchDownTime, targetTrajectories_.timeTrajectory);
 
+  // std::cerr << "    liftoffIndex: " << liftoffIndex.first << ", touchdownIndex: " << touchdownIndex.first << std::endl;
+
+  // std::cerr << "    extracting lift off ..." << std::endl;
+
   // liftoff
-  if (liftOffTime < targetTrajectories_.timeTrajectory[liftoffIndex.first + 1]) {
+  if (liftOffTime < targetTrajectories_.timeTrajectory[liftoffIndex.first + 1]) 
+  {
+    // std::cerr << "  lift off time before reference trajectory" << std::endl;
     const vector_t state = ocs2::LinearInterpolation::interpolate(liftoffIndex, targetTrajectories_.stateTrajectory);
     const vector_t input = ocs2::LinearInterpolation::interpolate(liftoffIndex, targetTrajectories_.inputTrajectory);
     time.push_back(liftOffTime);
     positions.push_back(kinematicsModel_->footPositionInOriginFrame(leg, getBasePose(state), getJointPositions(state)));
     velocities.push_back(kinematicsModel_->footVelocityInOriginFrame(leg, getBasePose(state), getBaseLocalVelocities(state),
                                                                      getJointPositions(state), getJointVelocities(input)));
+  
   }
+
+  // std::cerr << "    extracting intermediate points ..." << std::endl;
 
   // intermediate
   for (int k = liftoffIndex.first + 1; k < touchdownIndex.first; ++k) {
@@ -506,15 +523,57 @@ std::unique_ptr<ExternalSwingPhase> SwingTrajectoryPlanner::extractExternalSwing
                                                                      getJointVelocities(targetTrajectories_.inputTrajectory[k])));
   }
 
+  // std::cerr << "    extracting touchdown ..." << std::endl;
+
+  // empty corner case
+
+  if (time.empty())
+  {
+    // std::cerr << "    targetTrajectories_: " << std::endl;
+    // for (int i = 0; i < targetTrajectories_.timeTrajectory.size(); i++)
+    // {
+    //   std::cerr << "      time: " << targetTrajectories_.timeTrajectory[i] << std::endl;
+    //   std::cerr << "        state: " << targetTrajectories_.stateTrajectory[i].transpose() << std::endl;
+    //   std::cerr << "        input: " << targetTrajectories_.inputTrajectory[i].transpose() << std::endl;
+    // }
+    throw std::runtime_error("[SwingTrajectoryPlanner::extractExternalSwingPhase] Extracted swing phase is empty!");
+    // std::cerr << "    Extracted swing phase is empty" << std::endl;
+  }
+
+  // if (time.empty()) 
+  // {
+  //   std::cerr << "    time is empty!" << std::endl;
+  //   const vector_t state = ocs2::LinearInterpolation::interpolate(liftoffIndex, targetTrajectories_.stateTrajectory);
+  //   const vector_t input = ocs2::LinearInterpolation::interpolate(liftoffIndex, targetTrajectories_.inputTrajectory);
+  //   time.push_back(liftOffTime);
+  //   positions.push_back(kinematicsModel_->footPositionInOriginFrame(leg, getBasePose(state), getJointPositions(state)));
+  //   velocities.push_back(kinematicsModel_->footVelocityInOriginFrame(leg, getBasePose(state), getBaseLocalVelocities(state),
+  //                                                                    getJointPositions(state), getJointVelocities(input)));
+  // }
+
+  // std::cerr << "    time.back(): " << time.back() << std::endl; 
+  // std::cerr << "    touchDownTime: " << touchDownTime << std::endl;
+
   // touchdown
-  if (time.back() < touchDownTime) {
+  if (time.back() < touchDownTime) 
+  {
     const vector_t state = ocs2::LinearInterpolation::interpolate(touchdownIndex, targetTrajectories_.stateTrajectory);
+    // std::cerr << "    state: " << state.transpose() << std::endl;
     const vector_t input = ocs2::LinearInterpolation::interpolate(touchdownIndex, targetTrajectories_.inputTrajectory);
+    // std::cerr << "    input: " << input.transpose() << std::endl;
     time.push_back(touchDownTime);
+
+    // std::cerr << "    extracting foot position at touchdown ..." << std::endl;
+
     positions.push_back(kinematicsModel_->footPositionInOriginFrame(leg, getBasePose(state), getJointPositions(state)));
+    
+    // std::cerr << "    extracting foot velocity at touchdown ..." <<  std::endl;
+    
     velocities.push_back(kinematicsModel_->footVelocityInOriginFrame(leg, getBasePose(state), getBaseLocalVelocities(state),
                                                                      getJointPositions(state), getJointVelocities(input)));
   }
+
+  // std::cerr << "    extraction complete." << std::endl;
 
   return std::unique_ptr<ExternalSwingPhase>(new ExternalSwingPhase(move(time), move(positions), move(velocities)));
 }

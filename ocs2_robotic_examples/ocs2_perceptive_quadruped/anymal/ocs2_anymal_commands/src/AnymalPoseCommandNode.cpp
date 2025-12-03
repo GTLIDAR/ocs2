@@ -6,7 +6,8 @@
 
 #include "ocs2_anymal_commands/PoseCommandToCostDesiredRos.h"
 
-int main(int argc, char* argv[]) {
+int main(int argc, char* argv[]) 
+{
   const std::string robotName = "anymal";
 
   const std::string filename = [&] {

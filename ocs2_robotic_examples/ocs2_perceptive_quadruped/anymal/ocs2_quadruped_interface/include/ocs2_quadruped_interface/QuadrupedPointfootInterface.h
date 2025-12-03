@@ -12,16 +12,17 @@
 
 namespace switched_model {
 
-class QuadrupedPointfootInterface : public QuadrupedInterface {
+class QuadrupedPointfootInterface : public QuadrupedInterface 
+{
  public:
   EIGEN_MAKE_ALIGNED_OPERATOR_NEW
 
   using QuadrupedInterface::synchronized_module_ptr_array_t;
 
   QuadrupedPointfootInterface(const kinematic_model_t& kinematicModel, const ad_kinematic_model_t& adKinematicModel,
-                              const com_model_t& comModel, const ad_com_model_t& adComModel,
-                              const InverseKinematicsModelBase* inverseKinematics, Settings settings, std::vector<std::string> jointNames,
-                              std::string baseName);
+                                    const com_model_t& comModel, const ad_com_model_t& adComModel,
+                                    const InverseKinematicsModelBase* inverseKinematics, Settings settings, std::vector<std::string> jointNames,
+                                    std::string baseName); // , const std::string & envFile 
 
   ~QuadrupedPointfootInterface() override = default;
 

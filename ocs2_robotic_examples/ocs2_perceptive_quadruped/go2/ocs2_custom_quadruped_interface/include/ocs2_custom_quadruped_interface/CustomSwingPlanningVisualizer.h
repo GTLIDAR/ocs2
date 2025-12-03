@@ -1,7 +1,3 @@
-//
-// Created by rgrandia on 30.04.20.
-//
-
 #pragma once
 
 #include <ocs2_oc/synchronized_module/SolverSynchronizedModule.h>
@@ -19,7 +15,7 @@ namespace switched_model {
 class CustomSwingPlanningVisualizer : public ocs2::SolverSynchronizedModule {
  public:
   /** Visualization settings (publicly available) */
-  std::string frameId_ = "world";  // Frame name all messages are published in
+  std::string frameId_ = "odom";  // Frame name all messages are published in
   double arrowScale =
       0.05;  // Size of the arrow representing the velocity vector
   switched_model::feet_array_t<ocs2::Color> feetColorMap_ = {

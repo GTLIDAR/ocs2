@@ -15,7 +15,7 @@ namespace switched_model {
 class SwingPlanningVisualizer : public ocs2::SolverSynchronizedModule {
  public:
   /** Visualization settings (publicly available) */
-  std::string frameId_ = "world";  // Frame name all messages are published in
+  std::string frameId_ = "odom";  // Frame name all messages are published in
   double arrowScale =
       0.05;  // Size of the arrow representing the velocity vector
   switched_model::feet_array_t<ocs2::Color> feetColorMap_ = {
@@ -23,7 +23,7 @@ class SwingPlanningVisualizer : public ocs2::SolverSynchronizedModule {
       ocs2::Color::purple};  // Colors for markers per feet
 
   SwingPlanningVisualizer(const SwingTrajectoryPlanner& swingTrajectoryPlanner,
-                          const rclcpp::Node::SharedPtr& node);
+                                const rclcpp::Node::SharedPtr& node);
 
   void preSolverRun(
       scalar_t initTime, scalar_t finalTime, const vector_t& currentState,
@@ -31,14 +31,15 @@ class SwingPlanningVisualizer : public ocs2::SolverSynchronizedModule {
 
   void postSolverRun(const ocs2::PrimalSolution& primalSolution) override{};
 
- private:
-  rclcpp::Node::SharedPtr node_;
-  const SwingTrajectoryPlanner* swingTrajectoryPlannerPtr_;
-  feet_array_t<rclcpp::Publisher<geometry_msgs::msg::PoseArray>::SharedPtr>
-      nominalFootholdPublishers_;
-  feet_array_t<
-      rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr>
-      swingTrajectoryPublishers_;
+    private:
+        rclcpp::Node::SharedPtr node_;
+        const SwingTrajectoryPlanner* swingTrajectoryPlannerPtr_;
+        feet_array_t<rclcpp::Publisher<geometry_msgs::msg::PoseArray>::SharedPtr>
+            nominalFootholdPublishers_;
+        //   feet_array_t<
+        //       rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr>
+        //       swingTrajectoryPublishers_;
+        feet_array_t<rclcpp::Publisher<visualization_msgs::msg::Marker>::SharedPtr> swingTrajectoryPublishers_;
 };
 
 }  // namespace switched_model

@@ -18,14 +18,18 @@
 
 namespace switched_model {
 
-QuadrupedVisualizer::QuadrupedVisualizer(
-    const kinematic_model_t& kinematicModel,
-    std::vector<std::string> jointNames, std::string baseName,
-    const rclcpp::Node::SharedPtr& node, scalar_t maxUpdateFrequency)
+QuadrupedVisualizer::QuadrupedVisualizer(const kinematic_model_t& kinematicModel,
+                                          std::vector<std::string> jointNames, 
+                                          std::string baseName,
+                                          const rclcpp::Node::SharedPtr& node, 
+                                          scalar_t maxUpdateFrequency,
+                                          const bool & includeTFs)
     : node_(node),
       kinematicModelPtr_(kinematicModel.clone()),
       lastTime_(std::numeric_limits<scalar_t>::lowest()),
-      minPublishTimeDifference_(1.0 / maxUpdateFrequency) {
+      minPublishTimeDifference_(1.0 / maxUpdateFrequency),
+      includeTFs_(includeTFs)      
+{
   costDesiredBasePositionPublisher_ =
       node->create_publisher<visualization_msgs::msg::Marker>(
           "/ocs2_anymal/desiredBaseTrajectory", 1);
@@ -71,6 +75,9 @@ QuadrupedVisualizer::QuadrupedVisualizer(
   currentStatePublisher_ =
       node->create_publisher<visualization_msgs::msg::MarkerArray>(
           "/ocs2_anymal/currentState", 1);
+  wbcForcesPublisher_ = 
+      node->create_publisher<visualization_msgs::msg::MarkerArray>(
+          "/ocs2_anymal/wbcForces", 1);
   currentFeetPosesPublisher_ =
       node->create_publisher<geometry_msgs::msg::PoseArray>(
           "/ocs2_anymal/currentFeetPoses", 1);
@@ -78,14 +85,21 @@ QuadrupedVisualizer::QuadrupedVisualizer(
       node->create_publisher<visualization_msgs::msg::MarkerArray>(
           "/ocs2_anymal/currentCollisionSpheres", 1);
 
-  quadrupedTfPublisher_.launchNode(node, "ocs2_anymal_description",
-                                   std::move(jointNames), std::move(baseName));
+  if (includeTFs_) 
+  {
+    quadrupedTfPublisher_.launchNode(node, std::move(jointNames), std::move(baseName));
+  } else
+  {
+    RCLCPP_DEBUG_STREAM(node_->get_logger(), "QuadrupedVisualizer: TFs are not published.");
+  }
 }
 
 void QuadrupedVisualizer::update(const ocs2::SystemObservation& observation,
                                  const ocs2::PrimalSolution& primalSolution,
-                                 const ocs2::CommandData& command) {
-  if (observation.time - lastTime_ > minPublishTimeDifference_) {
+                                 const ocs2::CommandData& command) 
+{
+  if (observation.time - lastTime_ > minPublishTimeDifference_) 
+  {
     const auto timeStamp = node_->get_clock()->now();
     publishObservation(timeStamp, observation);
     publishDesiredTrajectory(timeStamp, command.mpcTargetTrajectories_);
@@ -94,6 +108,49 @@ void QuadrupedVisualizer::update(const ocs2::SystemObservation& observation,
                                     primalSolution.modeSchedule_);
     lastTime_ = observation.time;
   }
+}
+
+void QuadrupedVisualizer::visualizeWBCContactForces(const ocs2::SystemObservation& observation,
+                                                    const vector_t & wbcForces)
+{
+  // Extract components from state
+  const state_vector_t switchedState = observation.state.head(STATE_DIM);
+  const base_coordinate_t basePose = getBasePose(switchedState);
+  const auto o_basePosition = getPositionInOrigin(basePose);
+  const Eigen::Matrix3d o_R_b =
+      rotationMatrixBaseToOrigin<scalar_t>(getOrientation(basePose));
+  const joint_coordinate_t qJoints =
+      getJointPositions(state_vector_t(observation.state));
+
+  visualization_msgs::msg::MarkerArray markerArray;
+  markerArray.markers.reserve(4);
+
+  const auto timeStamp = node_->get_clock()->now();
+
+  // Compute cartesian state and inputs
+  feet_array_t<vector3_t> feetPosition;
+  feet_array_t<vector3_t> feetForce;
+  feet_array_t<Eigen::Quaternion<scalar_t>> feetOrientations;
+  for (size_t i = 0; i < NUM_CONTACT_POINTS; i++) 
+  {
+    feetPosition[i] = o_basePosition;
+    feetPosition[i].noalias() +=
+        o_R_b * kinematicModelPtr_->positionBaseToFootInBaseFrame(i, qJoints);
+
+    feetForce[i] = o_R_b * observation.input.segment<3>(3 * i);
+
+    visualization_msgs::msg::Marker marker;
+    marker = getArrowAtPointMsg(feetForce[i] / forceScale_, feetPosition[i], ocs2::Color::red);
+    marker.header.frame_id = frameId_;
+    marker.header.stamp = timeStamp;
+    marker.id = i;
+    marker.ns = "WBC Forces";
+    marker.type = visualization_msgs::msg::Marker::ARROW;
+    marker.action = visualization_msgs::msg::Marker::ADD;
+    markerArray.markers.push_back(marker);
+  }
+
+  wbcForcesPublisher_->publish(markerArray);
 }
 
 void QuadrupedVisualizer::publishObservation(
@@ -125,7 +182,13 @@ void QuadrupedVisualizer::publishObservation(
   }
 
   // Publish
-  quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
+  if (includeTFs_)
+  {
+    // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing TFs");
+    quadrupedTfPublisher_.publish(timeStamp, basePose, qJoints, frameId_);
+  }
+
+  // Publish
   publishCartesianMarkers(timeStamp, modeNumber2StanceLeg(observation.mode),
                           feetPosition, feetForce);
   publishEndEffectorPoses(timeStamp, feetPosition, feetOrientations);
@@ -294,6 +357,7 @@ void QuadrupedVisualizer::publishDesiredTrajectory(
                                   feetColorMap_[i], trajectoryLineWidth_);
     footLineMsg.header = ocs2::getHeaderMsg(frameId_, timeStamp);
     footLineMsg.id = 0;
+    footLineMsg.color.a = 0.5;
     costDesiredFeetPositionPublishers_[i]->publish(footLineMsg);
     ocs2::assignHeader(feetVelArray[i].markers.begin(),
                        feetVelArray[i].markers.end(),

@@ -4,15 +4,21 @@ project(ocs2_anymal_commands)
 
 set(dependencies
   rclcpp
+  tf2_ros
+  angles
   ocs2_ros_interfaces
   ocs2_robotic_tools
   ocs2_switched_model_interface
+  ocs2_anymal_models
   grid_map_filters_rsl
   Boost
 )
 
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(angles REQUIRED)
+find_package(tf2_ros REQUIRED)
+find_package(ocs2_anymal_models REQUIRED)
 find_package(ocs2_ros_interfaces REQUIRED)
 find_package(ocs2_robotic_tools REQUIRED)
 find_package(ocs2_switched_model_interface REQUIRED)
@@ -90,6 +96,35 @@ target_link_libraries(motion_command_node
 )
 target_compile_options(motion_command_node PRIVATE ${OCS2_CXX_FLAGS})
 
+# Target trajectories publish node
+add_executable(target_vel_command_node
+              src/AnymalVelCommandNode.cpp
+              )
+add_dependencies(target_vel_command_node
+                  ${PROJECT_NAME}
+                  ${catkin_EXPORTED_TARGETS}
+                  )
+target_link_libraries(target_vel_command_node
+                      ${PROJECT_NAME}
+                      ${catkin_LIBRARIES}
+                      )
+target_compile_options(target_vel_command_node PRIVATE ${OCS2_CXX_FLAGS})
+
+# Command Velocity to Reference Trajectory Publisher
+add_executable(cmd_vel_to_ref_traj_node
+              src/AnymalCmdVelToRefTrajPublisher.cpp
+              )
+add_dependencies(cmd_vel_to_ref_traj_node
+                  ${PROJECT_NAME}
+                  ${catkin_EXPORTED_TARGETS}
+                  )
+target_link_libraries(cmd_vel_to_ref_traj_node
+                      ${PROJECT_NAME}
+                      ${catkin_LIBRARIES}
+                      )
+target_compile_options(cmd_vel_to_ref_traj_node PRIVATE ${OCS2_CXX_FLAGS})
+
+
 #############
 ## Install ##
 #############
@@ -104,14 +139,18 @@ install(
 )
 install(DIRECTORY include/ DESTINATION include/${PROJECT_NAME})
 
+install(DIRECTORY config
+  DESTINATION share/${PROJECT_NAME}/
+)
+
+
 install(TARGETS 
   target_command_node 
   gait_command_node 
   motion_command_node
+  target_vel_command_node
+  cmd_vel_to_ref_traj_node
   DESTINATION lib/${PROJECT_NAME}
-)
-install(DIRECTORY config
-  DESTINATION share/${PROJECT_NAME}/
 )
 
 #############

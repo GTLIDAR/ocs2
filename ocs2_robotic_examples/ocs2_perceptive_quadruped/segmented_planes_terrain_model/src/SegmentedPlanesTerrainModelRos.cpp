@@ -38,17 +38,26 @@ SegmentedPlanesTerrainModelRos::SegmentedPlanesTerrainModelRos(
       std::bind(&SegmentedPlanesTerrainModelRos::callback, this,
                 std::placeholders::_1));
 
+  // mmpTerrainUpdateSubscriber_ = node->create_subscription<
+  //     std_msgs::msg::Int8>(
+  //     "/mmp_terrain/update_notification", 1,
+  //     [this](const std_msgs::msg::Int8::ConstSharedPtr msg) 
+  //     {
+  //       if (msg->data == 1) 
+  //       {
+  //         this->mmpUpdateTerrain_ = true;
+  //       } else if (msg->data == 0) 
+  //       {
+  //         this->mmpUpdateTerrain_ = false;
+  //       } else
+  //       {
+  //         RCLCPP_WARN_STREAM(node_->get_logger(), "[SegmentedPlanesTerrainModelRos] Received unknown MMP terrain update notification: " << msg->data);
+  //       }
+  //     });
+
   distanceFieldPublisher_ =
       node->create_publisher<sensor_msgs::msg::PointCloud2>(
           "/convex_plane_decomposition_ros/signed_distance_field", 1);
-
-  planarRegionsPublisher_ =
-      node->create_publisher<visualization_msgs::msg::MarkerArray>(
-          "/convex_plane_decomposition_ros/planar_regions", 1);
-
-  localRegionIDPublisher_ = 
-      node_->create_publisher<visualization_msgs::msg::MarkerArray>(
-          "/convex_plane_decomposition_ros/planar_region_ids", 1);
 }
 
 
@@ -96,8 +105,15 @@ void SegmentedPlanesTerrainModelRos::publish() {
 
 void SegmentedPlanesTerrainModelRos::callback(
     const convex_plane_decomposition_msgs::msg::PlanarTerrain::ConstSharedPtr
-        msg) {
+        msg) 
+{
   callbackTimer_.startTimer();
+
+  // if (!mmpUpdateTerrain_) 
+  // {
+  //   callbackTimer_.endTimer();
+  //   return;
+  // }
 
   // std::cout << "[SegmentedPlanesTerrainModelRos::callback]" << std::endl;
   // RCLCPP_INFO_STREAM(node_->get_logger(), "Received terrain with " << msg->planar_regions.size() << " planar regions");
@@ -126,127 +142,9 @@ void SegmentedPlanesTerrainModelRos::callback(
 
   // std::cout << "        terrainPtr_->planarTerrain().planarRegions.size(): " << terrainPtr_->planarTerrain().planarRegions.size() << std::endl;
 
-  // std::chrono::steady_clock::time_point visBegin = std::chrono::steady_clock::now();
-
-  if (vis_)
-  {
-    // std::cout << "vis enabled!" << std::endl;
-    // Visualize regions
-    const std::vector<convex_plane_decomposition::PlanarRegion> & planarRegions = terrainPtr->planarTerrain().planarRegions;
-    visualization_msgs::msg::MarkerArray planarRegionMarkerArray;
-
-    visualization_msgs::msg::MarkerArray planarRegionIDMarkerArray;
-
-    int counter = 0;
-    const double normalLength = 0.1;
-    const double linewidth = 0.02;
-    // std_msgs::msg::ColorRGBA color;
-    ConvexTerrain convexTerrain;
-    rclcpp::Time timeStamp;
-    visualization_msgs::msg::Marker regionIDMarker;
-
-    for (const convex_plane_decomposition::PlanarRegion & region : planarRegions)
-    {
-      // color = msg->planar_regions[counter].color;
-      // const auto& color = ocs2::Color::black;
-
-      // std::cout << "region " << counter << std::endl;
-      
-      // std::cout << "    region.transformPlaneToWorld.translation() = " << region.transformPlaneToWorld.translation().transpose() << std::endl;
-
-      convexTerrain = terrainPtr->getConvexTerrainAtPositionInWorld(region.transformPlaneToWorld.translation(), 
-                                                                                [](const vector3_t&){return 0.0;});
-
-      // std::cout << "    convexTerrain.plane.positionInWorld = " << convexTerrain.plane.positionInWorld.transpose() << std::endl;
-
-      timeStamp = node_->get_clock()->now();
-
-      addConvexTerrainMarkerToMarkerArray(planarRegionMarkerArray, 
-                                            convexTerrain, 
-                                            // color, 
-                                            timeStamp,
-                                            linewidth,
-                                            normalLength);
-
-      // Add region ID marker
-      regionIDMarker.header.frame_id = "odom";
-      regionIDMarker.header.stamp = timeStamp;
-      regionIDMarker.ns = "local_region_ids";
-      regionIDMarker.id = counter;
-      regionIDMarker.type = visualization_msgs::msg::Marker::TEXT_VIEW_FACING;
-      regionIDMarker.action = visualization_msgs::msg::Marker::ADD;
-      regionIDMarker.pose.position.x = convexTerrain.plane.positionInWorld.x();
-      regionIDMarker.pose.position.y = convexTerrain.plane.positionInWorld.y();
-      regionIDMarker.pose.position.z = convexTerrain.plane.positionInWorld.z();
-      regionIDMarker.pose.orientation.w = 1.0; // No rotation
-      regionIDMarker.text = std::to_string(counter); // Region ID as text
-      // regionIDMarker.scale.x = 1.0; // radius
-      // regionIDMarker.scale.y = 1.0; // radius
-      regionIDMarker.scale.z = 0.05; // radius
-      regionIDMarker.color.a = 1.0; // transparency
-      regionIDMarker.color.r = 0.0; // red
-      regionIDMarker.color.g = 0.0; // green
-      regionIDMarker.color.b = 0.0; // blue
-      regionIDMarker.lifetime = rclcpp::Duration::from_seconds(0.05); // Lifetime of the marker
-      planarRegionIDMarkerArray.markers.push_back(regionIDMarker);
-
-      counter++;
-    }
-    // std::chrono::steady_clock::time_point visEnd = std::chrono::steady_clock::now();
-
-    // publish clear markers
-    // visualization_msgs::msg::MarkerArray clearMarkerArray;
-    // visualization_msgs::msg::Marker clearMarker;
-    // clearMarker.action = visualization_msgs::msg::Marker::DELETEALL;
-    // clearMarkerArray.markers.emplace_back(clearMarker);
-
-    // std::chrono::steady_clock::time_point clearEnd = std::chrono::steady_clock::now();
-
-    // planarRegionsPublisher_->publish(clearMarkerArray);
-    // localRegionIDPublisher_->publish(clearMarkerArray);
-
-    // std::cout << "planarRegionMarkerArray.markers.size(): " << planarRegionMarkerArray.markers.size() << std::endl;
-    // std::cout << "priorPlanarRegionsSize: " << priorPlanarRegionsSize << std::endl;
-
-    // RCLCPP_INFO_STREAM(node_->get_logger(), "planarRegionMarkerArray.markers.size(): " << planarRegionMarkerArray.markers.size());
-    // RCLCPP_INFO_STREAM(node_->get_logger(), "priorPlanarRegionsSize: " << priorPlanarRegionsSize);
-
-    if (planarRegionMarkerArray.markers.size() < priorPlanarRegionsSize)
-    {
-      visualization_msgs::msg::MarkerArray clearMarkerArray;
-      visualization_msgs::msg::Marker clearMarker;
-      clearMarker.action = visualization_msgs::msg::Marker::DELETE;
-
-
-      // delete regions with IDs >= priorPlanarRegionsSize
-      for (int markerID = planarRegionMarkerArray.markers.size(); markerID < priorPlanarRegionsSize; markerID++)
-      {
-        // std::cout << "Deleting planar region marker with ID " << markerID << std::endl;
-        RCLCPP_INFO_STREAM(node_->get_logger(), "Deleting planar region marker with ID " << markerID);
-        clearMarker.id = markerID;
-        clearMarkerArray.markers.push_back(clearMarker);
-      }
-
-      planarRegionsPublisher_->publish(clearMarkerArray);
-      localRegionIDPublisher_->publish(clearMarkerArray);
-    }
-    priorPlanarRegionsSize = planarRegionMarkerArray.markers.size();
-
-    // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region markers");
-
-    planarRegionsPublisher_->publish(planarRegionMarkerArray);
-
-    // RCLCPP_INFO_STREAM(node_->get_logger(), "Publishing planar region ID markers");
-    localRegionIDPublisher_->publish(planarRegionIDMarkerArray);
-
-    // int64_t vis_total_time = std::chrono::duration_cast<std::chrono::microseconds>(visEnd - visBegin).count();
-    // double vis_total_time_sec = vis_total_time / 1.0e6;   
-
-    // int64_t clear_total_time = std::chrono::duration_cast<std::chrono::microseconds>(clearEnd - visEnd).count();
-    // double clear_total_time_sec = clear_total_time / 1.0e6;    
-
-    // RCLCPP_INFO_STREAM(node_->get_logger(), "Planar regions vis total time (sec): " << vis_total_time_sec);
-    // RCLCPP_INFO_STREAM(node_->get_logger(), "Planar regions clear total time (sec): " << clear_total_time_sec);
+  {  // Move to storage under the lock
+    std::lock_guard<std::mutex> lock(updateMutex_);
+    terrainPtr_.swap(terrainPtr);
   }
 
   // {  // Move to storage under the lock

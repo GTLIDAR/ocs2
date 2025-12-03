@@ -8,6 +8,7 @@
 
 #include <convex_plane_decomposition_msgs/msg/planar_terrain.hpp>
 #include <mutex>
+#include <std_msgs/msg/int8.hpp>
 #include <sensor_msgs/msg/point_cloud2.hpp>
 #include <visualization_msgs/msg/marker_array.hpp>
 
@@ -48,12 +49,12 @@ class SegmentedPlanesTerrainModelRos {
     rclcpp::Node::SharedPtr node_;
     rclcpp::Subscription<convex_plane_decomposition_msgs::msg::PlanarTerrain>::SharedPtr 
         terrainSubscriber_;
+
     rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr
         distanceFieldPublisher_;
-    rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr
-        planarRegionsPublisher_;
-    rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr 
-        localRegionIDPublisher_; /**< Publisher for local region IDs */
+
+    // rclcpp::Subscription<std_msgs::msg::Int8>::SharedPtr
+    //     mmpTerrainUpdateSubscriber_;
 
     std::mutex updateMutex_;
     std::atomic_bool terrainUpdated_;
@@ -65,8 +66,11 @@ class SegmentedPlanesTerrainModelRos {
     bool externalCoordinatesGiven_;
 
     int priorPlanarRegionsSize = 0;
+    int priorPlanarRegionIDsSize = 0;
 
     bool vis_ = true;  // Flag to control visualization, can be set externally
+
+    // bool mmpUpdateTerrain_ = true;
 
     std::mutex pointCloudMutex_;
     std::unique_ptr<sensor_msgs::msg::PointCloud2> pointCloud2MsgPtr_;

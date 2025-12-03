@@ -19,9 +19,9 @@
 namespace switched_model {
 
 class TerrainPlaneVisualizer {
- public:
+public:
   /** Visualization settings (publicly available) */
-  std::string frameId_ = "world";  // Frame name all messages are published in
+  std::string frameId_ = "odom";  // Frame name all messages are published in
   double planeWidth_ = 1.5;
   double planeLength_ = 1.5;
   double planeThickness_ = 0.005;
@@ -37,8 +37,7 @@ class TerrainPlaneVisualizer {
       terrainPublisher_;
 };
 
-class TerrainPlaneVisualizerSynchronizedModule
-    : public ocs2::SolverSynchronizedModule {
+class TerrainPlaneVisualizerSynchronizedModule : public ocs2::SolverSynchronizedModule {
  public:
   TerrainPlaneVisualizerSynchronizedModule(
       const SwingTrajectoryPlanner& swingTrajectoryPlanner,
