@@ -132,34 +132,40 @@ void SwingPhase::setFullSwing(const SwingProfile& swingProfile, const TerrainMod
 
     // Terrain adaptation if information is available
     scalar_t maxObstacleHeight = 0.0;
-    // if (terrainModel != nullptr) 
-    // {
-    //   const auto heightProfile = terrainModel->getHeightProfileAlongLine(liftOffPositionInWorld, touchDownPositionInWorld);
 
-    //   std::cout << "    liftOffPositionInWorld: " << liftOffPositionInWorld.transpose() << std::endl;
-    //   std::cout << "    touchDownPositionInWorld: " << touchDownPositionInWorld.transpose() << std::endl;
+    if (terrainModel != nullptr) 
+    {
+      const auto heightProfile = terrainModel->getHeightProfileAlongLine(liftOffPositionInWorld, touchDownPositionInWorld);
 
-    //   // Find the maximum obstacle. An obstacle is a height point sticking out above the line between liftoff and touchdown.
-    //   std::cout << "    heightProfile: " << std::endl;
-    //   for (const auto& point : heightProfile) 
-    //   {
-    //     const scalar_t pointProgress = point[0];
-    //     const scalar_t pointHeight = point[1];
-    //     std::cout << "      point: " << point.transpose() << std::endl;
-    //     const scalar_t heightRelativeToSwingLine = pointHeight - (liftOffPositionInWorld.z() + pointProgress * swingVector.z());
-    //     std::cout << "      heightRelativeToSwingLine: " << heightRelativeToSwingLine << std::endl;
-    //     const scalar_t relativeHeightProjectedOnNormal = heightRelativeToSwingLine * swingTrajectoryNormal.z();
-    //     std::cout << "      relativeHeightProjectedOnNormal: " << relativeHeightProjectedOnNormal << std::endl;
-    //     if (relativeHeightProjectedOnNormal > maxObstacleHeight) 
-    //     {
-    //       maxObstacleHeight = relativeHeightProjectedOnNormal;
-    //     }
-    //   }
-    //   std::cout << "    raw maxObstacleHeight: " << maxObstacleHeight << std::endl;
-    //   // Clip max obstacle to two times swing height to protect against outliers. (Total swing height will be max 3 * swing height)
-    //   maxObstacleHeight = std::min(maxObstacleHeight, swingProfile.maxSwingHeightAdaptation);
-    //   std::cout << "    final maxObstacleHeight: " << maxObstacleHeight << std::endl;
-    // }
+      // std::cout << "    liftOffPositionInWorld: " << liftOffPositionInWorld.transpose() << std::endl;
+      // std::cout << "    touchDownPositionInWorld: " << touchDownPositionInWorld.transpose() << std::endl;
+
+      // Find the maximum obstacle. An obstacle is a height point sticking out above the line between liftoff and touchdown.
+      // std::cout << "    heightProfile: " << std::endl;
+      for (const auto& point : heightProfile) 
+      {
+        const scalar_t pointProgress = point[0];
+        const scalar_t pointHeight = point[1];
+        // std::cout << "      point: " << point.transpose() << std::endl;
+        const scalar_t heightRelativeToSwingLine = pointHeight - (liftOffPositionInWorld.z() + pointProgress * swingVector.z());
+        // std::cout << "      heightRelativeToSwingLine: " << heightRelativeToSwingLine << std::endl;
+        const scalar_t relativeHeightProjectedOnNormal = heightRelativeToSwingLine * swingTrajectoryNormal.z();
+        // std::cout << "      relativeHeightProjectedOnNormal: " << relativeHeightProjectedOnNormal << std::endl;
+        if (relativeHeightProjectedOnNormal > maxObstacleHeight) 
+        {
+          maxObstacleHeight = relativeHeightProjectedOnNormal;
+        }
+      }
+      // std::cout << "    raw maxObstacleHeight: " << maxObstacleHeight << std::endl;
+      // Clip max obstacle to two times swing height to protect against outliers. (Total swing height will be max 3 * swing height)
+      maxObstacleHeight = std::min(maxObstacleHeight, swingProfile.maxSwingHeightAdaptation);
+      // std::cout << "    final maxObstacleHeight: " << maxObstacleHeight << std::endl;
+
+      // if (maxObstacleHeight > 0.0) 
+      // {
+      //   std::cout << "    terrain adaptation applied with maxObstacleHeight: " << maxObstacleHeight << std::endl;
+      // }
+    }
 
     for (const auto& node : swingProfile.nodes) 
     {

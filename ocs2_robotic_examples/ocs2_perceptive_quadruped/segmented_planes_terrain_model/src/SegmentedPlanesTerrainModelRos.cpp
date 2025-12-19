@@ -112,18 +112,31 @@ void SegmentedPlanesTerrainModelRos::callback(
   //   return;
   // }
 
-  // std::cout << "[SegmentedPlanesTerrainModelRos::callback]" << std::endl;
-  // RCLCPP_INFO_STREAM(node_->get_logger(), "Received terrain with " << msg->planar_regions.size() << " planar regions");
+  // RCLCPP_INFO_STREAM(node_->get_logger(), "[SegmentedPlanesTerrainModelRos::callback]");
+  // RCLCPP_INFO_STREAM(node_->get_logger(), "   Received terrain with " << msg->planar_regions.size() << " planar regions");
   
   // Read terrain
   std::unique_ptr<SegmentedPlanesTerrainModel> terrainPtr = std::make_unique<SegmentedPlanesTerrainModel>(convex_plane_decomposition::fromMessage(*msg));
 
-  // // Create SDF
-  // const std::string elevationLayer = "elevation";
-  // if (terrainPtr->planarTerrain().gridMap.exists(elevationLayer)) {
-  //   const auto sdfRange = getSignedDistanceRange(
-  //       terrainPtr->planarTerrain().gridMap, elevationLayer);
-  //   terrainPtr->createSignedDistanceBetween(sdfRange.first, sdfRange.second);
+  // Create SDF
+  const std::string elevationLayer = "elevation";
+  if (terrainPtr->planarTerrain().gridMap.exists(elevationLayer)) 
+  {
+    // RCLCPP_WARN_STREAM(node_->get_logger(), "   Elevation layer found in received terrain map.");
+
+    const auto& elevationData = terrainPtr->planarTerrain().gridMap.get(elevationLayer);
+    const float minValue = elevationData.minCoeffOfFinites();
+    const float maxValue = elevationData.maxCoeffOfFinites();
+
+    // RCLCPP_INFO_STREAM(node_->get_logger(), "   Elevation layer min: " << minValue << ", max: " << maxValue);
+
+    // const auto sdfRange = getSignedDistanceRange(
+        // terrainPtr->planarTerrain().gridMap, elevationLayer);
+    // terrainPtr->createSignedDistanceBetween(sdfRange.first, sdfRange.second);
+  } 
+  // else
+  // {
+    // RCLCPP_WARN_STREAM(node_->get_logger(), "   Elevation layer not found in received terrain map.");
   // }
 
   // // Create pointcloud for visualization

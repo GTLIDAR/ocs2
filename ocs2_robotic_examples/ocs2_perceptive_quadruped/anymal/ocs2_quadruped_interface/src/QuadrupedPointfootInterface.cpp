@@ -62,7 +62,7 @@ QuadrupedPointfootInterface::QuadrupedPointfootInterface(const kinematic_model_t
   getSwitchedModelModeScheduleManagerPtr()->setTargetTrajectories(targetTrajectories);
   getSwitchedModelModeScheduleManagerPtr()->preSolverRun(0.0, 1.0, getInitialState());
   auto lqrSolution = ocs2::continuous_time_lqr::solve(*problemPtr_, 0.0, getInitialState(), uSystemForWeightCompensation);
-  lqrSolution.valueFunction *= 250.0;
+  lqrSolution.valueFunction *= 100.0;
   problemPtr_->finalCostPtr->add("lqr_terminal_cost", createMotionTrackingTerminalCost(lqrSolution.valueFunction));
   // std::cout << "LQR Value Function at initial state: " << lqrSolution.valueFunction << std::endl;
   // std::cout << "LQR value function size: " << lqrSolution.valueFunction.rows() << " x " << lqrSolution.valueFunction.cols() << std::endl;

@@ -11,10 +11,18 @@ namespace switched_model {
 
 GaitSchedule::GaitSchedule(scalar_t time, Gait gait) : time_(time), phase_(0.0), gaitSchedule_{std::move(gait)} {}
 
-void GaitSchedule::advanceToTime(scalar_t time) {
+void GaitSchedule::advanceToTime(scalar_t time) 
+{
+  // std::cout << "[GaitSchedule::advanceToTime] Advancing to time: " << time << std::endl;
   if (time <= time_) {
     return;
   }
+
+  // std::cout << "    phase_: " << phase_ << std::endl;
+  // std::cout << "gaitSchedule_: " << std::endl;
+  // for (const auto & gait : gaitSchedule_)
+  // {      std::cout << "   " << gait << std::endl;
+  // } 
 
   const scalar_t dt = time - time_;
   std::deque<Gait>::iterator newActiveGait;
@@ -106,7 +114,10 @@ void GaitSchedule::adaptCurrentGait(
   gaitAdaptor(phase_, gaitSchedule_.front(), time_, gaitSchedule_[1]);
 }
 
-ocs2::ModeSchedule GaitSchedule::getModeSchedule(scalar_t timeHorizon) const {
+ocs2::ModeSchedule GaitSchedule::getModeSchedule(scalar_t timeHorizon) const 
+{
+  // std::cout << "[GaitSchedule::getModeSchedule]" << std::endl;
+  // std::cout << "   timeHorizon: " << timeHorizon << std::endl;
   return ::switched_model::getModeSchedule(phase_, time_, timeHorizon, gaitSchedule_.begin(), gaitSchedule_.end());
 }
 

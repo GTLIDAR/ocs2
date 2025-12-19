@@ -59,27 +59,102 @@ std::pair<scalar_t, GaitIt> advancePhase(scalar_t phase, scalar_t dt, GaitIt cur
 }
 
 template <typename GaitIt>
-ocs2::ModeSchedule getModeSchedule(scalar_t phase, scalar_t t0, scalar_t timeHorizon, GaitIt currentGait, GaitIt pastTheEndGait) {
+ocs2::ModeSchedule getModeSchedule(scalar_t phase, scalar_t t0, scalar_t timeHorizon, GaitIt currentGait, GaitIt pastTheEndGait) 
+{
+  // std::cout << "[GaitSwitching::getModeSchedule]" << std::endl;
   assert(isValidPhase(phase));
+
+  // std::cout << "[GaitSwitching::getModeSchedule]  phase: " << phase << std::endl;
+  // std::cout << "[GaitSwitching::getModeSchedule]  t0: " << t0 << std::endl;
+  // std::cout << "[GaitSwitching::getModeSchedule]  timeHorizon: " << timeHorizon << std::endl;
+
+  // std::cout << "[GaitSwitching::getModeSchedule]  currentGait: " << std::endl;
+  // std::cout << "   duration: " << currentGait->duration << std::endl;
+  // std::cout << "   modeSequence: " << std::endl;
+  // for (const auto & mode : currentGait->modeSequence)
+  // {
+  //     std::cout << "     " << mode << std::endl;
+  // }
+  // std::cout << "   eventPhases: " << std::endl;
+  // for (const auto & phase : currentGait->eventPhases)
+  // {
+  //     std::cout << "     " << phase << std::endl;
+  // }
+
+  // std::cout << "[GaitSwitching::getModeSchedule]  pastTheEndGait " << std::endl;
+  // std::cout << "   duration: " << pastTheEndGait->duration << std::endl;
+  // std::cout << "   modeSequence: " << std::endl;
+  // for (const auto & mode : pastTheEndGait->modeSequence)
+  // {
+  //     std::cout << "     " << mode << std::endl;
+  // }
+  // std::cout << "   eventPhases: " << std::endl;
+  // for (const auto & phase : pastTheEndGait->eventPhases)
+  // {
+  //     std::cout << "     " << phase << std::endl;
+  // }
 
   // Initialize with the current mode
   std::vector<scalar_t> evenTimes = {};
   std::vector<size_t> modeSchedule = {getModeFromPhase(phase, *currentGait)};
 
   const scalar_t tend = t0 + timeHorizon;
+
+  // std::cout << "[GaitSwitching::getModeSchedule]  tend: " << tend << std::endl;
+
   scalar_t t = t0;
-  while (t < tend) {
+  while (t < tend) 
+  {
+    // std::cout << "[GaitSwitching::getModeSchedule]  starting loop" << std::endl;
     scalar_t dt = timeLeftInMode(phase, *currentGait);
+    // std::cout << "[GaitSwitching::getModeSchedule]    dt: " << dt << std::endl;
     t += dt;
-    if (t < tend) {  // Next event is within horizon: Add the event time and advance the phase to that event
+    // std::cout << "[GaitSwitching::getModeSchedule]    t: " << t << std::endl;
+
+    if (t < tend) // Next event is within horizon: Add the event time and advance the phase to that event
+    {
+      // std::cout << "[GaitSwitching::getModeSchedule]    advancing phase" << std::endl;
       std::tie(phase, currentGait) = advancePhase(phase, dt, currentGait, pastTheEndGait);
+      // std::cout << "[GaitSwitching::getModeSchedule]    new phase: " << phase << std::endl;
+      // std::cout << "[GaitSwitching::getModeSchedule]    new currentGait duration: " << currentGait->duration << std::endl;
+      // std::cout << "[GaitSwitching::getModeSchedule]    new currentGait modeSequence: " << std::endl;
+      // for (const auto & mode : currentGait->modeSequence)
+      // {
+      //     std::cout << "     " << mode << std::endl;
+      // }
+      // std::cout << "[GaitSwitching::getModeSchedule]    new currentGait eventPhases: " << std::endl;
+      // for (const auto & phase : currentGait->eventPhases)
+      // {
+      //     std::cout << "     " << phase << std::endl;
+      // }
+
       size_t mode = getModeFromPhase(phase, *currentGait);
-      if (mode != modeSchedule.back()) {  // Only add the mode if it is a switch w.r.t the last mode.
+
+      // std::cout << "[GaitSwitching::getModeSchedule]    new mode: " << mode << std::endl;
+      
+      if (mode != modeSchedule.back()) // Only add the mode if it is a switch w.r.t the last mode.
+      {
+        // std::cout << "[GaitSwitching::getModeSchedule]    adding new mode and event time" << std::endl;
+        // std::cout << "      event time: " << t << std::endl;
+        // std::cout << "      mode: " << mode << std::endl;
         evenTimes.push_back(t);
         modeSchedule.push_back(mode);
       }
     }
   }
+
+  // std::cout << "  mode schedule: " << std::endl;
+  // for (const auto & mode : modeSchedule)
+  // {
+  //     std::cout << "   " << mode << std::endl;
+  // }
+  
+  // std::cout << "  event times: " << std::endl;
+  // for (const auto & time : evenTimes)
+  // {
+  //     std::cout << "   " << time << std::endl;
+  // }
+
   return {evenTimes, modeSchedule};
 }
 

@@ -34,9 +34,6 @@ class QuadrupedCom : public switched_model::ComModelBase<SCALAR_T> {
       const switched_model::joint_coordinate_s_t<SCALAR_T>& jointAccelerations,
       const switched_model::base_coordinate_s_t<SCALAR_T>& forcesOnBaseInBaseFrame) const override;
 
- private:
-  QuadrupedCom(const QuadrupedCom& rhs);
-
   Eigen::Matrix<SCALAR_T, Eigen::Dynamic, 1> getPinnochioConfiguration(
       const switched_model::base_coordinate_s_t<SCALAR_T>& basePose,
       const switched_model::joint_coordinate_s_t<SCALAR_T>& jointPositions) const;
@@ -44,6 +41,9 @@ class QuadrupedCom : public switched_model::ComModelBase<SCALAR_T> {
   Eigen::Matrix<SCALAR_T, Eigen::Dynamic, 1> getPinnochioVelocity(
       const switched_model::base_coordinate_s_t<SCALAR_T>& baseLocalVelocities,
       const switched_model::joint_coordinate_s_t<SCALAR_T>& jointVelocities) const;
+
+ private:
+  QuadrupedCom(const QuadrupedCom& rhs);
 
   using PinocchioInterface_s_t = ocs2::PinocchioInterfaceTpl<SCALAR_T>;
 
